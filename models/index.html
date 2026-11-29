@@ -215,8 +215,8 @@
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "Model training toolkit",
             "operatingSystem": "OS Independent",
-            "softwareVersion": "0.3.0",
-            "description": "A small, plain-PyTorch toolkit for training and fine-tuning small language and weather models on limited compute, published as bantamtrain: pretrain a small GPT, fine-tune a Hugging Face model with LoRA, QLoRA or DoRA, or train a 6-hour ERA5 forecaster. Every result was measured on a 4-core CPU; nothing has run on a GPU yet.",
+            "softwareVersion": "0.4.0",
+            "description": "A small, plain-PyTorch toolkit for training, fine-tuning and compressing language models on limited compute, published as bantamtrain: pretrain a small GPT, fine-tune a Hugging Face model with LoRA, QLoRA or DoRA, train a 6-hour ERA5 forecaster, or compress a model to 2, 3 or 4 bits per weight (experimental). Every result was measured on a 4-core CPU; nothing has run on a GPU yet.",
             "license": "https://opensource.org/licenses/MIT",
             "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
             "publisher": { "@id": "https://www.corx-labs.com/#organization" },
@@ -640,15 +640,16 @@
             </div>
             <h3>Bantam</h3>
             <p class="lede" style="margin-top:12px">Train and fine-tune small language models and small
-              weather models on limited compute. One command pretrains a small GPT, fine-tunes a Hugging Face
-              model with LoRA, QLoRA or DoRA, or trains a weather forecaster. Every result so far was measured
-              on a 4-core CPU; nothing has run on a GPU yet.</p>
+              weather models on limited compute, and since 0.4 compress larger models to 2, 3 or 4 bits per
+              weight (experimental). One command pretrains a small GPT, fine-tunes a Hugging Face model with
+              LoRA, QLoRA or DoRA, or trains a weather forecaster. Every result so far was measured on a 4-core
+              CPU; nothing has run on a GPU yet.</p>
           </div>
         </div>
 
         <dl class="spec-list">
-          <div><dt>Package</dt><dd><code>bantamtrain</code> 0.3.0</dd></div>
-          <div><dt>Commands</dt><dd>11, one <code>bantam</code> tool</dd></div>
+          <div><dt>Package</dt><dd><code>bantamtrain</code> 0.4.0</dd></div>
+          <div><dt>Commands</dt><dd>15, one <code>bantam</code> tool</dd></div>
           <div><dt>Fine-tuning</dt><dd>LoRA, QLoRA, DoRA</dd></div>
           <div><dt>Best pretraining recipe</dt><dd>About 29% less compute</dd></div>
           <div><dt>Measured on</dt><dd>4-core CPU</dd></div>
