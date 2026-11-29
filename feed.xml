@@ -6,13 +6,33 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Sun, 29 Nov 2026 22:29:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 23:09:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>Automa 1.9.21: Debian tools install again, and an idle Automa does less</title>
+      <link>https://www.corx-labs.com/automa/#whats-new</link>
+      <guid isPermaLink="false">corx-labs.com/automa/release/1.9.21</guid>
+      <pubDate>Sun, 29 Nov 2026 23:09:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Release</category>
+      <description><![CDATA[
+        <p>Automa 1.9.21 is out. Tools that live in Debian install again: Termux's current proot-distro moved
+        Debian and dropped an option Automa used, so every install ended with "container 'debian' already
+        exists". The app now asks Termux what is really running and starts Automa again when nothing is, asks
+        for its permissions when it first opens, and closes itself when its screen stops answering. On a
+        simulated phone, an idle Automa ran 290 database statements a minute instead of 1,786 and used 418 MB
+        of memory instead of 538 MB. A saved Anthropic key runs Claude models from the chat's model picker. It
+        installs over 1.9.19 and 1.9.20.
+        <a href="https://www.corx-labs.com/downloads/Automa-1.9.21.apk">Download the APK</a> (24.9 MB).
+        <a href="https://www.corx-labs.com/automa/#whats-new">Every release</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Bantam: train and fine-tune small models on limited hardware</title>
