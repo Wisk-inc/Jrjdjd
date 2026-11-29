@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Bantam — Train Small Models on Limited Hardware | CorX Labs</title>
-<meta name="description" content="Bantam, from CorX Labs in Jamaica, trains and fine-tunes small language and weather models in plain PyTorch. pip install bantamtrain. Measured on a 4-core CPU.">
+<meta name="description" content="Bantam, from CorX Labs in Jamaica, trains, fine-tunes and compresses language models on limited hardware, in plain PyTorch. pip install bantamtrain.">
 <link rel="canonical" href="https://www.corx-labs.com/models/bantam/">
 
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.corx-labs.com/models/bantam/">
 <meta property="og:title" content="Bantam — Train and Fine-Tune Small Models on Limited Hardware">
-<meta property="og:description" content="pip install bantamtrain. Pretrain a small GPT, fine-tune with LoRA, QLoRA or DoRA, or train a small weather model, in plain PyTorch. Measured on 4 CPU cores; no GPU runs yet.">
+<meta property="og:description" content="pip install bantamtrain. Pretrain a small GPT, fine-tune with LoRA, QLoRA or DoRA, train a small weather model, or compress a model to 2 to 4 bits, in plain PyTorch. Measured on a CPU; no GPU runs yet.">
 <meta property="og:image" content="https://www.corx-labs.com/assets/img/og-bantam.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -54,11 +54,11 @@
       "name": "Bantam",
       "alternateName": ["bantamtrain"],
       "url": "https://www.corx-labs.com/models/bantam/",
-      "description": "Bantam is a small, plain-PyTorch toolkit from CorX Labs for training and fine-tuning small language models and small weather models on limited compute: pretrain a small GPT at a fixed compute budget, fine-tune a Hugging Face model with LoRA, QLoRA or DoRA and export a PEFT adapter, train a 6-hour ERA5 forecaster, and estimate GPU memory. Every result was measured on a 4-core CPU; nothing has run on a GPU yet.",
+      "description": "Bantam is a small, plain-PyTorch toolkit from CorX Labs for training, fine-tuning and compressing language models on limited compute: pretrain a small GPT at a fixed compute budget, fine-tune a Hugging Face model with LoRA, QLoRA or DoRA and export a PEFT adapter, train a 6-hour ERA5 forecaster, compress a model to 2, 3 or 4 bits per weight (experimental), and estimate GPU memory. Every result was measured on a 4-core CPU; nothing has run on a GPU yet.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Model training toolkit",
       "operatingSystem": "OS Independent",
-      "softwareVersion": "0.3.0",
+      "softwareVersion": "0.4.0",
       "programmingLanguage": "Python",
       "runtimePlatform": "PyTorch",
       "codeRepository": "https://pypi.org/project/bantamtrain/",
@@ -75,12 +75,15 @@
       "publisher": { "@id": "https://www.corx-labs.com/#organization" },
       "provider": { "@id": "https://www.corx-labs.com/#organization" },
       "countryOfOrigin": { "@type": "Country", "name": "Jamaica" },
-      "keywords": "LLM training, fine-tuning, LoRA, QLoRA, DoRA, PEFT, Muon optimizer, low-memory training, 8-bit optimizer, small language models, weather model, ERA5, PyTorch, CPU training",
+      "keywords": "LLM training, fine-tuning, LoRA, QLoRA, DoRA, PEFT, Muon optimizer, low-memory training, 8-bit optimizer, quantization, GPTQ, mixture of experts, small language models, weather model, ERA5, PyTorch, CPU training",
       "featureList": [
         "One command, bantam, for pretraining, fine-tuning, weather, data preparation and planning",
         "Pretrain a small GPT on a Hugging Face text dataset at a fixed compute budget",
         "Fine-tune Hugging Face causal language models with LoRA, QLoRA (an NF4 base in pure PyTorch) or DoRA, saved as a standard PEFT adapter",
         "Train a small 6-hour ERA5 weather forecaster",
+        "Compress a Hugging Face causal language model to 2, 3 or 4 bits per weight, one decoder block in memory at a time (experimental)",
+        "Expert paging for compressed mixture-of-experts models, with bit-identical outputs",
+        "A catalog of 55 released models with what a given GPU can do with each (bantam models, bantam fit)",
         "The Muon optimizer, 8-bit optimizer state and bf16 weights with stochastic rounding",
         "Zoom: pairs of neighbouring tokens merged early in training",
         "Compressed token and weather stores (TokPack, GridPack)",
@@ -136,7 +139,15 @@
           "name": "What is Bantam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bantam is a small toolkit for training and fine-tuning small language models and small weather models on limited compute, in plain PyTorch. Nathan made it at CorX Labs in Jamaica, and it is published on PyPI as bantamtrain under the MIT licence. One command, bantam, pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA, trains a 6-hour ERA5 weather forecaster, and estimates memory before you rent a GPU."
+            "text": "Bantam is a small toolkit for training and fine-tuning small language models and small weather models on limited compute, in plain PyTorch. Nathan made it at CorX Labs in Jamaica, and it is published on PyPI as bantamtrain under the MIT licence. One command, bantam, pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA, trains a 6-hour ERA5 weather forecaster, and estimates memory before you rent a GPU. Since version 0.4 it also compresses Hugging Face models to 2, 3 or 4 bits per weight, an experimental feature measured on models of up to 1.3B parameters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Bantam compress a large model like DeepSeek-V3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can plan one, but no large model has been compressed or run with Bantam yet. bantam models and bantam fit read the parameter counts from a checkpoint’s file headers and work out what one GPU can hold; the placement and paged speeds are arithmetic. The quality numbers come from SmolLM2-135M and Qwen2.5-0.5B on a CPU, and the largest model taken through the whole path is a 1.3B-parameter mixture-of-experts model. bantam quantize --device cuda has never been run."
           }
         },
         {
@@ -192,7 +203,7 @@
           "name": "How do I install Bantam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run pip install bantamtrain. The core needs only PyTorch, NumPy and zstandard; add [data] to prepare text, [finetune] to fine-tune and chat, and [weather] for ERA5. It needs Python 3.10 or newer and PyTorch 2.4 or newer. bantam --help lists its 11 commands, and bantam doctor checks your setup."
+            "text": "Run pip install bantamtrain. The core needs only PyTorch, NumPy and zstandard; add [data] to prepare text, [finetune] to fine-tune, chat and compress, and [weather] for ERA5. It needs Python 3.10 or newer and PyTorch 2.4 or newer. bantam --help lists its 15 commands, and bantam doctor checks your setup."
           }
         }
       ]
@@ -266,8 +277,9 @@
 
     <h1>Bantam</h1>
     <p class="lede">Train and fine-tune small language models and small weather models on limited
-      compute, in plain PyTorch. One command, <code>bantam</code>, covers the whole path, from
-      preparing the data to talking to the trained model.</p>
+      compute, in plain PyTorch, and since version 0.4 compress larger models to 2, 3 or 4 bits per
+      weight. One command, <code>bantam</code>, covers the whole path, from preparing the data to
+      talking to the trained model.</p>
 
     <div class="btn-row mt-m">
       <a class="btn btn-primary" href="https://pypi.org/project/bantamtrain/" rel="noopener" target="_blank">
@@ -277,7 +289,7 @@
       <a class="btn btn-ghost" href="#results">See the results</a>
     </div>
     <p class="mt-s" style="font-size:.82rem;color:var(--faint)">
-      Package: <code>bantamtrain</code> 0.3.0 &middot; Python &ge; 3.10 &middot; PyTorch &ge; 2.4 &middot; Developer: Nathan &middot; Origin: Jamaica
+      Package: <code>bantamtrain</code> 0.4.0 &middot; Python &ge; 3.10 &middot; PyTorch &ge; 2.4 &middot; Developer: Nathan &middot; Origin: Jamaica
     </p>
   </div>
 
@@ -292,7 +304,9 @@
           NumPy and zstandard. With one command you can pretrain a small GPT on a Hugging Face text
           dataset at a fixed compute budget, fine-tune a Hugging Face language model with LoRA, QLoRA or
           DoRA and export a standard PEFT adapter, train a small 6-hour weather forecaster on ERA5, or
-          estimate the memory a run needs before you rent a GPU.</p>
+          estimate the memory a run needs before you rent a GPU. Version 0.4 adds experimental
+          compression: a Hugging Face model goes to 2, 3 or 4 bits per weight, one block in memory at a
+          time, and the result runs, is scored and fine-tunes like any model.</p>
         <p>It is meant for learning how training works, for testing training ideas at small scale, and
           for a CPU or one GPU. It does not replace Unsloth, Axolotl, TRL with PEFT or LLaMA-Factory on
           GPUs: Bantam has no fused GPU kernels, no multi-node training and no RL or DPO.</p>
@@ -301,15 +315,17 @@
       <div class="callout mt-m" data-reveal>
         <p><strong>Every number on this page comes from one CPU:</strong> a sandbox with 4 cores and
           16&nbsp;GB of RAM, running PyTorch 2.15 for CPU. Nothing has been run on a GPU yet. The models
-          are small (5.8M parameters for pretraining, 135M for fine-tuning and 1.26M for weather) and
-          each result has 1 to 3 seeds. <a href="#limits">The limits are below.</a></p>
+          are small (5.8M parameters for pretraining, 135M for fine-tuning, 1.26M for weather, and 135M
+          to 1.3B for compression) and each result has 1 to 3 seeds.
+          <a href="#limits">The limits are below.</a></p>
       </div>
 
       <dl class="spec-list mt-m" data-reveal>
-        <div><dt>Package</dt><dd><code>bantamtrain</code> 0.3.0</dd></div>
-        <div><dt>Command</dt><dd><code>bantam</code>, 11 subcommands</dd></div>
+        <div><dt>Package</dt><dd><code>bantamtrain</code> 0.4.0</dd></div>
+        <div><dt>Command</dt><dd><code>bantam</code>, 15 subcommands</dd></div>
         <div><dt>Core needs</dt><dd>PyTorch, NumPy, zstandard</dd></div>
         <div><dt>Fine-tuning</dt><dd>LoRA, QLoRA, DoRA</dd></div>
+        <div><dt>Compression</dt><dd>2, 3 or 4 bits, experimental</dd></div>
         <div><dt>Adapter format</dt><dd>PEFT</dd></div>
         <div><dt>Measured on</dt><dd>4-core CPU</dd></div>
         <div><dt>GPU runs</dt><dd>None yet</dd></div>
@@ -323,7 +339,7 @@
     <div class="shell">
       <h2>1. What it does</h2>
       <div class="prose">
-        <p>Eleven commands, one for each step. <code>python -m bantamtrain</code> works the same way as
+        <p>Fifteen commands, one for each step. <code>python -m bantamtrain</code> works the same way as
           <code>bantam</code>.</p>
         <ul>
           <li><strong>Prepare and pack text.</strong> <code>prepare-text</code> reads a Hugging Face
@@ -339,6 +355,11 @@
           <li><strong>Forecast weather.</strong> <code>prepare-era5</code> downloads ERA5 from
             WeatherBench&nbsp;2, <code>pack-era5</code> stores it 5.2 times smaller with a bounded error,
             and <code>weather</code> trains a 6-hour forecaster and rolls it forward.</li>
+          <li><strong>Compress</strong> (new in 0.4, experimental). <code>quantize</code> compresses a
+            Hugging Face causal language model to 2, 3 or 4 bits per weight against calibration text,
+            one decoder block in memory at a time, and <code>eval</code> scores its perplexity before and
+            after. <code>models</code> lists 55 released models with what a given GPU can do with each, and
+            <code>fit</code> plans one from its checkpoint&rsquo;s file headers.</li>
           <li><strong>Plan.</strong> <code>memory</code> estimates memory and time for one GPU, and
             <code>doctor</code> prints versions, devices, threads, RAM and which extras import.</li>
         </ul>
@@ -502,6 +523,75 @@
             torchao ships 8-bit AdamW with bf16 stochastic rounding.</li>
         </ul>
       </div>
+
+      <h3 class="mt-m">Compressing models (new in 0.4, experimental)</h3>
+      <div class="prose">
+        <p>WikiText-2 perplexity after compression, on two small models on the CPU, one seed each; lower
+          is better. <code>--recover</code> was measured on the smaller model only.</p>
+      </div>
+      <div class="table-wrap mt-s" data-reveal>
+        <table>
+          <caption class="visually-hidden">WikiText-2 perplexity of SmolLM2-135M and Qwen2.5-0.5B compressed by Bantam, by format</caption>
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">SmolLM2-135M</th><th scope="col">Qwen2.5-0.5B</th><th scope="col">Bits per weight</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Float</th><td>20.49</td><td>16.52</td><td>16</td></tr>
+            <tr><th scope="row">NF4, round to nearest (Bantam 0.3)</th><td>25.43</td><td>18.63</td><td>4.25</td></tr>
+            <tr><th scope="row"><code>bantam quantize --bits 4</code></th><td>22.04</td><td>17.45</td><td>4.16 / 4.13</td></tr>
+            <tr><th scope="row">&hellip; with <code>--recover 60</code></th><td>21.60</td><td>n/a</td><td>4.16</td></tr>
+            <tr><th scope="row"><code>bantam quantize --bits 3</code></th><td>28.08</td><td>21.40</td><td>3.16 / 3.13</td></tr>
+            <tr><th scope="row">&hellip; with <code>--recover 60</code></th><td>26.86</td><td>n/a</td><td>3.16</td></tr>
+            <tr><th scope="row"><code>bantam quantize --bits 2</code></th><td>117.4</td><td>99.57</td><td>2.16 / 2.13</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose mt-s">
+        <p>At 4 bits the calibrated weights lose less than 0.3&rsquo;s NF4: 22.04 against 25.43 on
+          SmolLM2-135M, where the float model scores 20.49. At 2 bits these small models are unusable. The
+          largest model taken through the whole path is a 1.3B-parameter mixture-of-experts model, Granite
+          3.1: 2.67&nbsp;GB as released, 717&nbsp;MB at 4 bits, and with half of each layer&rsquo;s experts
+          in memory, 70% of the experts a token needed were already there. The outputs of a paged model are
+          bit-identical to an unpaged one.</p>
+      </div>
+      <div class="callout mt-m" data-reveal>
+        <p><strong>No large model has been compressed or run with Bantam.</strong> For the 55 released
+          models it lists (DeepSeek, Kimi, Qwen, GLM, gpt-oss, Llama, Mistral and others), the parameter
+          counts, the weight-format readers and the loader&rsquo;s mapping were checked on the real files,
+          and 51 of the 55 match their architecture tensor by tensor. Where a model fits and how fast paging
+          would run are arithmetic. <code>bantam quantize --device cuda</code> has never been run, and Kimi
+          K3 can only be planned: its architecture exists only as its repository&rsquo;s own code.</p>
+      </div>
+
+      <h3 class="mt-m">Training techniques added in 0.4</h3>
+      <div class="prose">
+        <p>All off by default, on the same 5.8M-parameter TinyStories protocol, 2 seeds unless noted. Each
+          number is how much more compute the plain Muon baseline needs to match.</p>
+      </div>
+      <div class="table-wrap mt-s" data-reveal>
+        <table>
+          <caption class="visually-hidden">Compute the plain Muon baseline needs to match each technique added in Bantam 0.4, alone and with the best recipe</caption>
+          <thead>
+            <tr><th scope="col">Technique</th><th scope="col">Alone</th><th scope="col">With <code>--recipe best</code></th><th scope="col">Flag</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Progressive depth growth</th><td>1.18&times;</td><td>1.55&times;</td><td><code>--grow 3:0.25,6:0.75</code></td></tr>
+            <tr><th scope="row">Sequence-length warm-up</th><td>1.07&times;</td><td>1.47&times;</td><td><code>--seq_warmup 64:0.3</code></td></tr>
+            <tr><th scope="row">Random token dropping</th><td>1.17&times;</td><td>no gain, 1 seed</td><td><code>--tokdrop 0.0625:0.7</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose mt-s">
+        <p>Depth growth on top of the recipe reached a loss of 2.551, against 2.589 for the recipe alone.
+          Adding the sequence-length warm-up as well gave 2.546, inside the seed spread, so the three do not
+          add up. The optimizer step inside backward (<code>--fused_step 1</code>) cut peak memory by 31% on
+          a 102M-parameter model at batch 1 with gradient checkpointing, and a mini-sequence MLP
+          (<code>--mlp_chunk</code>) halves the activations kept per token. Two did not pay: 8-bit saved
+          activations were neutral, and 4-bit optimizer state with Muon gave a worse loss (2.785 against
+          2.737). For storage, TokPack v3 uses 15.6% fewer bits per token, checkpoints can be stored
+          losslessly with floatzip, and GridPack v2 keeps ERA5 8.0 times smaller than float32 (5.2 before),
+          with slower decoding for both new formats.</p>
+      </div>
     </div>
   </section>
 
@@ -532,8 +622,13 @@
             rates were chosen on the test year.</li>
           <li><strong>Fine-tuning.</strong> The race is one run per arm on one 135M model, and packing
             changes the number of optimizer steps.</li>
+          <li><strong>Compression.</strong> Measured on models of 135M to 1.3B parameters on a CPU; none of
+            the large models in its catalog has been compressed or run. At 2 bits the method is a baseline,
+            behind vector and trellis quantizers such as AQLM, QuIP# and QTIP, and a quantized layer is
+            dequantized on every call, with no fused kernel. Expert paging and reading one expert at a time
+            need transformers 5.</li>
           <li><strong>Not built:</strong> FSDP or ZeRO, RL and preference training (DPO, GRPO), fused GPU
-            kernels and FP8.</li>
+            kernels and FP8 training.</li>
         </ul>
       </div>
 
@@ -558,8 +653,10 @@
         <p>Most of Bantam is other people&rsquo;s ideas, re-implemented in plain PyTorch: the Muon
           optimizer (Keller Jordan and others), QK-norm, 8-bit optimizer state (Dettmers and others), bf16
           weights with stochastic rounding, LoRA, QLoRA and NF4, DoRA, LoRA+, rsLoRA, the PEFT adapter
-          format and progressive resizing. Zoom is a learned-gate variant of patch-level training (Shao and
-          others, ICLR 2025).</p>
+          format and progressive resizing. The compression in 0.4 builds on GPTQ (Frantar and others),
+          QERA&rsquo;s low-rank correction (Zhang and others) and block-wise reconstruction (BRECQ and
+          EfficientQAT), and depth growth on stacking (Du and others). Zoom is a learned-gate variant of
+          patch-level training (Shao and others, ICLR 2025).</p>
         <p>Bantam&rsquo;s own part is that Zoom design, the TokPack and GridPack file formats, and the
           tooling that ties it all together. The data comes from TinyStories (Eldan and Li), the llama2.c
           models (Karpathy) and WeatherBench&nbsp;2 (Rasp and others).</p>
@@ -576,7 +673,7 @@
       </div>
       <pre class="mt-s"><code>pip install bantamtrain                # core: torch, numpy, zstandard
 pip install 'bantamtrain[data]'        # prepare-text, generate
-pip install 'bantamtrain[finetune]'    # finetune, chat
+pip install 'bantamtrain[finetune]'    # finetune, chat, quantize, fit, models, eval
 pip install 'bantamtrain[weather]'     # prepare-era5</code></pre>
 
       <h3 class="mt-m">Pretrain a small language model</h3>
@@ -605,13 +702,18 @@ bantam weather --data data/era5 --val_year 2017 --budget 5.5e13 --recipe best \
     --name lowres --out runs/era5 --save runs/era5/lowres.pt
 bantam weather --forecast --load runs/era5/lowres.pt --init 2018-03-01T00 --steps 12</code></pre>
 
+      <h3 class="mt-m">Compress a model (experimental)</h3>
+      <pre class="mt-s"><code>bantam models --vram_gb 96 --ram_gb 128        # 55 released models: what your GPU can do with each
+bantam fit --model deepseek-v3 --check 1       # the plan for one model, from its file headers
+bantam quantize --model Qwen/Qwen2.5-0.5B --out q3 --bits 3   # calibrated 2-, 3- or 4-bit weights
+bantam eval --model Qwen/Qwen2.5-0.5B q3       # perplexity before and after
+bantam chat --model q3 --prompt "Hello"        # the result is an ordinary model
+bantam finetune --model q3 --dataset databricks/databricks-dolly-15k --out runs/q3</code></pre>
+
       <div class="prose mt-m">
         <p><strong>Check first.</strong> <code>bantam doctor</code> reports versions, devices and which
           extras import, and <code>bantam memory --params 1e9 --gpu_gb 24</code> estimates whether a run
           fits a card before you rent one.</p>
-        <p><strong>Next.</strong> Version 0.4 is being prepared and is not on PyPI yet. Its changelog adds
-          experimental commands that compress large models to 2, 3 or 4 bits per weight, and ten training
-          techniques, all off by default. No large model has been compressed or run with it.</p>
         <p><strong>Licence.</strong> MIT.</p>
       </div>
     </div>
@@ -624,7 +726,11 @@ bantam weather --forecast --load runs/era5/lowres.pt --init 2018-03-01T00 --step
       <div class="faq mt-m">
         <details>
           <summary>What is Bantam?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>Bantam is a small toolkit for training and fine-tuning small language models and small weather models on limited compute, in plain PyTorch. Nathan made it at CorX Labs in Jamaica, and it is published on PyPI as <code>bantamtrain</code> under the MIT licence. One command, <code>bantam</code>, pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA, trains a 6-hour ERA5 weather forecaster, and estimates memory before you rent a GPU.</p></div>
+          <div class="faq-body"><p>Bantam is a small toolkit for training and fine-tuning small language models and small weather models on limited compute, in plain PyTorch. Nathan made it at CorX Labs in Jamaica, and it is published on PyPI as <code>bantamtrain</code> under the MIT licence. One command, <code>bantam</code>, pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA, trains a 6-hour ERA5 weather forecaster, and estimates memory before you rent a GPU. Since version 0.4 it also compresses Hugging Face models to 2, 3 or 4 bits per weight, an experimental feature measured on models of up to 1.3B parameters.</p></div>
+        </details>
+        <details>
+          <summary>Can Bantam compress a large model like DeepSeek-V3?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>It can plan one, but no large model has been compressed or run with Bantam yet. <code>bantam models</code> and <code>bantam fit</code> read the parameter counts from a checkpoint&rsquo;s file headers and work out what one GPU can hold; the placement and paged speeds are arithmetic. The quality numbers come from SmolLM2-135M and Qwen2.5-0.5B on a CPU, and the largest model taken through the whole path is a 1.3B-parameter mixture-of-experts model. <code>bantam quantize --device cuda</code> has never been run.</p></div>
         </details>
         <details>
           <summary>Has Bantam been run on a GPU?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -652,7 +758,7 @@ bantam weather --forecast --load runs/era5/lowres.pt --init 2018-03-01T00 --step
         </details>
         <details>
           <summary>How do I install Bantam?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>Run <code>pip install bantamtrain</code>. The core needs only PyTorch, NumPy and zstandard; add <code>[data]</code> to prepare text, <code>[finetune]</code> to fine-tune and chat, and <code>[weather]</code> for ERA5. It needs Python 3.10 or newer and PyTorch 2.4 or newer. <code>bantam --help</code> lists its 11 commands, and <code>bantam doctor</code> checks your setup.</p></div>
+          <div class="faq-body"><p>Run <code>pip install bantamtrain</code>. The core needs only PyTorch, NumPy and zstandard; add <code>[data]</code> to prepare text, <code>[finetune]</code> to fine-tune, chat and compress, and <code>[weather]</code> for ERA5. It needs Python 3.10 or newer and PyTorch 2.4 or newer. <code>bantam --help</code> lists its 15 commands, and <code>bantam doctor</code> checks your setup.</p></div>
         </details>
       </div>
     </div>

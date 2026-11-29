@@ -23,9 +23,11 @@
       <category>Release</category>
       <description><![CDATA[
         <p>Bantam has a page on the site. It is a small toolkit, published as bantamtrain on PyPI (version
-        0.3.0, MIT), for training and fine-tuning small language models and small weather models in plain
+        0.4.0, MIT), for training and fine-tuning small language models and small weather models in plain
         PyTorch: one command pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA,
-        or trains a 6-hour ERA5 forecaster. Every result was measured on a 4-core CPU. Its best pretraining
+        or trains a 6-hour ERA5 forecaster, and since 0.4 it compresses models to 2, 3 or 4 bits per weight
+        (experimental; measured on models of up to 1.3B parameters). Every result was measured on a 4-core
+        CPU. Its best pretraining
         recipe needs about 29% less compute than a plain Muon baseline for the same loss (2 seeds, 5.8M
         parameters), and in a fine-tuning race on the CPU it matched Hugging Face Trainer with PEFT 1.36 times
         faster with 38% less peak RAM (one run per arm). It is behind every TinyStories model, and nothing has
