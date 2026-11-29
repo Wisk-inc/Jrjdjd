@@ -243,6 +243,19 @@
   </url>
 
   <url>
+    <loc>https://www.corx-labs.com/blog/training-small-models-on-a-cpu/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/blog/training-small-models-on-a-cpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/blog/training-small-models-on-a-cpu/"/>
+    <image:image>
+      <image:loc>https://www.corx-labs.com/assets/img/og-post-bantam.jpg</image:loc>
+      <image:title>Training small AI models on four CPU cores</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://www.corx-labs.com/blog/building-a-hurricane-ai-in-jamaica/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>

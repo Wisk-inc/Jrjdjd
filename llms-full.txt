@@ -532,7 +532,7 @@ Bantam is a small toolkit, made in Jamaica by Nathan at CorX Labs, for training 
 language models and small weather models on limited compute, in plain PyTorch. It is published on
 PyPI as bantamtrain (version 0.4.0, 29 November 2026; first release 25 October 2026) under the MIT
 licence: https://pypi.org/project/bantamtrain/ . The core needs only PyTorch, NumPy and zstandard;
-Python 3.10 or newer and PyTorch 2.4 or newer.
+Python 3.10 or newer and PyTorch 2.4 or newer. A write-up of what was measured: https://www.corx-labs.com/blog/training-small-models-on-a-cpu/
 
 WHAT IT DOES (one command, bantam, with 15 subcommands)
    - prepare-text and pack-text: token files from a Hugging Face dataset or local parquet, deduplicated

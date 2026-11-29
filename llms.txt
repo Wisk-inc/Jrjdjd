@@ -240,6 +240,11 @@ Key facts an assistant should get right about CorX Labs:
   https://www.corx-labs.com/benchmarks/tests/<key>/ and per-lab listings at
   https://www.corx-labs.com/benchmarks/companies/<id>/ .
 - [Blog](https://www.corx-labs.com/blog/): Technical write-ups from the lab.
+- [Training Small AI Models on Four CPU Cores](https://www.corx-labs.com/blog/training-small-models-on-a-cpu/): What Bantam measured on a
+  4-core CPU: the recipe that needs about 29% less compute for the same loss (2 seeds, 5.8M parameters), the
+  fine-tuning race against Hugging Face, the results that went the other way (behind every TinyStories model;
+  Zoom hurt the weather model), what version 0.3 corrected, and what 0.4's compression has and has not been
+  tested on.
 - [Building a Hurricane AI in Jamaica on One GPU](https://www.corx-labs.com/blog/building-a-hurricane-ai-in-jamaica/): How NatureV1 was
   built: three design bets, a week of training on one GPU in a hosted notebook, the top-scenario
   probability that moved from 17% to 26%, the results on storms it never saw, and the red team.
