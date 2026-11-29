@@ -1,1674 +1,1674 @@
 {
  "/benchmarks/": {
   "date": "2026-11-26",
-  "hash": "bc5746e7b121912d"
+  "hash": "3e9669ae5e538b83"
  },
  "/benchmarks/companies/01ai/": {
   "date": "2026-11-26",
-  "hash": "5f862edc36376975"
+  "hash": "0039130d1fb1f125"
  },
  "/benchmarks/companies/ai21/": {
   "date": "2026-11-26",
-  "hash": "9260baebe3e9e6cd"
+  "hash": "528f441462225509"
  },
  "/benchmarks/companies/alibaba/": {
   "date": "2026-11-26",
-  "hash": "c6915e137f5f19b2"
+  "hash": "8223d4ee0546de1b"
  },
  "/benchmarks/companies/allenai/": {
   "date": "2026-11-26",
-  "hash": "daacc523e1648909"
+  "hash": "91663e0dc77dad2d"
  },
  "/benchmarks/companies/amazon/": {
   "date": "2026-11-26",
-  "hash": "59134e4816262e4c"
+  "hash": "c5d52ea500ed4086"
  },
  "/benchmarks/companies/anthropic/": {
   "date": "2026-11-26",
-  "hash": "43f2e998afd3f607"
+  "hash": "126e27b19dd36896"
  },
  "/benchmarks/companies/apple/": {
   "date": "2026-11-26",
-  "hash": "f00afe321abc9d4d"
+  "hash": "192ae71694f76d96"
  },
  "/benchmarks/companies/baidu/": {
   "date": "2026-11-26",
-  "hash": "7f93e7fe6ba6ea3b"
+  "hash": "dc25865346a69e9a"
  },
  "/benchmarks/companies/bytedance/": {
   "date": "2026-11-26",
-  "hash": "239273274d9a1710"
+  "hash": "4697b2492c25fd14"
  },
  "/benchmarks/companies/cohere/": {
   "date": "2026-11-26",
-  "hash": "3b9433a48d4873e8"
+  "hash": "1527266cdfab28e5"
  },
  "/benchmarks/companies/corx/": {
   "date": "2026-11-26",
-  "hash": "ddb3d5a16d29f43d"
+  "hash": "816bb49e1dc40297"
  },
  "/benchmarks/companies/databricks/": {
   "date": "2026-11-26",
-  "hash": "ccb6607a7c32ca3a"
+  "hash": "a2073f912dc153ef"
  },
  "/benchmarks/companies/deepseek/": {
   "date": "2026-11-26",
-  "hash": "f4d69b62e051672d"
+  "hash": "7c292d7cff90a0e1"
  },
  "/benchmarks/companies/google/": {
   "date": "2026-11-26",
-  "hash": "121e6c4047fa127b"
+  "hash": "222d55d6803621dd"
  },
  "/benchmarks/companies/ibm/": {
   "date": "2026-11-26",
-  "hash": "2db2bccdbd03755a"
+  "hash": "db20e7837e4f1d5e"
  },
  "/benchmarks/companies/inception/": {
   "date": "2026-11-26",
-  "hash": "5e45ceabf66df581"
+  "hash": "f2052cc93cf4f256"
  },
  "/benchmarks/companies/inclusion/": {
   "date": "2026-11-26",
-  "hash": "8067b2175c209bf2"
+  "hash": "4809cda7c8eb0f55"
  },
  "/benchmarks/companies/lgai/": {
   "date": "2026-11-26",
-  "hash": "52c8dd99ac16144d"
+  "hash": "08a554244793fbef"
  },
  "/benchmarks/companies/liquid/": {
   "date": "2026-11-26",
-  "hash": "db8f30acdfbaf587"
+  "hash": "e8d2e65107d3f4d6"
  },
  "/benchmarks/companies/meta/": {
   "date": "2026-11-26",
-  "hash": "1169a3cee1e26771"
+  "hash": "94b17f28909fc9f2"
  },
  "/benchmarks/companies/microsoft/": {
   "date": "2026-11-26",
-  "hash": "21eea9073090d9d9"
+  "hash": "14a07653cd67d35f"
  },
  "/benchmarks/companies/minimax/": {
   "date": "2026-11-26",
-  "hash": "47311b7a5f0c1d92"
+  "hash": "c7d8c6427f4e6a95"
  },
  "/benchmarks/companies/mistral/": {
   "date": "2026-11-26",
-  "hash": "e4a42427d200d982"
+  "hash": "445e802e8505982c"
  },
  "/benchmarks/companies/moonshot/": {
   "date": "2026-11-26",
-  "hash": "19c4122761479faa"
+  "hash": "fb789ef892229f26"
  },
  "/benchmarks/companies/naver/": {
   "date": "2026-11-26",
-  "hash": "a403d9293a87f8e9"
+  "hash": "8c4a25403086f095"
  },
  "/benchmarks/companies/nous/": {
   "date": "2026-11-26",
-  "hash": "38bd8f239308134d"
+  "hash": "1f9c207a67756a31"
  },
  "/benchmarks/companies/nvidia/": {
   "date": "2026-11-26",
-  "hash": "02cddcab9e9d5ce1"
+  "hash": "2fcaf5860074654e"
  },
  "/benchmarks/companies/openai/": {
   "date": "2026-11-26",
-  "hash": "62905fd992eb1b36"
+  "hash": "02c81ee16a992872"
  },
  "/benchmarks/companies/openbmb/": {
   "date": "2026-11-26",
-  "hash": "2520dc904d7d57b9"
+  "hash": "fb85e6085deb3846"
  },
  "/benchmarks/companies/perplexity/": {
   "date": "2026-11-26",
-  "hash": "22e4f54e52834ea0"
+  "hash": "5a7923e753ffdc04"
  },
  "/benchmarks/companies/rednote/": {
   "date": "2026-11-26",
-  "hash": "6d86d3602d1012dc"
+  "hash": "91c58b32bbbb8290"
  },
  "/benchmarks/companies/reka/": {
   "date": "2026-11-26",
-  "hash": "6725298e09b67426"
+  "hash": "0b64171cb84fcd7e"
  },
  "/benchmarks/companies/salesforce/": {
   "date": "2026-11-26",
-  "hash": "8b40709311ca0ed7"
+  "hash": "2fbf05748002cd58"
  },
  "/benchmarks/companies/sarvam/": {
   "date": "2026-11-26",
-  "hash": "275294facdb8cd9c"
+  "hash": "4308e4544f575d87"
  },
  "/benchmarks/companies/snowflake/": {
   "date": "2026-11-26",
-  "hash": "38f51584b9aabdbb"
+  "hash": "77fd92a23ad3e5a4"
  },
  "/benchmarks/companies/stepfun/": {
   "date": "2026-11-26",
-  "hash": "ca25273597d9bebe"
+  "hash": "2fc118e567dfa8e8"
  },
  "/benchmarks/companies/tencent/": {
   "date": "2026-11-26",
-  "hash": "3ced4d7d2936c138"
+  "hash": "3bc2225bfc29cd93"
  },
  "/benchmarks/companies/tii/": {
   "date": "2026-11-26",
-  "hash": "29fcf3135ea7942c"
+  "hash": "23d8cb7a3a70675f"
  },
  "/benchmarks/companies/upstage/": {
   "date": "2026-11-26",
-  "hash": "6e61244cdbd00b70"
+  "hash": "325bd2ad99a296f6"
  },
  "/benchmarks/companies/writer/": {
   "date": "2026-11-26",
-  "hash": "acafd1cd52d0b57d"
+  "hash": "08069ef11913cad3"
  },
  "/benchmarks/companies/xai/": {
   "date": "2026-11-26",
-  "hash": "ebfa4606ff042133"
+  "hash": "f2299fe528a73db0"
  },
  "/benchmarks/companies/zai/": {
   "date": "2026-11-26",
-  "hash": "181ef60487c528d0"
+  "hash": "f9cbd2b7b0a91301"
  },
  "/benchmarks/compare/": {
   "date": "2026-11-26",
-  "hash": "437b6457eea5ad71"
+  "hash": "7be80feb7d6720b7"
  },
  "/benchmarks/compare/claude-3-7-sonnet-vs-claude-sonnet-4-5/": {
   "date": "2026-11-16",
-  "hash": "ffe09ac3d9da0ac1"
+  "hash": "355af67d8c40f5bd"
  },
  "/benchmarks/compare/claude-fable-5-1-vs-claude-fable-5/": {
   "date": "2026-11-16",
-  "hash": "9be04d55b0727b20"
+  "hash": "f0b97b31549e3570"
  },
  "/benchmarks/compare/claude-fable-5-1-vs-claude-opus-5/": {
   "date": "2026-11-16",
-  "hash": "2268bc03e4908391"
+  "hash": "74d81b74d85539f3"
  },
  "/benchmarks/compare/claude-fable-5-1-vs-gemini-3-pro/": {
   "date": "2026-11-16",
-  "hash": "62073ded8ea56530"
+  "hash": "756f6b6b489a5e49"
  },
  "/benchmarks/compare/claude-fable-5-2-vs-claude-fable-5-1/": {
   "date": "2026-11-26",
-  "hash": "d1bfee7ceae936f6"
+  "hash": "2279b88db7c1a944"
  },
  "/benchmarks/compare/claude-fable-5-2-vs-claude-opus-5-5/": {
   "date": "2026-11-26",
-  "hash": "d5d1a2ff655cb02a"
+  "hash": "542f2e67a8bb5f74"
  },
  "/benchmarks/compare/claude-fable-5-2-vs-gemini-4-carbon/": {
   "date": "2026-11-26",
-  "hash": "f0973cf1f1fb68a4"
+  "hash": "1e498740d60eacfa"
  },
  "/benchmarks/compare/claude-fable-5-2-vs-gpt-6-2-astra/": {
   "date": "2026-11-26",
-  "hash": "be7d307a8f61ae18"
+  "hash": "e3b214d25d9eea1e"
  },
  "/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/": {
   "date": "2026-11-16",
-  "hash": "c53ff446f18458c7"
+  "hash": "21624b2ba7214129"
  },
  "/benchmarks/compare/claude-haiku-4-5-vs-gemini-2-5-flash/": {
   "date": "2026-11-16",
-  "hash": "1bdb4ae5a4f0acad"
+  "hash": "b52ef5f6e38a8075"
  },
  "/benchmarks/compare/claude-haiku-5-5-vs-claude-haiku-4-5/": {
   "date": "2026-11-26",
-  "hash": "53420cf0b5f0f46b"
+  "hash": "e909a5bb12503f88"
  },
  "/benchmarks/compare/claude-mythos-5-1-vs-claude-fable-5-1/": {
   "date": "2026-11-16",
-  "hash": "94885c20e58f7dc8"
+  "hash": "f49aeb2e05cf46e8"
  },
  "/benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/": {
   "date": "2026-11-16",
-  "hash": "56e113d884d69ca0"
+  "hash": "1624b2a97498bbfc"
  },
  "/benchmarks/compare/claude-mythos-5-2-vs-claude-fable-5-2/": {
   "date": "2026-11-26",
-  "hash": "07b5ee0ff3c31911"
+  "hash": "e810bfa385f24cfa"
  },
  "/benchmarks/compare/claude-mythos-5-vs-claude-fable-5/": {
   "date": "2026-11-16",
-  "hash": "661a87523a1cd417"
+  "hash": "343ed75b708c6281"
  },
  "/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/": {
   "date": "2026-11-16",
-  "hash": "b91b53143a389a20"
+  "hash": "50606c6ba06607cd"
  },
  "/benchmarks/compare/claude-mythos-5-vs-claude-opus-5/": {
   "date": "2026-11-16",
-  "hash": "515f52b5350473aa"
+  "hash": "076b410c46a83e84"
  },
  "/benchmarks/compare/claude-opus-4-5-vs-gemini-3-pro/": {
   "date": "2026-11-16",
-  "hash": "a840de0c2c4efdb1"
+  "hash": "3a4cb545838fcbc2"
  },
  "/benchmarks/compare/claude-opus-4-6-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "53baef16eab49d0b"
+  "hash": "f97c97e048235ec8"
  },
  "/benchmarks/compare/claude-opus-4-6-vs-gemini-3-1-pro/": {
   "date": "2026-11-16",
-  "hash": "11452ae5d733cfda"
+  "hash": "ff8fd161f5ba00cd"
  },
  "/benchmarks/compare/claude-opus-4-7-vs-claude-opus-4-6/": {
   "date": "2026-11-16",
-  "hash": "3cecb0ff3f65fb78"
+  "hash": "6054e0af12b59237"
  },
  "/benchmarks/compare/claude-opus-4-8-vs-claude-opus-4-7/": {
   "date": "2026-11-16",
-  "hash": "dd1157927d696f9e"
+  "hash": "e59b2bc2f0cd0236"
  },
  "/benchmarks/compare/claude-opus-4-8-vs-claude-opus-5/": {
   "date": "2026-11-16",
-  "hash": "454b3a9a89da95a9"
+  "hash": "c0bd58167a4a119b"
  },
  "/benchmarks/compare/claude-opus-5-5-vs-claude-fable-5-1/": {
   "date": "2026-11-26",
-  "hash": "fa6098049b908190"
+  "hash": "ed41bbfc413a0018"
  },
  "/benchmarks/compare/claude-opus-5-5-vs-claude-opus-5/": {
   "date": "2026-11-26",
-  "hash": "c21fd46156cefd67"
+  "hash": "a0881fec34cf714a"
  },
  "/benchmarks/compare/claude-opus-5-5-vs-claude-sonnet-5-5/": {
   "date": "2026-11-26",
-  "hash": "786c487c06b9c734"
+  "hash": "95adb8fda2de9736"
  },
  "/benchmarks/compare/claude-opus-5-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "fa44f8d15b7d3ce2"
+  "hash": "292f31548cf23a4d"
  },
  "/benchmarks/compare/claude-opus-5-vs-gemini-3-pro/": {
   "date": "2026-11-16",
-  "hash": "14bcb11c50586e76"
+  "hash": "9314d480b3cca911"
  },
  "/benchmarks/compare/claude-opus-5-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "3f71d0f7b9d57790"
+  "hash": "ee7fd8980693eddd"
  },
  "/benchmarks/compare/claude-sonnet-4-5-vs-claude-haiku-4-5/": {
   "date": "2026-11-16",
-  "hash": "e64255f34fdc103d"
+  "hash": "b226a4268a4624b5"
  },
  "/benchmarks/compare/claude-sonnet-4-5-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "0b5d102ef9d2314d"
+  "hash": "00629ca45328d7ac"
  },
  "/benchmarks/compare/claude-sonnet-4-5-vs-gemini-2-5-pro/": {
   "date": "2026-11-16",
-  "hash": "88bfbd9c22097abd"
+  "hash": "274b8dc81ab0d96a"
  },
  "/benchmarks/compare/claude-sonnet-4-5-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "7122b4382f54766c"
+  "hash": "346c5116607b82f3"
  },
  "/benchmarks/compare/claude-sonnet-4-6-vs-claude-sonnet-4-5/": {
   "date": "2026-11-16",
-  "hash": "e23495f165d3c090"
+  "hash": "07aa4a549e57f791"
  },
  "/benchmarks/compare/claude-sonnet-5-5-vs-claude-sonnet-5/": {
   "date": "2026-11-26",
-  "hash": "5a09e3b4e3c60a48"
+  "hash": "27d54c67837054c5"
  },
  "/benchmarks/compare/claude-sonnet-5-vs-claude-sonnet-4-5/": {
   "date": "2026-11-16",
-  "hash": "e2806385743b63ae"
+  "hash": "6561a593ac53df4f"
  },
  "/benchmarks/compare/claude-sonnet-5-vs-gpt-5-mini/": {
   "date": "2026-11-16",
-  "hash": "90521778f7f3206d"
+  "hash": "bca198d4138f6f1f"
  },
  "/benchmarks/compare/command-a-vs-llama-3-3-70b/": {
   "date": "2026-11-16",
-  "hash": "f570bfb7321f40bf"
+  "hash": "6799afff0e38edc9"
  },
  "/benchmarks/compare/corx1-5-vs-gemma-3-4b/": {
   "date": "2026-11-16",
-  "hash": "41486ff6c3b0457e"
+  "hash": "dd666514534c79d6"
  },
  "/benchmarks/compare/corx1-5-vs-llama-3-2-1b/": {
   "date": "2026-11-16",
-  "hash": "d3805771a1cfd925"
+  "hash": "f7a235d2cfc1daba"
  },
  "/benchmarks/compare/corx3-8-27b-vs-corx1-5/": {
   "date": "2026-11-16",
-  "hash": "c4c0c31b88220055"
+  "hash": "4ca0caef38ac4981"
  },
  "/benchmarks/compare/corx3-8-27b-vs-gemma-3-27b/": {
   "date": "2026-11-16",
-  "hash": "4cf9fed4b1f80770"
+  "hash": "2b70e2eff23daa0b"
  },
  "/benchmarks/compare/corx3-8-27b-vs-gpt-oss-20b/": {
   "date": "2026-11-16",
-  "hash": "f118321a2ee3d78e"
+  "hash": "cbecf181ce17c0f1"
  },
  "/benchmarks/compare/corx3-8-27b-vs-llama-3-3-70b/": {
   "date": "2026-11-16",
-  "hash": "c2e05682f49745b0"
+  "hash": "e3e49e7e993bea99"
  },
  "/benchmarks/compare/corx3-8-27b-vs-mistral-small-3-2/": {
   "date": "2026-11-16",
-  "hash": "59c8b25b17c862f2"
+  "hash": "5630e148c83061f5"
  },
  "/benchmarks/compare/corx3-8-27b-vs-qwen2-5-32b/": {
   "date": "2026-11-16",
-  "hash": "1594420718439042"
+  "hash": "f8e168414622fffa"
  },
  "/benchmarks/compare/corx3-8-27b-vs-qwen3-32b/": {
   "date": "2026-11-16",
-  "hash": "788c1111869bed38"
+  "hash": "017e1e73b9fe1cce"
  },
  "/benchmarks/compare/corx3-8-27b-vs-qwen3-8-27b/": {
   "date": "2026-11-16",
-  "hash": "7fbd8a8ae331d86b"
+  "hash": "c99c33a310bba5d4"
  },
  "/benchmarks/compare/deepseek-r1-distill-32b-vs-qwq-32b/": {
   "date": "2026-11-16",
-  "hash": "6492dd6bf3e22d72"
+  "hash": "1937f584d7001683"
  },
  "/benchmarks/compare/deepseek-r1-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "d428819fade01bd3"
+  "hash": "38d1da93e384c166"
  },
  "/benchmarks/compare/deepseek-r1-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "a165456f65a13540"
+  "hash": "38831c163b59866e"
  },
  "/benchmarks/compare/deepseek-v3-2-vs-claude-sonnet-4-5/": {
   "date": "2026-11-16",
-  "hash": "13dc98f56d767667"
+  "hash": "58b82219887d487e"
  },
  "/benchmarks/compare/deepseek-v3-2-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "a60b502f9225e75c"
+  "hash": "e983fedb49552fdd"
  },
  "/benchmarks/compare/deepseek-v4-1-flash-vs-deepseek-v4-pro/": {
   "date": "2026-11-16",
-  "hash": "44bfa14d21b73b67"
+  "hash": "f54530e22f63b676"
  },
  "/benchmarks/compare/deepseek-v4-1-flash-vs-qwen3-8-max/": {
   "date": "2026-11-26",
-  "hash": "a0045d8b276521d5"
+  "hash": "ecefadbc3d7e02e5"
  },
  "/benchmarks/compare/deepseek-v4-pro-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "4a89753941bbd1e6"
+  "hash": "5471b5f1daebbfd2"
  },
  "/benchmarks/compare/exaone-4-32b-vs-qwen3-32b/": {
   "date": "2026-11-16",
-  "hash": "635b11ee7fc72985"
+  "hash": "2377f541c2fe1054"
  },
  "/benchmarks/compare/falcon-h1-34b-vs-qwen3-32b/": {
   "date": "2026-11-16",
-  "hash": "4e56e1b112abed3b"
+  "hash": "b41010bba8923a3e"
  },
  "/benchmarks/compare/gemini-1-5-pro-vs-gemini-2-5-pro/": {
   "date": "2026-11-16",
-  "hash": "4b53f2c7860ce699"
+  "hash": "a7329c216469a74a"
  },
  "/benchmarks/compare/gemini-2-5-flash-vs-gpt-5-mini/": {
   "date": "2026-11-16",
-  "hash": "0c5465f72c4c5eaa"
+  "hash": "72b33d864b592d05"
  },
  "/benchmarks/compare/gemini-2-5-pro-vs-gemini-3-pro/": {
   "date": "2026-11-16",
-  "hash": "57a733d50745c8da"
+  "hash": "5c45b4c11872a023"
  },
  "/benchmarks/compare/gemini-3-1-pro-vs-gemini-3-pro/": {
   "date": "2026-11-16",
-  "hash": "4bb9bf2402527216"
+  "hash": "dc3ea52c31fd7dcb"
  },
  "/benchmarks/compare/gemini-3-8-flash-vs-deepseek-v4-1-flash/": {
   "date": "2026-11-26",
-  "hash": "bd7459bfb5e68144"
+  "hash": "0ec154614fadc856"
  },
  "/benchmarks/compare/gemini-3-8-flash-vs-gemini-3-5-flash/": {
   "date": "2026-11-26",
-  "hash": "6202c578df539708"
+  "hash": "4b10974c21f14708"
  },
  "/benchmarks/compare/gemini-3-flash-vs-gemini-2-5-flash/": {
   "date": "2026-11-16",
-  "hash": "da97a13d0a4c4538"
+  "hash": "c122121c425b47c0"
  },
  "/benchmarks/compare/gemini-4-carbon-vs-gemini-4-argon/": {
   "date": "2026-11-26",
-  "hash": "c5c45d43c68fa7ca"
+  "hash": "93448e4504a927da"
  },
  "/benchmarks/compare/gemini-4-hydrogen-vs-gemini-3-8-flash/": {
   "date": "2026-11-26",
-  "hash": "d42db15c82893aca"
+  "hash": "71a29ebb3692fc91"
  },
  "/benchmarks/compare/gemini-4-neon-vs-gemini-4-carbon/": {
   "date": "2026-11-26",
-  "hash": "cbc1b440694fbab6"
+  "hash": "0c848d867de1664d"
  },
  "/benchmarks/compare/gemma-2-27b-vs-gemma-3-27b/": {
   "date": "2026-11-16",
-  "hash": "970b6f0f4a6bab44"
+  "hash": "d2b02728def41339"
  },
  "/benchmarks/compare/gemma-3-27b-vs-llama-3-3-70b/": {
   "date": "2026-11-16",
-  "hash": "c1da6bbc1a80dc2b"
+  "hash": "ae2f59de272dd91d"
  },
  "/benchmarks/compare/gemma-3-27b-vs-qwen3-32b/": {
   "date": "2026-11-16",
-  "hash": "2c0294dffb80a9c4"
+  "hash": "08bb406b72c1eea0"
  },
  "/benchmarks/compare/glm-4-6-vs-claude-sonnet-4-5/": {
   "date": "2026-11-16",
-  "hash": "7c7f6941efbcdf72"
+  "hash": "a9aab8505ea8f01c"
  },
  "/benchmarks/compare/glm-4-6-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "e7e21f01b47fabc6"
+  "hash": "751526d5866de29d"
  },
  "/benchmarks/compare/glm-5-3-vs-claude-opus-5/": {
   "date": "2026-11-16",
-  "hash": "e63665c2754c3cd1"
+  "hash": "53b0b42e800bb3df"
  },
  "/benchmarks/compare/glm-5-3-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "405fddaa4493a05f"
+  "hash": "6e6816e06d4bb0c3"
  },
  "/benchmarks/compare/glm-5-3-vs-glm-4-6/": {
   "date": "2026-11-16",
-  "hash": "cbb94d2eddabd4dc"
+  "hash": "c4900ed40a918f24"
  },
  "/benchmarks/compare/glm-5-3-vs-kimi-k3/": {
   "date": "2026-11-16",
-  "hash": "68d228929f6f9df8"
+  "hash": "007206237e56e42a"
  },
  "/benchmarks/compare/glm-5-vs-glm-4-6/": {
   "date": "2026-11-16",
-  "hash": "70e2dbcd977b26c8"
+  "hash": "defd725543b0583a"
  },
  "/benchmarks/compare/glm-5-vs-glm-5-3/": {
   "date": "2026-11-16",
-  "hash": "a99722dea770d89e"
+  "hash": "0260d758c9805fe7"
  },
  "/benchmarks/compare/gpt-4-1-vs-gemini-2-5-pro/": {
   "date": "2026-11-16",
-  "hash": "bcbff13fdecac3d8"
+  "hash": "8327286dd02b6556"
  },
  "/benchmarks/compare/gpt-4-turbo-vs-gpt-4o/": {
   "date": "2026-11-16",
-  "hash": "977d779484270e81"
+  "hash": "7668be79cde00136"
  },
  "/benchmarks/compare/gpt-4o-mini-vs-gemini-2-0-flash/": {
   "date": "2026-11-16",
-  "hash": "ca9ed1dcc9070865"
+  "hash": "1dc096625f14e405"
  },
  "/benchmarks/compare/gpt-4o-vs-claude-3-5-sonnet/": {
   "date": "2026-11-16",
-  "hash": "3f8f2c2e3c4eb4a2"
+  "hash": "ac9fc274774f2e65"
  },
  "/benchmarks/compare/gpt-4o-vs-gpt-4-1/": {
   "date": "2026-11-16",
-  "hash": "d130207bc55606e1"
+  "hash": "f69234848f6ce571"
  },
  "/benchmarks/compare/gpt-5-2-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "e5c67cc205f74c31"
+  "hash": "b894d255cbd49271"
  },
  "/benchmarks/compare/gpt-5-2-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "5452f0952da11ae9"
+  "hash": "f7d722d63963f1b3"
  },
  "/benchmarks/compare/gpt-5-5-vs-claude-opus-4-7/": {
   "date": "2026-11-16",
-  "hash": "28f5b9b961138daf"
+  "hash": "8644a900b05bc719"
  },
  "/benchmarks/compare/gpt-5-5-vs-gemini-3-1-pro/": {
   "date": "2026-11-16",
-  "hash": "325d199ba7494a9e"
+  "hash": "9de2ef44051074e7"
  },
  "/benchmarks/compare/gpt-5-6-luna-vs-gemini-3-5-flash/": {
   "date": "2026-11-16",
-  "hash": "39f5f1dd5487de78"
+  "hash": "3179e7ad0576a458"
  },
  "/benchmarks/compare/gpt-5-6-sol-vs-claude-opus-5/": {
   "date": "2026-11-16",
-  "hash": "b0351f77eeb8b539"
+  "hash": "4b135629d3503b84"
  },
  "/benchmarks/compare/gpt-5-6-sol-vs-gpt-5-6-terra/": {
   "date": "2026-11-26",
-  "hash": "4f883a76188b2fa1"
+  "hash": "c3b83225c05006bc"
  },
  "/benchmarks/compare/gpt-5-mini-vs-claude-haiku-4-5/": {
   "date": "2026-11-16",
-  "hash": "3ccd2e9a1507dfbe"
+  "hash": "6e1571aff09d5d7b"
  },
  "/benchmarks/compare/gpt-5-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "3c888e8323e9d6f7"
+  "hash": "19293a708a9403ea"
  },
  "/benchmarks/compare/gpt-5-vs-gemini-3-pro/": {
   "date": "2026-11-16",
-  "hash": "84e709425bbcf7c3"
+  "hash": "838a0d770f464020"
  },
  "/benchmarks/compare/gpt-5-vs-gpt-5-mini/": {
   "date": "2026-11-16",
-  "hash": "6627c8c749680497"
+  "hash": "d5a4f80c7a5e35d1"
  },
  "/benchmarks/compare/gpt-6-1-sol-vs-claude-sonnet-5-5/": {
   "date": "2026-11-26",
-  "hash": "385b588c6f29af51"
+  "hash": "302d28ebe23807b4"
  },
  "/benchmarks/compare/gpt-6-1-sol-vs-grok-4-7/": {
   "date": "2026-11-26",
-  "hash": "616099c047deaa0f"
+  "hash": "6a0c6ebd100f86a7"
  },
  "/benchmarks/compare/gpt-6-1-terra-vs-gpt-5-6-terra/": {
   "date": "2026-11-26",
-  "hash": "920757eeeded18ed"
+  "hash": "bec3c7f744bbc5a8"
  },
  "/benchmarks/compare/gpt-6-2-astra-vs-gemini-4-carbon/": {
   "date": "2026-11-26",
-  "hash": "fcabff38dade08d1"
+  "hash": "3811fcbb40b5ac3c"
  },
  "/benchmarks/compare/gpt-6-2-astra-vs-gpt-6-astra/": {
   "date": "2026-11-26",
-  "hash": "914e992d7525ac8c"
+  "hash": "8168ef0c45e2e91f"
  },
  "/benchmarks/compare/gpt-6-2-sol-vs-claude-sonnet-5-5/": {
   "date": "2026-11-26",
-  "hash": "f0a42588c504094e"
+  "hash": "b83b4fbc35788272"
  },
  "/benchmarks/compare/gpt-6-2-sol-vs-gpt-6-1-sol/": {
   "date": "2026-11-26",
-  "hash": "0ca0c55afab98ef7"
+  "hash": "6869de907a47c435"
  },
  "/benchmarks/compare/gpt-6-astra-vs-claude-fable-5-1/": {
   "date": "2026-11-26",
-  "hash": "7ca854af2498b75c"
+  "hash": "7baafb4b35017cf5"
  },
  "/benchmarks/compare/gpt-6-astra-vs-claude-opus-5-5/": {
   "date": "2026-11-26",
-  "hash": "f5231b1e265ef902"
+  "hash": "b3f7c5d940963b40"
  },
  "/benchmarks/compare/gpt-6-astra-vs-gemini-3-8-flash/": {
   "date": "2026-11-26",
-  "hash": "67437f5ef3f6a294"
+  "hash": "10b6999b96cf7ff7"
  },
  "/benchmarks/compare/gpt-6-astra-vs-gpt-5-6-sol/": {
   "date": "2026-11-26",
-  "hash": "638685e9960dc526"
+  "hash": "0ba169a26387957a"
  },
  "/benchmarks/compare/gpt-6-luna-vs-claude-haiku-5-5/": {
   "date": "2026-11-26",
-  "hash": "c056a5d8ee78ee90"
+  "hash": "345b516a28a10e9d"
  },
  "/benchmarks/compare/gpt-oss-120b-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "e474d8a90efcc2da"
+  "hash": "066909167a495406"
  },
  "/benchmarks/compare/gpt-oss-120b-vs-qwen3-235b-a22b/": {
   "date": "2026-11-16",
-  "hash": "49337d3e0dfd56e6"
+  "hash": "c1f99a4bce1a2b06"
  },
  "/benchmarks/compare/gpt-oss-20b-vs-qwen3-30b-a3b/": {
   "date": "2026-11-16",
-  "hash": "0c202f7be0ff6fe5"
+  "hash": "4342510ab6fd4d5b"
  },
  "/benchmarks/compare/grok-4-7-vs-grok-4/": {
   "date": "2026-11-16",
-  "hash": "a7f0f343f2c42401"
+  "hash": "9e2e4d0fb2138e9e"
  },
  "/benchmarks/compare/grok-4-fast-vs-gemini-2-5-flash/": {
   "date": "2026-11-16",
-  "hash": "ff9af354f1eca231"
+  "hash": "8ca2b9954963e923"
  },
  "/benchmarks/compare/grok-4-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "bbed16249704ccc8"
+  "hash": "8e6c9f25ec6c9b89"
  },
  "/benchmarks/compare/grok-4-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "96c1afea8fb6cf97"
+  "hash": "cec91d5041ae004e"
  },
  "/benchmarks/compare/grok-code-fast-1-vs-qwen3-coder-480b/": {
   "date": "2026-11-16",
-  "hash": "a1b55727fff60500"
+  "hash": "f192ca3f6ed1b110"
  },
  "/benchmarks/compare/kimi-k2-6-vs-kimi-k2-thinking/": {
   "date": "2026-11-16",
-  "hash": "4da4f95226e1782c"
+  "hash": "63f1a54c60b02cfb"
  },
  "/benchmarks/compare/kimi-k2-6-vs-kimi-k3/": {
   "date": "2026-11-16",
-  "hash": "85b406e963a8e444"
+  "hash": "7ac22789bae80078"
  },
  "/benchmarks/compare/kimi-k2-thinking-vs-claude-opus-4-5/": {
   "date": "2026-11-16",
-  "hash": "bff65fdb6cd99dd8"
+  "hash": "47f9300d1d1d5348"
  },
  "/benchmarks/compare/kimi-k2-thinking-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "6cbb384853d6cb60"
+  "hash": "84790c7286599e0c"
  },
  "/benchmarks/compare/kimi-k2-vs-kimi-k2-thinking/": {
   "date": "2026-11-16",
-  "hash": "821b7ac6e427b18f"
+  "hash": "eee9b9b3b0a8e57e"
  },
  "/benchmarks/compare/kimi-k3-vs-claude-opus-5/": {
   "date": "2026-11-16",
-  "hash": "69855523542ca99d"
+  "hash": "0a327e0e2088456a"
  },
  "/benchmarks/compare/kimi-k3-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "1ae75fed176282d1"
+  "hash": "022d87bdb720bacb"
  },
  "/benchmarks/compare/kimi-k3-vs-glm-5-3/": {
   "date": "2026-11-16",
-  "hash": "3a9a2f11364dac49"
+  "hash": "9bbfc225a5f30fec"
  },
  "/benchmarks/compare/kimi-k3-vs-kimi-k2-thinking/": {
   "date": "2026-11-16",
-  "hash": "346880e661fea0d9"
+  "hash": "a199e72a4baca1b6"
  },
  "/benchmarks/compare/llama-3-1-70b-vs-llama-3-3-70b/": {
   "date": "2026-11-16",
-  "hash": "a99d1227e2f3c619"
+  "hash": "93358bc174fa0ef1"
  },
  "/benchmarks/compare/llama-3-3-70b-vs-qwen2-5-72b/": {
   "date": "2026-11-16",
-  "hash": "2dc81f76dd6990df"
+  "hash": "1be5dfffb284cf0d"
  },
  "/benchmarks/compare/llama-4-maverick-vs-deepseek-v3/": {
   "date": "2026-11-16",
-  "hash": "aec156497ceb5ac7"
+  "hash": "f20fe5d791f2301a"
  },
  "/benchmarks/compare/llama-4-maverick-vs-qwen3-235b-a22b/": {
   "date": "2026-11-16",
-  "hash": "a3176836d1ef99ca"
+  "hash": "2bd481fe1027a6af"
  },
  "/benchmarks/compare/minimax-m2-5-vs-minimax-m2/": {
   "date": "2026-11-16",
-  "hash": "0f23cb5e6898b999"
+  "hash": "2bfab400fc76a183"
  },
  "/benchmarks/compare/minimax-m2-vs-glm-4-6/": {
   "date": "2026-11-16",
-  "hash": "a7b15a7db1c9ba58"
+  "hash": "b89fd3d5df528cab"
  },
  "/benchmarks/compare/minimax-m3-1-flash-vs-minimax-m3/": {
   "date": "2026-11-26",
-  "hash": "ef61123f241a70e1"
+  "hash": "8e4f77bc2bdef456"
  },
  "/benchmarks/compare/minimax-m3-vs-minimax-m2/": {
   "date": "2026-11-26",
-  "hash": "a862ca352b99e46f"
+  "hash": "af890eecc78b47f5"
  },
  "/benchmarks/compare/mistral-7b-vs-qwen2-5-7b/": {
   "date": "2026-11-16",
-  "hash": "cb59339e9714c1ef"
+  "hash": "aaf857278e001992"
  },
  "/benchmarks/compare/mistral-large-4-vs-deepseek-v4-pro/": {
   "date": "2026-11-16",
-  "hash": "4bdeb96e41506b9b"
+  "hash": "2cd6a5b86f69de00"
  },
  "/benchmarks/compare/mistral-large-4-vs-kimi-k3/": {
   "date": "2026-11-16",
-  "hash": "daa5c950a375657b"
+  "hash": "a70553a88504e255"
  },
  "/benchmarks/compare/mistral-medium-3-vs-gpt-4-1-mini/": {
   "date": "2026-11-16",
-  "hash": "75220099a7bd9977"
+  "hash": "97b3bc59778f3baf"
  },
  "/benchmarks/compare/mistral-nemo-vs-llama-3-1-8b/": {
   "date": "2026-11-16",
-  "hash": "b54c1b510bb75c07"
+  "hash": "eca19bf709e9f06c"
  },
  "/benchmarks/compare/mistral-small-3-2-vs-gemma-3-27b/": {
   "date": "2026-11-16",
-  "hash": "84f5c65672ea54cb"
+  "hash": "9f8d7d99c308d10b"
  },
  "/benchmarks/compare/nemotron-nano-9b-vs-qwen3-8b/": {
   "date": "2026-11-16",
-  "hash": "30cdf523de4e62d9"
+  "hash": "74e4a49ff7c26453"
  },
  "/benchmarks/compare/nova-pro-vs-gpt-4o/": {
   "date": "2026-11-16",
-  "hash": "e1422dad0dc299a3"
+  "hash": "73fb5154755ff261"
  },
  "/benchmarks/compare/o3-vs-gpt-5/": {
   "date": "2026-11-16",
-  "hash": "189b4c59b430e2a7"
+  "hash": "d1a48aba29acf8c4"
  },
  "/benchmarks/compare/o4-mini-vs-gpt-5-mini/": {
   "date": "2026-11-16",
-  "hash": "3e87280907750889"
+  "hash": "c1d19e8d49c4b48e"
  },
  "/benchmarks/compare/phi-4-vs-gemma-3-12b/": {
   "date": "2026-11-16",
-  "hash": "d44c75437d5407ad"
+  "hash": "5f5e868bb4d0ef67"
  },
  "/benchmarks/compare/phi-4-vs-qwen3-14b/": {
   "date": "2026-11-16",
-  "hash": "64a3ae902d015881"
+  "hash": "f8892acb50239324"
  },
  "/benchmarks/compare/qwen3-14b-vs-gemma-3-12b/": {
   "date": "2026-11-16",
-  "hash": "c553b9cea45c31c3"
+  "hash": "5ecf0e3b97bfca8a"
  },
  "/benchmarks/compare/qwen3-235b-a22b-vs-deepseek-v3-2/": {
   "date": "2026-11-16",
-  "hash": "d9a53a81e5224a8a"
+  "hash": "5b01986ea1eca96f"
  },
  "/benchmarks/compare/qwen3-4b-vs-gemma-3-4b/": {
   "date": "2026-11-16",
-  "hash": "81806fbbbb897fe8"
+  "hash": "572f291353e2cd46"
  },
  "/benchmarks/compare/qwen3-5-397b-a17b-vs-qwen3-235b-a22b/": {
   "date": "2026-11-16",
-  "hash": "c0cbc2a28a0e21b0"
+  "hash": "83a9034c61f90d6f"
  },
  "/benchmarks/compare/qwen3-8-27b-vs-gemma-3-27b/": {
   "date": "2026-11-16",
-  "hash": "adf9a6ee789309a6"
+  "hash": "8683cdb6f7a7fccc"
  },
  "/benchmarks/compare/qwen3-8-max-vs-glm-5-3/": {
   "date": "2026-11-26",
-  "hash": "2fa58a293e8a63bf"
+  "hash": "6689a0fa0ffedc64"
  },
  "/benchmarks/compare/qwen3-8-max-vs-kimi-k3/": {
   "date": "2026-11-26",
-  "hash": "7c32680bc4898b87"
+  "hash": "c0ecd6773fb23d4e"
  },
  "/benchmarks/compare/qwen3-8-max-vs-qwen3-max/": {
   "date": "2026-11-26",
-  "hash": "238678b17e0cab61"
+  "hash": "5fe217b93555b1c0"
  },
  "/benchmarks/compare/qwen3-8b-vs-llama-3-1-8b/": {
   "date": "2026-11-16",
-  "hash": "2dcc7478716d5d62"
+  "hash": "38c295a73ea2ff14"
  },
  "/benchmarks/compare/qwen3-coder-480b-vs-claude-sonnet-4-5/": {
   "date": "2026-11-16",
-  "hash": "18639474ac6f95a1"
+  "hash": "59cd20f56a361dbd"
  },
  "/benchmarks/compare/qwen3-coder-480b-vs-glm-4-6/": {
   "date": "2026-11-16",
-  "hash": "f282590f841f419f"
+  "hash": "729feb90698b738d"
  },
  "/benchmarks/compare/qwen4-max-vs-qwen3-8-max/": {
   "date": "2026-11-26",
-  "hash": "24fc5716a3a0a0ae"
+  "hash": "a7ed5251f222d1b2"
  },
  "/benchmarks/compare/qwq-32b-vs-qwen3-32b/": {
   "date": "2026-11-16",
-  "hash": "46464cfcbf11c64e"
+  "hash": "3cb9b00057ddd21b"
  },
  "/benchmarks/leaderboard/": {
   "date": "2026-11-26",
-  "hash": "1bd8e876959824e8"
+  "hash": "7d71c6039cf91bff"
  },
  "/benchmarks/models/arctic/": {
   "date": "2026-11-16",
-  "hash": "1aefc97f7857675d"
+  "hash": "dd7be254aba6659a"
  },
  "/benchmarks/models/claude-3-5-haiku/": {
   "date": "2026-11-26",
-  "hash": "86192d0afb57f45a"
+  "hash": "e1c6583a69e5e9a6"
  },
  "/benchmarks/models/claude-3-5-sonnet/": {
   "date": "2026-11-26",
-  "hash": "cb873c537a545a85"
+  "hash": "a2d8384b4d5d3071"
  },
  "/benchmarks/models/claude-3-7-sonnet/": {
   "date": "2026-11-26",
-  "hash": "71cbaedc8ba67705"
+  "hash": "02d9750ed6984353"
  },
  "/benchmarks/models/claude-3-opus/": {
   "date": "2026-11-26",
-  "hash": "687dbd6be0171dd3"
+  "hash": "b036a5e11ffebcf7"
  },
  "/benchmarks/models/claude-fable-5-1/": {
   "date": "2026-11-26",
-  "hash": "7c574d5aee3abd5c"
+  "hash": "0e0d90d0cf463165"
  },
  "/benchmarks/models/claude-fable-5-2/": {
   "date": "2026-11-26",
-  "hash": "b629cbafd5228c76"
+  "hash": "fc6e2071d3bad14b"
  },
  "/benchmarks/models/claude-fable-5/": {
   "date": "2026-11-26",
-  "hash": "15dc548e02610685"
+  "hash": "c6caba3521055259"
  },
  "/benchmarks/models/claude-haiku-4-5/": {
   "date": "2026-11-26",
-  "hash": "d918a3129f7a1629"
+  "hash": "f726d0d3ffbd3ca2"
  },
  "/benchmarks/models/claude-haiku-5-5/": {
   "date": "2026-11-26",
-  "hash": "a71f92123e77038e"
+  "hash": "f9ae24bf193faf3f"
  },
  "/benchmarks/models/claude-mythos-5-1/": {
   "date": "2026-11-26",
-  "hash": "94daed5cb3d761f9"
+  "hash": "72c182dca14a758b"
  },
  "/benchmarks/models/claude-mythos-5-2/": {
   "date": "2026-11-26",
-  "hash": "80174625ef2a9752"
+  "hash": "ab97cb06ed67e406"
  },
  "/benchmarks/models/claude-mythos-5/": {
   "date": "2026-11-26",
-  "hash": "c15fce23d3e56d2d"
+  "hash": "32280cb1b6450ceb"
  },
  "/benchmarks/models/claude-opus-4-1/": {
   "date": "2026-11-26",
-  "hash": "866c6e1c5bfe30af"
+  "hash": "81cda77f87681b27"
  },
  "/benchmarks/models/claude-opus-4-5/": {
   "date": "2026-11-26",
-  "hash": "d8a43e6991748477"
+  "hash": "8776edc726842031"
  },
  "/benchmarks/models/claude-opus-4-6/": {
   "date": "2026-11-26",
-  "hash": "8b0aec44ef6fe436"
+  "hash": "9f58abb6e1c9f4b7"
  },
  "/benchmarks/models/claude-opus-4-7/": {
   "date": "2026-11-26",
-  "hash": "bc5e64f658e0d0c1"
+  "hash": "63a2b170bb4085f5"
  },
  "/benchmarks/models/claude-opus-4-8/": {
   "date": "2026-11-26",
-  "hash": "49f5fc675387f740"
+  "hash": "e7d48868074cb491"
  },
  "/benchmarks/models/claude-opus-5-5/": {
   "date": "2026-11-26",
-  "hash": "88d96962a7ef22d8"
+  "hash": "81586a4be1f08b7e"
  },
  "/benchmarks/models/claude-opus-5/": {
   "date": "2026-11-26",
-  "hash": "ff7433b31911d356"
+  "hash": "4e406e197b5172dd"
  },
  "/benchmarks/models/claude-sonnet-4-5/": {
   "date": "2026-11-26",
-  "hash": "a4055145aff28e18"
+  "hash": "b9d641a9fa3d6707"
  },
  "/benchmarks/models/claude-sonnet-4-6/": {
   "date": "2026-11-26",
-  "hash": "c6a5332406025f4c"
+  "hash": "96ae258c91c27055"
  },
  "/benchmarks/models/claude-sonnet-4/": {
   "date": "2026-11-26",
-  "hash": "15bea55975416c7c"
+  "hash": "cc47e074f50e7b12"
  },
  "/benchmarks/models/claude-sonnet-5-5/": {
   "date": "2026-11-26",
-  "hash": "df65b83887f47421"
+  "hash": "fc638c204cf999ce"
  },
  "/benchmarks/models/claude-sonnet-5/": {
   "date": "2026-11-26",
-  "hash": "a4b6505c5bda7381"
+  "hash": "f5ee1528a35cdb31"
  },
  "/benchmarks/models/codestral-2508/": {
   "date": "2026-11-16",
-  "hash": "e2c2053bb7119be5"
+  "hash": "5704dfbdc4ee46bf"
  },
  "/benchmarks/models/command-a/": {
   "date": "2026-11-16",
-  "hash": "4341cbdcb50ee55e"
+  "hash": "0a931eb039c18307"
  },
  "/benchmarks/models/command-r-plus/": {
   "date": "2026-11-16",
-  "hash": "bfb2e752b28494e5"
+  "hash": "94b978ab3bc4b4d9"
  },
  "/benchmarks/models/command-r7b/": {
   "date": "2026-11-16",
-  "hash": "91f5e70443d6cac4"
+  "hash": "fa7fd82f02cbfaf9"
  },
  "/benchmarks/models/corx1-5/": {
   "date": "2026-11-16",
-  "hash": "a226b459f864638c"
+  "hash": "f3d93f09d8cf8115"
  },
  "/benchmarks/models/corx3-8-27b/": {
   "date": "2026-11-16",
-  "hash": "d8070116e6220404"
+  "hash": "ce70a33e7ef87011"
  },
  "/benchmarks/models/dbrx/": {
   "date": "2026-11-16",
-  "hash": "7264edccc6ec44f8"
+  "hash": "78942593e4cdfac0"
  },
  "/benchmarks/models/deepseek-coder-v2/": {
   "date": "2026-11-16",
-  "hash": "77883603186ec047"
+  "hash": "7d76a1e7fa718468"
  },
  "/benchmarks/models/deepseek-r1-distill-32b/": {
   "date": "2026-11-26",
-  "hash": "46a8cf7d2b490a28"
+  "hash": "65ebd78c786c953d"
  },
  "/benchmarks/models/deepseek-r1-distill-8b/": {
   "date": "2026-11-16",
-  "hash": "029852e573c37182"
+  "hash": "e7635bf5fed65eae"
  },
  "/benchmarks/models/deepseek-r1/": {
   "date": "2026-11-26",
-  "hash": "d6530b60f7828cfd"
+  "hash": "3cc911d4b9669f31"
  },
  "/benchmarks/models/deepseek-v3-1/": {
   "date": "2026-11-26",
-  "hash": "125f7cc11ca2b923"
+  "hash": "12d559199b9f33a4"
  },
  "/benchmarks/models/deepseek-v3-2/": {
   "date": "2026-11-26",
-  "hash": "63dc439bed6f6eba"
+  "hash": "188e7d4b29a8adaa"
  },
  "/benchmarks/models/deepseek-v3/": {
   "date": "2026-11-26",
-  "hash": "5d742458940082d6"
+  "hash": "0fab3943f4804123"
  },
  "/benchmarks/models/deepseek-v4-1-flash/": {
   "date": "2026-11-26",
-  "hash": "4e3fc1efb93cb21e"
+  "hash": "ceecbb209ced851a"
  },
  "/benchmarks/models/deepseek-v4-pro/": {
   "date": "2026-11-16",
-  "hash": "b61ea837e5fc5a33"
+  "hash": "6a53ef25073b2896"
  },
  "/benchmarks/models/devstral-medium/": {
   "date": "2026-11-16",
-  "hash": "967a2247d3b69996"
+  "hash": "ff82b9f8a6fcc91d"
  },
  "/benchmarks/models/dots-llm1/": {
   "date": "2026-11-16",
-  "hash": "d2172874ad963bd2"
+  "hash": "b91794dc8d6070bd"
  },
  "/benchmarks/models/ernie-4-5-300b/": {
   "date": "2026-11-26",
-  "hash": "ec2181d626aa9bc3"
+  "hash": "24d2e6f0bf0cc1ab"
  },
  "/benchmarks/models/ernie-5-5-flash-preview/": {
   "date": "2026-11-26",
-  "hash": "09fe5959330c6b61"
+  "hash": "1b060032de65bdaa"
  },
  "/benchmarks/models/ernie-x1/": {
   "date": "2026-11-26",
-  "hash": "34788564e9e1b0fd"
+  "hash": "e1decdcaa02eeb7d"
  },
  "/benchmarks/models/exaone-4-32b/": {
   "date": "2026-11-26",
-  "hash": "ca08bce61313b02d"
+  "hash": "599bf9b7c890b7f4"
  },
  "/benchmarks/models/falcon-180b/": {
   "date": "2026-11-16",
-  "hash": "1ce4f7de3c9d4777"
+  "hash": "6fbb6f55d75a7d77"
  },
  "/benchmarks/models/falcon-3-10b/": {
   "date": "2026-11-16",
-  "hash": "706047cf7d216d68"
+  "hash": "b6bc019bb975b747"
  },
  "/benchmarks/models/falcon-h1-34b/": {
   "date": "2026-11-16",
-  "hash": "cfd68cf5715a5509"
+  "hash": "ebc75ff72909f51a"
  },
  "/benchmarks/models/gemini-1-5-flash/": {
   "date": "2026-11-26",
-  "hash": "fb9b3ba45929876f"
+  "hash": "efc731fb493e5784"
  },
  "/benchmarks/models/gemini-1-5-pro/": {
   "date": "2026-11-26",
-  "hash": "385140367fb7a990"
+  "hash": "5a67f2abfd8198ab"
  },
  "/benchmarks/models/gemini-2-0-flash-lite/": {
   "date": "2026-11-26",
-  "hash": "5056b113ba04c1dd"
+  "hash": "48abbae0ab3bca7d"
  },
  "/benchmarks/models/gemini-2-0-flash/": {
   "date": "2026-11-26",
-  "hash": "f1e4139fb7056ef2"
+  "hash": "f0deee11e486f85c"
  },
  "/benchmarks/models/gemini-2-5-flash-lite/": {
   "date": "2026-11-26",
-  "hash": "f84f5603ee9cd88a"
+  "hash": "ae9b2048aff1c147"
  },
  "/benchmarks/models/gemini-2-5-flash/": {
   "date": "2026-11-26",
-  "hash": "5bd456e61e2c995b"
+  "hash": "5b76df0348e96ad0"
  },
  "/benchmarks/models/gemini-2-5-pro/": {
   "date": "2026-11-26",
-  "hash": "7bd15b38f4ea8667"
+  "hash": "757ef9a15930bdd4"
  },
  "/benchmarks/models/gemini-3-1-pro/": {
   "date": "2026-11-26",
-  "hash": "2413d31421c6d77c"
+  "hash": "36d0a3834807511a"
  },
  "/benchmarks/models/gemini-3-5-flash/": {
   "date": "2026-11-26",
-  "hash": "2f11bcc14db9f34e"
+  "hash": "e7e9ae4785c2e8de"
  },
  "/benchmarks/models/gemini-3-8-flash/": {
   "date": "2026-11-26",
-  "hash": "89459babea6766cf"
+  "hash": "5f5a1699ecb68db2"
  },
  "/benchmarks/models/gemini-3-flash/": {
   "date": "2026-11-26",
-  "hash": "05a6333c1fef0252"
+  "hash": "d86a3afea1bea751"
  },
  "/benchmarks/models/gemini-3-pro/": {
   "date": "2026-11-26",
-  "hash": "4aecc86f468b190e"
+  "hash": "12dd82c7c95f474d"
  },
  "/benchmarks/models/gemini-4-argon/": {
   "date": "2026-11-26",
-  "hash": "259412c5d4b1b807"
+  "hash": "ee6ca369a0cef1b1"
  },
  "/benchmarks/models/gemini-4-carbon/": {
   "date": "2026-11-26",
-  "hash": "24dcb3c4e7d847e6"
+  "hash": "270d7b7186776bd0"
  },
  "/benchmarks/models/gemini-4-hydrogen/": {
   "date": "2026-11-26",
-  "hash": "0b1e7f050504f124"
+  "hash": "284f0cd3aa0273c6"
  },
  "/benchmarks/models/gemini-4-neon/": {
   "date": "2026-11-26",
-  "hash": "d0344c3f56549652"
+  "hash": "76353c3515d67c08"
  },
  "/benchmarks/models/gemma-2-27b/": {
   "date": "2026-11-26",
-  "hash": "0e7283b48801f84a"
+  "hash": "0004617097c2c82d"
  },
  "/benchmarks/models/gemma-2-9b/": {
   "date": "2026-11-26",
-  "hash": "945de820628852c9"
+  "hash": "d3863bf935c090a1"
  },
  "/benchmarks/models/gemma-3-12b/": {
   "date": "2026-11-26",
-  "hash": "85309ad8551306f6"
+  "hash": "f1debae60cee4093"
  },
  "/benchmarks/models/gemma-3-27b/": {
   "date": "2026-11-26",
-  "hash": "81008e6072aea027"
+  "hash": "118d0a2530d9b3a6"
  },
  "/benchmarks/models/gemma-3-4b/": {
   "date": "2026-11-26",
-  "hash": "030d6c6e7e4cb54a"
+  "hash": "2ac8d9b4d02f5c43"
  },
  "/benchmarks/models/glm-4-5-air/": {
   "date": "2026-11-26",
-  "hash": "9bfb9ef86b907638"
+  "hash": "d007f594c675a043"
  },
  "/benchmarks/models/glm-4-5/": {
   "date": "2026-11-26",
-  "hash": "03c2a5ab87770b2c"
+  "hash": "20fdce1829aa2048"
  },
  "/benchmarks/models/glm-4-6/": {
   "date": "2026-11-26",
-  "hash": "6bbc8f8b90faabdb"
+  "hash": "03d960e8031a1811"
  },
  "/benchmarks/models/glm-4-9b/": {
   "date": "2026-11-16",
-  "hash": "58dac1f080ead9c0"
+  "hash": "cb6a40292e851f75"
  },
  "/benchmarks/models/glm-5-3/": {
   "date": "2026-11-16",
-  "hash": "865977bbaeb578e3"
+  "hash": "427f1873dd580a76"
  },
  "/benchmarks/models/glm-5/": {
   "date": "2026-11-16",
-  "hash": "ffb4132b1afc032d"
+  "hash": "f3b5532f26a70adb"
  },
  "/benchmarks/models/gpt-3-5-turbo/": {
   "date": "2026-11-26",
-  "hash": "46c6fd0e69790d3d"
+  "hash": "f55138ae0c937b2e"
  },
  "/benchmarks/models/gpt-4-1-mini/": {
   "date": "2026-11-26",
-  "hash": "dfd317eb6cef5013"
+  "hash": "66a3f1d13d765d06"
  },
  "/benchmarks/models/gpt-4-1-nano/": {
   "date": "2026-11-26",
-  "hash": "6ecbd51162645b13"
+  "hash": "ef6295f4ec87bcd6"
  },
  "/benchmarks/models/gpt-4-1/": {
   "date": "2026-11-26",
-  "hash": "9b8388e75dc42bc2"
+  "hash": "9eb578492c7b799b"
  },
  "/benchmarks/models/gpt-4-turbo/": {
   "date": "2026-11-26",
-  "hash": "04e9b8ca1f4b56d6"
+  "hash": "b9ae2f9086995e22"
  },
  "/benchmarks/models/gpt-4o-mini/": {
   "date": "2026-11-26",
-  "hash": "8dd6098dde3570f4"
+  "hash": "15b93433dd664e80"
  },
  "/benchmarks/models/gpt-4o/": {
   "date": "2026-11-26",
-  "hash": "76b2dcfd98d90037"
+  "hash": "a95b8521c31d6908"
  },
  "/benchmarks/models/gpt-5-2/": {
   "date": "2026-11-26",
-  "hash": "6b1c103f19dd06fe"
+  "hash": "d40be66a27640762"
  },
  "/benchmarks/models/gpt-5-5/": {
   "date": "2026-11-26",
-  "hash": "39377c24ba86953e"
+  "hash": "c201f3fa7b1f0d2c"
  },
  "/benchmarks/models/gpt-5-6-luna/": {
   "date": "2026-11-26",
-  "hash": "d9e652b64f372924"
+  "hash": "6e4e8ab8990af3f9"
  },
  "/benchmarks/models/gpt-5-6-sol/": {
   "date": "2026-11-26",
-  "hash": "0581e2ed85c7a014"
+  "hash": "694671c8f5e6abec"
  },
  "/benchmarks/models/gpt-5-6-terra/": {
   "date": "2026-11-26",
-  "hash": "e935cb4a8e83a7a5"
+  "hash": "160b8bca0aab8947"
  },
  "/benchmarks/models/gpt-5-mini/": {
   "date": "2026-11-26",
-  "hash": "5047334391a50113"
+  "hash": "7dfece078709cb69"
  },
  "/benchmarks/models/gpt-5-nano/": {
   "date": "2026-11-26",
-  "hash": "e2baeddf2a612c2a"
+  "hash": "22e910c6b21ecd66"
  },
  "/benchmarks/models/gpt-5/": {
   "date": "2026-11-26",
-  "hash": "cfc9e041504fa469"
+  "hash": "1932d6757fa6db6c"
  },
  "/benchmarks/models/gpt-6-1-sol/": {
   "date": "2026-11-26",
-  "hash": "c14e93145b4e6449"
+  "hash": "d1b48634235c289b"
  },
  "/benchmarks/models/gpt-6-1-terra/": {
   "date": "2026-11-26",
-  "hash": "0188454caba003e4"
+  "hash": "fa692e9121624df4"
  },
  "/benchmarks/models/gpt-6-2-astra/": {
   "date": "2026-11-26",
-  "hash": "4ecc01f9a9acc460"
+  "hash": "08554c353c2d6157"
  },
  "/benchmarks/models/gpt-6-2-sol/": {
   "date": "2026-11-26",
-  "hash": "ffbd361c6ee8899c"
+  "hash": "4e14b7db72fe3258"
  },
  "/benchmarks/models/gpt-6-astra/": {
   "date": "2026-11-26",
-  "hash": "f59e7b6e1d8a9058"
+  "hash": "82253fac39e5d8d4"
  },
  "/benchmarks/models/gpt-6-luna/": {
   "date": "2026-11-26",
-  "hash": "f59b964ae69f38f6"
+  "hash": "518b49f3f2f17f99"
  },
  "/benchmarks/models/gpt-oss-120b/": {
   "date": "2026-11-26",
-  "hash": "22d6f360538649b0"
+  "hash": "257c2d18db485f38"
  },
  "/benchmarks/models/gpt-oss-20b/": {
   "date": "2026-11-26",
-  "hash": "b4354eea4e292a8a"
+  "hash": "5965f59e583cf22f"
  },
  "/benchmarks/models/granite-3-3-8b/": {
   "date": "2026-11-16",
-  "hash": "715c4cbed849f06a"
+  "hash": "23c371484e8ec242"
  },
  "/benchmarks/models/grok-2/": {
   "date": "2026-11-26",
-  "hash": "36aa0b2b5f6c704b"
+  "hash": "dacbf4ab746f3ba0"
  },
  "/benchmarks/models/grok-3-mini/": {
   "date": "2026-11-26",
-  "hash": "2d5d4549d1c4d445"
+  "hash": "bfd420b5c3ab2d41"
  },
  "/benchmarks/models/grok-3/": {
   "date": "2026-11-26",
-  "hash": "4adb97cd436ff6d9"
+  "hash": "1aa2020262ee8e84"
  },
  "/benchmarks/models/grok-4-7/": {
   "date": "2026-11-26",
-  "hash": "d12b433e69ed6aec"
+  "hash": "084698a13d5223b5"
  },
  "/benchmarks/models/grok-4-fast/": {
   "date": "2026-11-26",
-  "hash": "7a461206ce6ce203"
+  "hash": "e81d711121a8a4ba"
  },
  "/benchmarks/models/grok-4/": {
   "date": "2026-11-26",
-  "hash": "759b772ec0163e0c"
+  "hash": "01a4ff07fb769ecc"
  },
  "/benchmarks/models/grok-code-fast-1/": {
   "date": "2026-11-16",
-  "hash": "8f598cf3150bebdb"
+  "hash": "0774db72ccb9220e"
  },
  "/benchmarks/models/hermes-4-405b/": {
   "date": "2026-11-26",
-  "hash": "aadebf0c2d9d4795"
+  "hash": "72c9137ad27316b4"
  },
  "/benchmarks/models/hunyuan-a13b/": {
   "date": "2026-11-26",
-  "hash": "16bdaaeb1c46c253"
+  "hash": "055a12c955fd5edf"
  },
  "/benchmarks/models/hunyuan-large/": {
   "date": "2026-11-16",
-  "hash": "22ee10c84cef1ae5"
+  "hash": "184013b76ed7e377"
  },
  "/benchmarks/models/hyperclova-x-seed-14b/": {
   "date": "2026-11-16",
-  "hash": "9a052087c1491bfa"
+  "hash": "fd2a98a2fe49ab01"
  },
  "/benchmarks/models/jamba-1-6-large/": {
   "date": "2026-11-16",
-  "hash": "a87d697db8324f29"
+  "hash": "f8214d6910273426"
  },
  "/benchmarks/models/jamba-1-6-mini/": {
   "date": "2026-11-16",
-  "hash": "80f8a546322bca6d"
+  "hash": "a4e18560e1fb0145"
  },
  "/benchmarks/models/kimi-dev-72b/": {
   "date": "2026-11-16",
-  "hash": "874cb8bfe62ea8b0"
+  "hash": "dd90a3c292f9df2d"
  },
  "/benchmarks/models/kimi-k2-6/": {
   "date": "2026-11-26",
-  "hash": "beec64066ba4cb2b"
+  "hash": "b987d91ca47715b7"
  },
  "/benchmarks/models/kimi-k2-thinking/": {
   "date": "2026-11-26",
-  "hash": "beb87cb60e631b4d"
+  "hash": "b22f8c0b72621efc"
  },
  "/benchmarks/models/kimi-k2/": {
   "date": "2026-11-16",
-  "hash": "cc3297f3dcc44321"
+  "hash": "c49a93a776a20bc3"
  },
  "/benchmarks/models/kimi-k3/": {
   "date": "2026-11-16",
-  "hash": "30e79ce820127745"
+  "hash": "f2b00789a0189fc9"
  },
  "/benchmarks/models/lfm2-8b-a1b/": {
   "date": "2026-11-16",
-  "hash": "dbb2255d64e8f522"
+  "hash": "d94a14f56127409e"
  },
  "/benchmarks/models/ling-1t/": {
   "date": "2026-11-16",
-  "hash": "63d75d466138f4e4"
+  "hash": "31a3f169de72454f"
  },
  "/benchmarks/models/llama-3-1-405b/": {
   "date": "2026-11-26",
-  "hash": "bd6460ae76bbf997"
+  "hash": "a8c5c29ced3ac4a7"
  },
  "/benchmarks/models/llama-3-1-70b/": {
   "date": "2026-11-26",
-  "hash": "7f2e06ad96c7dc51"
+  "hash": "5bc5e64894ecf8cb"
  },
  "/benchmarks/models/llama-3-1-8b/": {
   "date": "2026-11-26",
-  "hash": "e7e1b603ff0f24c3"
+  "hash": "5aef84495f9f9113"
  },
  "/benchmarks/models/llama-3-2-11b/": {
   "date": "2026-11-16",
-  "hash": "d2f6994363c51085"
+  "hash": "f56a891333f8c0b0"
  },
  "/benchmarks/models/llama-3-2-1b/": {
   "date": "2026-11-16",
-  "hash": "2ef71077b739a198"
+  "hash": "e5230bc8f3f97c40"
  },
  "/benchmarks/models/llama-3-2-3b/": {
   "date": "2026-11-16",
-  "hash": "cbcc4dc7a6721f2e"
+  "hash": "5f524b4d3d5f5a3c"
  },
  "/benchmarks/models/llama-3-2-90b/": {
   "date": "2026-11-16",
-  "hash": "49dc23559cddaaf9"
+  "hash": "966740b20f16e531"
  },
  "/benchmarks/models/llama-3-3-70b/": {
   "date": "2026-11-26",
-  "hash": "700cafa543abece9"
+  "hash": "d58ba6d0d91c6c9a"
  },
  "/benchmarks/models/llama-4-maverick/": {
   "date": "2026-11-26",
-  "hash": "e8d27e1fbff05a77"
+  "hash": "c53b88a935007184"
  },
  "/benchmarks/models/llama-4-scout/": {
   "date": "2026-11-26",
-  "hash": "d8cfcc85f6127654"
+  "hash": "9289c4464498af07"
  },
  "/benchmarks/models/magistral-medium/": {
   "date": "2026-11-26",
-  "hash": "9fe343d05262f456"
+  "hash": "e16c4b97f94c8dfa"
  },
  "/benchmarks/models/magistral-small/": {
   "date": "2026-11-26",
-  "hash": "c2fed8e465cab410"
+  "hash": "75d7d6bef1845106"
  },
  "/benchmarks/models/mercury-coder/": {
   "date": "2026-11-16",
-  "hash": "eaa33ef3b27f9df5"
+  "hash": "742e802735a22252"
  },
  "/benchmarks/models/minicpm4-8b/": {
   "date": "2026-11-16",
-  "hash": "3dd4a951d2f2c094"
+  "hash": "2d0b7503bb90b01b"
  },
  "/benchmarks/models/minimax-m1/": {
   "date": "2026-11-26",
-  "hash": "89d9c727a350f629"
+  "hash": "dcc0da54f7049422"
  },
  "/benchmarks/models/minimax-m2-5/": {
   "date": "2026-11-26",
-  "hash": "115509ed0a18db93"
+  "hash": "2bda87e2c1ad06a7"
  },
  "/benchmarks/models/minimax-m2/": {
   "date": "2026-11-26",
-  "hash": "83c439c523da911a"
+  "hash": "dde9a810071e629c"
  },
  "/benchmarks/models/minimax-m3-1-flash/": {
   "date": "2026-11-26",
-  "hash": "7e314c38a74cb594"
+  "hash": "de1e8833a820204f"
  },
  "/benchmarks/models/minimax-m3/": {
   "date": "2026-11-26",
-  "hash": "8b3b86774313a1e3"
+  "hash": "3d03585e4ba2f155"
  },
  "/benchmarks/models/ministral-8b/": {
   "date": "2026-11-16",
-  "hash": "a60a108ed57d75b9"
+  "hash": "3f896af11712252b"
  },
  "/benchmarks/models/mistral-7b/": {
   "date": "2026-11-16",
-  "hash": "b7aabdbaa2ca02ae"
+  "hash": "84adbaf07c97f12e"
  },
  "/benchmarks/models/mistral-large-2/": {
   "date": "2026-11-26",
-  "hash": "b2a7e6afe447bbbf"
+  "hash": "da42714409bacd21"
  },
  "/benchmarks/models/mistral-large-4/": {
   "date": "2026-11-26",
-  "hash": "4d9ea6c83d538e2d"
+  "hash": "66fa85ff63b577db"
  },
  "/benchmarks/models/mistral-medium-3/": {
   "date": "2026-11-26",
-  "hash": "d75a283cb96f0653"
+  "hash": "42310fabf8aac1b2"
  },
  "/benchmarks/models/mistral-nemo/": {
   "date": "2026-11-16",
-  "hash": "bd202e42e2ed6bd1"
+  "hash": "53ad9a64cdf016b1"
  },
  "/benchmarks/models/mistral-small-3-2/": {
   "date": "2026-11-26",
-  "hash": "b2a52924a8dd1ac1"
+  "hash": "546a6bca65195da9"
  },
  "/benchmarks/models/mixtral-8x22b/": {
   "date": "2026-11-16",
-  "hash": "ee61677a7d9dd398"
+  "hash": "5612709ea9dbc777"
  },
  "/benchmarks/models/molmo-72b/": {
   "date": "2026-11-16",
-  "hash": "5603f9a50684b215"
+  "hash": "450e61cd9dec3c39"
  },
  "/benchmarks/models/nemotron-nano-9b/": {
   "date": "2026-11-26",
-  "hash": "c2944bb0d568b690"
+  "hash": "589ac1c783716b9f"
  },
  "/benchmarks/models/nemotron-super-49b/": {
   "date": "2026-11-26",
-  "hash": "3863efe26d17eae5"
+  "hash": "5e0a17d91218a1bd"
  },
  "/benchmarks/models/nemotron-ultra-253b/": {
   "date": "2026-11-26",
-  "hash": "65ad7852676e402b"
+  "hash": "cc53ee65f3722a62"
  },
  "/benchmarks/models/nova-lite/": {
   "date": "2026-11-16",
-  "hash": "6978db4d74afe408"
+  "hash": "cc0e641ed67b1fce"
  },
  "/benchmarks/models/nova-micro/": {
   "date": "2026-11-16",
-  "hash": "46cba61b0e62e162"
+  "hash": "142a14d9ec3e6f0e"
  },
  "/benchmarks/models/nova-premier/": {
   "date": "2026-11-26",
-  "hash": "a6ffbb7ac42d1cd5"
+  "hash": "dc2c99a6757b816f"
  },
  "/benchmarks/models/nova-pro/": {
   "date": "2026-11-26",
-  "hash": "1289428c2af7b32c"
+  "hash": "755ac2dee67500b3"
  },
  "/benchmarks/models/o1-mini/": {
   "date": "2026-11-26",
-  "hash": "e85b1bc732fb6cb8"
+  "hash": "6adadd3587f57925"
  },
  "/benchmarks/models/o1/": {
   "date": "2026-11-26",
-  "hash": "46e888ae88c43735"
+  "hash": "f576b8c777e023d2"
  },
  "/benchmarks/models/o3-mini/": {
   "date": "2026-11-26",
-  "hash": "f3d8810cd1ed74db"
+  "hash": "a689315dae692218"
  },
  "/benchmarks/models/o3/": {
   "date": "2026-11-26",
-  "hash": "bfa2e8f88d427f45"
+  "hash": "96de9dd2c780b23c"
  },
  "/benchmarks/models/o4-mini/": {
   "date": "2026-11-26",
-  "hash": "6586c0df0107a97e"
+  "hash": "4249de05a1e5be0f"
  },
  "/benchmarks/models/olmo-2-13b/": {
   "date": "2026-11-16",
-  "hash": "ad6fe4fea0b2d6da"
+  "hash": "4375cf20933e0a91"
  },
  "/benchmarks/models/olmo-2-32b/": {
   "date": "2026-11-16",
-  "hash": "c40fafdd721f749d"
+  "hash": "dffd4e8a21643c7c"
  },
  "/benchmarks/models/openelm-3b/": {
   "date": "2026-11-16",
-  "hash": "e9fcb731933798bf"
+  "hash": "885c33e80cea763d"
  },
  "/benchmarks/models/palmyra-x5/": {
   "date": "2026-11-16",
-  "hash": "4204f756aabb734c"
+  "hash": "b52f94c2a1a4455f"
  },
  "/benchmarks/models/phi-3-5-moe/": {
   "date": "2026-11-16",
-  "hash": "579c1d63989c4b06"
+  "hash": "923887b0c076b28b"
  },
  "/benchmarks/models/phi-4-multimodal/": {
   "date": "2026-11-16",
-  "hash": "6cfdcbbbcd6c7753"
+  "hash": "979f3bd95dbf0422"
  },
  "/benchmarks/models/phi-4-reasoning-plus/": {
   "date": "2026-11-26",
-  "hash": "796bdc38fa053e92"
+  "hash": "e9b725bb5e2ceecf"
  },
  "/benchmarks/models/phi-4/": {
   "date": "2026-11-26",
-  "hash": "0600cb95eb22ae83"
+  "hash": "a80524ab2e278f7b"
  },
  "/benchmarks/models/pixtral-large/": {
   "date": "2026-11-16",
-  "hash": "86aab0532b09488d"
+  "hash": "da5f9fe95afcf09c"
  },
  "/benchmarks/models/qwen2-5-32b/": {
   "date": "2026-11-26",
-  "hash": "93d851ae8465638e"
+  "hash": "38e20a5d41d45c80"
  },
  "/benchmarks/models/qwen2-5-72b/": {
   "date": "2026-11-26",
-  "hash": "79d8338ad705d02c"
+  "hash": "86dc7543869fa955"
  },
  "/benchmarks/models/qwen2-5-7b/": {
   "date": "2026-11-26",
-  "hash": "bd7a55dd434ee676"
+  "hash": "e078ae415a5e49f0"
  },
  "/benchmarks/models/qwen2-5-coder-32b/": {
   "date": "2026-11-26",
-  "hash": "87cebbcaa4a5616a"
+  "hash": "b611661811d6c989"
  },
  "/benchmarks/models/qwen2-5-vl-72b/": {
   "date": "2026-11-26",
-  "hash": "5f403f0434031f71"
+  "hash": "1c87c9c076e1fe12"
  },
  "/benchmarks/models/qwen3-14b/": {
   "date": "2026-11-26",
-  "hash": "8e71a1be07a678cf"
+  "hash": "2b59a745ce621482"
  },
  "/benchmarks/models/qwen3-235b-a22b/": {
   "date": "2026-11-26",
-  "hash": "146b97c9c9b34f3d"
+  "hash": "697a8654373f2ff4"
  },
  "/benchmarks/models/qwen3-30b-a3b/": {
   "date": "2026-11-26",
-  "hash": "945306cd0a3a2036"
+  "hash": "8119b1a2ee4173f6"
  },
  "/benchmarks/models/qwen3-32b/": {
   "date": "2026-11-26",
-  "hash": "8818911636d2dd9e"
+  "hash": "e3c341e1da56a8bc"
  },
  "/benchmarks/models/qwen3-4b/": {
   "date": "2026-11-26",
-  "hash": "920062a4bd6b6ee4"
+  "hash": "9edf795d5ec1f4c4"
  },
  "/benchmarks/models/qwen3-5-397b-a17b/": {
   "date": "2026-11-26",
-  "hash": "6a9c81fb75a84d74"
+  "hash": "90cd46e02a12bfaf"
  },
  "/benchmarks/models/qwen3-8-27b/": {
   "date": "2026-11-26",
-  "hash": "cb26c541dab5c2cd"
+  "hash": "98fbd78af7d531a6"
  },
  "/benchmarks/models/qwen3-8-max/": {
   "date": "2026-11-26",
-  "hash": "bbad1da39b7bc88d"
+  "hash": "4e386a506b53c527"
  },
  "/benchmarks/models/qwen3-8b/": {
   "date": "2026-11-26",
-  "hash": "ff73f4817b979cfd"
+  "hash": "c7b761ab9c1ef6b5"
  },
  "/benchmarks/models/qwen3-coder-480b/": {
   "date": "2026-11-26",
-  "hash": "f8e8d48f8e73d3aa"
+  "hash": "d525974c155b98f1"
  },
  "/benchmarks/models/qwen3-max/": {
   "date": "2026-11-26",
-  "hash": "ccc8faafefb56587"
+  "hash": "d4f8b5a2d4900581"
  },
  "/benchmarks/models/qwen4-max/": {
   "date": "2026-11-26",
-  "hash": "b93462f3ab83f35e"
+  "hash": "25c3b63850c7ea1b"
  },
  "/benchmarks/models/qwq-32b/": {
   "date": "2026-11-26",
-  "hash": "1414732604ccd05a"
+  "hash": "70805541b3b42eec"
  },
  "/benchmarks/models/r1-1776/": {
   "date": "2026-11-16",
-  "hash": "fb4c06cbf5351858"
+  "hash": "426965a72f318289"
  },
  "/benchmarks/models/reka-core/": {
   "date": "2026-11-16",
-  "hash": "fd8725c09521576e"
+  "hash": "4a3b3e43673b35da"
  },
  "/benchmarks/models/reka-flash-3/": {
   "date": "2026-11-26",
-  "hash": "8de677a3a6793bd0"
+  "hash": "9dac80bde4d5e9d1"
  },
  "/benchmarks/models/sarvam-m/": {
   "date": "2026-11-16",
-  "hash": "9971db60c607e52e"
+  "hash": "5d03e9f2a8c15f63"
  },
  "/benchmarks/models/seed-oss-36b/": {
   "date": "2026-11-26",
-  "hash": "76cf5116a4b8f616"
+  "hash": "0f7f9263867cf308"
  },
  "/benchmarks/models/solar-pro-2/": {
   "date": "2026-11-16",
-  "hash": "3788a55579ee93ec"
+  "hash": "ede58b1d52122dd8"
  },
  "/benchmarks/models/sonar-pro/": {
   "date": "2026-11-16",
-  "hash": "e078710f2a4ddab8"
+  "hash": "664714d004b4f88b"
  },
  "/benchmarks/models/sonar-reasoning-pro/": {
   "date": "2026-11-26",
-  "hash": "f075e85f96ab8fb0"
+  "hash": "272aa3da259f6206"
  },
  "/benchmarks/models/step-3/": {
   "date": "2026-11-16",
-  "hash": "eeb204bbb4a00222"
+  "hash": "1dc97be0bbbe0649"
  },
  "/benchmarks/models/tristream-svs/": {
   "date": "2026-11-16",
-  "hash": "35ab33138ac58c33"
+  "hash": "cafd5d6fb7fb633e"
  },
  "/benchmarks/models/xlam-2-70b/": {
   "date": "2026-11-16",
-  "hash": "d63ef3a35a43a05e"
+  "hash": "6fb2a7bac315eb28"
  },
  "/benchmarks/models/yi-1-5-34b/": {
   "date": "2026-11-16",
-  "hash": "20ecac2bd8dc9043"
+  "hash": "1a77719d6b8bd76e"
  },
  "/benchmarks/models/yi-large/": {
   "date": "2026-11-16",
-  "hash": "519170dd1834f853"
+  "hash": "6463beb24ed27575"
  },
  "/benchmarks/tests/aime/": {
   "date": "2026-11-26",
-  "hash": "5d5f1baacce995ab"
+  "hash": "42cdb1eab3cb01f5"
  },
  "/benchmarks/tests/arena/": {
   "date": "2026-11-26",
-  "hash": "eaeac4df0434eeca"
+  "hash": "abe1892f6bf8991c"
  },
  "/benchmarks/tests/frontier/": {
   "date": "2026-11-26",
-  "hash": "5df200a39d845d80"
+  "hash": "bd48c1b8d4c86305"
  },
  "/benchmarks/tests/gpqa/": {
   "date": "2026-11-26",
-  "hash": "e7c9cd1510bd5539"
+  "hash": "444c49592c6f9d62"
  },
  "/benchmarks/tests/humaneval/": {
   "date": "2026-11-26",
-  "hash": "5cdef8b3fb783b20"
+  "hash": "f56c50fe4f6f6171"
  },
  "/benchmarks/tests/ifeval/": {
   "date": "2026-11-26",
-  "hash": "ed73870779cc9177"
+  "hash": "da2a2b7487523b46"
  },
  "/benchmarks/tests/lcb/": {
   "date": "2026-11-26",
-  "hash": "e3a1eb6542c82408"
+  "hash": "80a2b7f651d2143e"
  },
  "/benchmarks/tests/math/": {
   "date": "2026-11-26",
-  "hash": "57e060b00611a1b0"
+  "hash": "31c448047acfdfb9"
  },
  "/benchmarks/tests/mmlu_pro/": {
   "date": "2026-11-26",
-  "hash": "cdeeb646177c578d"
+  "hash": "47c32a1eb5a97e41"
  },
  "/benchmarks/tests/mmmu/": {
   "date": "2026-11-26",
-  "hash": "7be7e13458acc6e7"
+  "hash": "52b1892e6d23d5ce"
  },
  "/benchmarks/tests/swe/": {
   "date": "2026-11-26",
-  "hash": "d6f964fca47ad54a"
+  "hash": "9a4e4f1d39e37d45"
  },
  "/benchmarks/tests/swe_pro/": {
   "date": "2026-11-26",
-  "hash": "595a452e258a9b0c"
+  "hash": "f2825b00457ae5c8"
  },
  "/benchmarks/tests/tbench/": {
   "date": "2026-11-26",
-  "hash": "fc1dad1229b8dfa6"
+  "hash": "808c20762ca065d8"
  },
  "/benchmarks/tests/tbench20/": {
   "date": "2026-11-26",
-  "hash": "6c881cc5722d9e60"
+  "hash": "ee7aa6b0bfdb02cc"
  },
  "/benchmarks/tests/tbench21/": {
   "date": "2026-11-26",
-  "hash": "68215cc2d601e0e2"
+  "hash": "2c53ebc8a5360c42"
  }
 }

@@ -54,7 +54,9 @@ UPDATED = "2026-11-26"
 # Each page's own last-changed date, for its dateModified and the sitemap's lastmod. Rebuilding used to stamp
 # all of them with UPDATED, so every page claimed a change whenever one model was added, and a search engine
 # stops trusting a lastmod that is always new. A page whose text is the same as last time keeps its date; a
-# page whose text changed gets the day of the build. Markup, scripts and styles are not the page's text.
+# page whose text changed gets the day of the build. Markup, scripts and styles are not the page's text, and
+# neither are the site's header and footer: they are the same on every page, so a link added to them changes
+# no page.
 LASTMOD_PATH = os.path.join(ROOT, "tools", "benchmarks-lastmod.json")
 try:
     with open(LASTMOD_PATH, encoding="utf-8") as _f:
@@ -64,11 +66,12 @@ except FileNotFoundError:
 PAGE_DATES = {}
 BUILD_DAY = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 _NOT_TEXT = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S | re.I)
+_SITE_CHROME = re.compile(r'<header class="masthead">.*?</header>|<footer class="site-footer">.*?</footer>', re.S)
 
 
 def text_hash(html_text):
-    """The words and numbers a reader sees on the page."""
-    text = " ".join(_html.unescape(_NOT_TEXT.sub(" ", html_text)).split())
+    """The words and numbers a reader sees on the page, without the site's header and footer."""
+    text = " ".join(_html.unescape(_NOT_TEXT.sub(" ", _SITE_CHROME.sub(" ", html_text))).split())
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 

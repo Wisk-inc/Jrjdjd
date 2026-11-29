@@ -119,6 +119,19 @@
   </url>
 
   <url>
+    <loc>https://www.corx-labs.com/models/bantam/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/models/bantam/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/models/bantam/"/>
+    <image:image>
+      <image:loc>https://www.corx-labs.com/assets/img/og-bantam.jpg</image:loc>
+      <image:title>Bantam — train small models on limited hardware</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://www.corx-labs.com/models/naturev1/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
