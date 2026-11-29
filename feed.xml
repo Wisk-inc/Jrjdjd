@@ -6,13 +6,33 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Sun, 29 Nov 2026 17:02:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 22:29:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>Bantam: train and fine-tune small models on limited hardware</title>
+      <link>https://www.corx-labs.com/models/bantam/</link>
+      <guid isPermaLink="false">corx-labs.com/models/bantam</guid>
+      <pubDate>Sun, 29 Nov 2026 22:29:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Release</category>
+      <description><![CDATA[
+        <p>Bantam has a page on the site. It is a small toolkit, published as bantamtrain on PyPI (version
+        0.3.0, MIT), for training and fine-tuning small language models and small weather models in plain
+        PyTorch: one command pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA,
+        or trains a 6-hour ERA5 forecaster. Every result was measured on a 4-core CPU. Its best pretraining
+        recipe needs about 29% less compute than a plain Muon baseline for the same loss (2 seeds, 5.8M
+        parameters), and in a fine-tuning race on the CPU it matched Hugging Face Trainer with PEFT 1.36 times
+        faster with 38% less peak RAM (one run per arm). It is behind every TinyStories model, and nothing has
+        been run on a GPU yet.
+        <a href="https://www.corx-labs.com/models/bantam/">Read about Bantam</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Automa 1.9.20: a frozen Automa no longer blocks the next start</title>

@@ -51,7 +51,7 @@
       "@id": "https://www.corx-labs.com/models/#webpage",
       "url": "https://www.corx-labs.com/models/",
       "name": "Our Products — Open-Source AI Models Released by CorX Labs",
-      "description": "Every model and app built by CorX Labs, the independent research lab in Jamaica: six models and one app.",
+      "description": "Every model, app and tool built by CorX Labs, the independent research lab in Jamaica: six models, the Automa app, Scam Radar and the Bantam training toolkit.",
       "isPartOf": { "@id": "https://www.corx-labs.com/#website" },
       "about": { "@id": "https://www.corx-labs.com/#organization" },
       "inLanguage": "en",
@@ -72,7 +72,7 @@
       "@id": "https://www.corx-labs.com/models/#list",
       "name": "Products released by CorX Labs",
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
-      "numberOfItems": 7,
+      "numberOfItems": 8,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -201,6 +201,26 @@
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
             "publisher": { "@id": "https://www.corx-labs.com/#organization" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+            "@id": "https://www.corx-labs.com/models/bantam/#software",
+            "name": "Bantam",
+            "url": "https://www.corx-labs.com/models/bantam/",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Model training toolkit",
+            "operatingSystem": "OS Independent",
+            "softwareVersion": "0.3.0",
+            "description": "A small, plain-PyTorch toolkit for training and fine-tuning small language and weather models on limited compute, published as bantamtrain: pretrain a small GPT, fine-tune a Hugging Face model with LoRA, QLoRA or DoRA, or train a 6-hour ERA5 forecaster. Every result was measured on a 4-core CPU; nothing has run on a GPU yet.",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
+            "publisher": { "@id": "https://www.corx-labs.com/#organization" },
+            "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
           }
         }
@@ -599,6 +619,56 @@
     </div>
   </section>
 
+  <div class="shell"><hr class="rule"></div>
+
+  <section class="section-tight" aria-labelledby="tools-title">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Tools</p>
+        <h2 id="tools-title">Our training toolkit</h2>
+      </div>
+
+      <article class="card model-card" data-reveal>
+        <div class="model-head">
+          <div>
+            <div class="tag-row" style="margin-bottom:14px">
+              <span class="tag tag-live"><i class="dot" aria-hidden="true"></i> New</span>
+              <span class="tag">Training toolkit</span>
+              <span class="tag">Plain PyTorch</span>
+              <span class="tag">MIT</span>
+              <span class="tag">No GPU runs yet</span>
+            </div>
+            <h3>Bantam</h3>
+            <p class="lede" style="margin-top:12px">Train and fine-tune small language models and small
+              weather models on limited compute. One command pretrains a small GPT, fine-tunes a Hugging Face
+              model with LoRA, QLoRA or DoRA, or trains a weather forecaster. Every result so far was measured
+              on a 4-core CPU; nothing has run on a GPU yet.</p>
+          </div>
+        </div>
+
+        <dl class="spec-list">
+          <div><dt>Package</dt><dd><code>bantamtrain</code> 0.3.0</dd></div>
+          <div><dt>Commands</dt><dd>11, one <code>bantam</code> tool</dd></div>
+          <div><dt>Fine-tuning</dt><dd>LoRA, QLoRA, DoRA</dd></div>
+          <div><dt>Best pretraining recipe</dt><dd>About 29% less compute</dd></div>
+          <div><dt>Measured on</dt><dd>4-core CPU</dd></div>
+          <div><dt>Licence</dt><dd>MIT</dd></div>
+        </dl>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/models/bantam/">
+            View toolkit details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://pypi.org/project/bantamtrain/" rel="noopener" target="_blank">
+            View on PyPI
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="section-tight">
     <div class="shell">
       <div class="cta-band" data-reveal>
@@ -640,6 +710,7 @@
           <li><a href="/models/pluvium/">Pluvium</a></li>
           <li><a href="/automa/">Automa</a></li>
           <li><a href="/scam-radar/">Scam Radar</a></li>
+          <li><a href="/models/bantam/">Bantam</a></li>
           <li><a href="https://huggingface.co/Sigmandndnns/CorX1.5-160M" rel="noopener" target="_blank">Hugging Face</a></li>
         </ul>
       </nav>

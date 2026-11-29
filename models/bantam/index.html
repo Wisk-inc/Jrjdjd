@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Bantam — Train Small Models on Limited Hardware | CorX Labs</title>
+<meta name="description" content="Bantam, from CorX Labs in Jamaica, trains and fine-tunes small language and weather models in plain PyTorch. pip install bantamtrain. Measured on a 4-core CPU.">
+<link rel="canonical" href="https://www.corx-labs.com/models/bantam/">
+
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="author" content="Nathan Lyttle">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.corx-labs.com/models/bantam/">
+<link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/models/bantam/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CorX Labs">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.corx-labs.com/models/bantam/">
+<meta property="og:title" content="Bantam — Train and Fine-Tune Small Models on Limited Hardware">
+<meta property="og:description" content="pip install bantamtrain. Pretrain a small GPT, fine-tune with LoRA, QLoRA or DoRA, or train a small weather model, in plain PyTorch. Measured on 4 CPU cores; no GPU runs yet.">
+<meta property="og:image" content="https://www.corx-labs.com/assets/img/og-bantam.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bantam — train small models on limited hardware">
+<meta property="article:modified_time" content="2026-11-29T00:00:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@corxlabs">
+<meta name="twitter:title" content="Bantam — Train and Fine-Tune Small Models on Limited Hardware">
+<meta name="twitter:description" content="A small, readable PyTorch toolkit for training small language and weather models on a CPU or one GPU. Every result was measured on 4 CPU cores, with its limits.">
+<meta name="twitter:image" content="https://www.corx-labs.com/assets/img/og-bantam.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="CorX Labs — model releases" href="/feed.xml">
+
+<link rel="preload" href="/assets/fonts/inter-latin.3100e775.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin.d80df8ff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100c}}</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+      "@id": "https://www.corx-labs.com/models/bantam/#software",
+      "name": "Bantam",
+      "alternateName": ["bantamtrain"],
+      "url": "https://www.corx-labs.com/models/bantam/",
+      "description": "Bantam is a small, plain-PyTorch toolkit from CorX Labs for training and fine-tuning small language models and small weather models on limited compute: pretrain a small GPT at a fixed compute budget, fine-tune a Hugging Face model with LoRA, QLoRA or DoRA and export a PEFT adapter, train a 6-hour ERA5 forecaster, and estimate GPU memory. Every result was measured on a 4-core CPU; nothing has run on a GPU yet.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Model training toolkit",
+      "operatingSystem": "OS Independent",
+      "softwareVersion": "0.3.0",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "PyTorch",
+      "codeRepository": "https://pypi.org/project/bantamtrain/",
+      "downloadUrl": "https://pypi.org/project/bantamtrain/",
+      "installUrl": "https://pypi.org/project/bantamtrain/",
+      "softwareRequirements": "Python >= 3.10, PyTorch >= 2.4, NumPy, zstandard",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
+      "creator": { "@id": "https://www.corx-labs.com/#nathan" },
+      "publisher": { "@id": "https://www.corx-labs.com/#organization" },
+      "provider": { "@id": "https://www.corx-labs.com/#organization" },
+      "countryOfOrigin": { "@type": "Country", "name": "Jamaica" },
+      "keywords": "LLM training, fine-tuning, LoRA, QLoRA, DoRA, PEFT, Muon optimizer, low-memory training, 8-bit optimizer, small language models, weather model, ERA5, PyTorch, CPU training",
+      "featureList": [
+        "One command, bantam, for pretraining, fine-tuning, weather, data preparation and planning",
+        "Pretrain a small GPT on a Hugging Face text dataset at a fixed compute budget",
+        "Fine-tune Hugging Face causal language models with LoRA, QLoRA (an NF4 base in pure PyTorch) or DoRA, saved as a standard PEFT adapter",
+        "Train a small 6-hour ERA5 weather forecaster",
+        "The Muon optimizer, 8-bit optimizer state and bf16 weights with stochastic rounding",
+        "Zoom: pairs of neighbouring tokens merged early in training",
+        "Compressed token and weather stores (TokPack, GridPack)",
+        "Memory and time estimates for one GPU (bantam memory) and a setup report (bantam doctor)",
+        "Resumable checkpoints that match an uninterrupted run bit for bit on a CPU"
+      ],
+      "sameAs": ["https://pypi.org/project/bantamtrain/"],
+      "isPartOf": { "@id": "https://www.corx-labs.com/models/#list" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.corx-labs.com/models/bantam/#webpage",
+      "url": "https://www.corx-labs.com/models/bantam/",
+      "name": "Bantam — Train and Fine-Tune Small Models on Limited Hardware",
+      "isPartOf": { "@id": "https://www.corx-labs.com/#website" },
+      "mainEntity": { "@id": "https://www.corx-labs.com/models/bantam/#software" },
+      "inLanguage": "en",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "breadcrumb": { "@id": "https://www.corx-labs.com/models/bantam/#breadcrumb" },
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".answer-box"] }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.corx-labs.com/models/bantam/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.corx-labs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Our Products", "item": "https://www.corx-labs.com/models/" },
+        { "@type": "ListItem", "position": 3, "name": "Bantam", "item": "https://www.corx-labs.com/models/bantam/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://www.corx-labs.com/models/bantam/#article",
+      "headline": "Bantam: training small models on limited compute",
+      "about": { "@id": "https://www.corx-labs.com/models/bantam/#software" },
+      "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
+      "publisher": { "@id": "https://www.corx-labs.com/#organization" },
+      "image": "https://www.corx-labs.com/assets/img/og-bantam.jpg",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://www.corx-labs.com/models/bantam/#webpage" },
+      "proficiencyLevel": "Expert"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.corx-labs.com/models/bantam/#faq",
+      "isPartOf": { "@id": "https://www.corx-labs.com/models/bantam/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Bantam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bantam is a small toolkit for training and fine-tuning small language models and small weather models on limited compute, in plain PyTorch. Nathan made it at CorX Labs in Jamaica, and it is published on PyPI as bantamtrain under the MIT licence. One command, bantam, pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA, trains a 6-hour ERA5 weather forecaster, and estimates memory before you rent a GPU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has Bantam been run on a GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every result was measured in one CPU-only sandbox: 4 cores, 16 GB of RAM, PyTorch 2.15 for CPU. The CUDA code paths exist (bf16 autocast, TF32, torch.compile and multi-GPU DDP through torchrun) but have only been tested with CPU stand-ins. There is no FSDP, no FP8 and no fused GPU kernel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much compute does Bantam save in pretraining?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On a 5.8M-parameter GPT trained on TinyStories at a fixed budget, the best measured recipe (Muon, QK-norm and Zoom) reached validation loss 2.589, where the plain Muon baseline reached 2.737. The baseline needs 1.41 times the compute to match it, so the recipe needs about 29% less compute for that loss. That is 2 seeds at one small size on a CPU, and it has not been tested on larger models or a GPU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Bantam faster than Hugging Face for fine-tuning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In one race on a 4-core CPU, fine-tuning SmolLM2-135M with LoRA on 800 Dolly examples, Bantam matched Hugging Face Trainer with PEFT on held-out loss (2.259 against 2.260) 1.36 times faster and with 38% less peak RAM, mostly because packing computes no padding. With fewer, larger optimizer steps (58 instead of 200) it lost 0.056. It was one run per arm, and GPU tools with fused kernels, such as Unsloth, were not in the race."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Bantam compare with published small models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is behind every TinyStories model. One CPU run of its plain Muon baseline scores 1.029 bits per byte on 1,000 TinyStories validation stories; TinyStories-1M scores 0.822 with about 3,350 times more compute. It beats llama2.c stories260K (1.097) with at least 157 times less compute, and that model has 22 times fewer parameters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Zoom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zoom merges each pair of neighbouring tokens into one position for the first part of training, then trains at full resolution. It is a learned-gate variant of patch-level training (Shao et al., ICLR 2025), which reports about half the training cost at 370M to 2.7B parameters. In Bantam, at 5.8M parameters, Zoom alone saved less: the baseline needs 1.12 times the compute to match it (3 seeds). On the weather model under Muon it made the forecast worse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use Bantam or Unsloth or Axolotl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On a GPU, use the established tools: Unsloth for the fastest LoRA and QLoRA on NVIDIA GPUs, and Axolotl, TRL with PEFT or LLaMA-Factory for multi-GPU training and DPO or GRPO. Bantam is for learning how training works, testing training ideas at small scale, and training on a CPU or one GPU, with every experiment small enough to rerun on a laptop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install Bantam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run pip install bantamtrain. The core needs only PyTorch, NumPy and zstandard; add [data] to prepare text, [finetune] to fine-tune and chat, and [weather] for ERA5. It needs Python 3.10 or newer and PyTorch 2.4 or newer. bantam --help lists its 11 commands, and bantam doctor checks your setup."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="brand" href="/" aria-label="CorX Labs — home">
+      <span class="mark" aria-hidden="true">C</span>
+      <span class="brand-name">CorX Labs</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/chat/">Chat</a>
+      <a href="/documentation/">Documentation</a>
+      <a href="/models/" aria-current="page">Our Products</a>
+      <a href="/automa/">Automa</a>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/blog/">Blog</a>
+      <a href="/developers/">Developers</a>
+      <a href="/about/">About Us</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="masthead-actions">
+      <a class="btn btn-primary btn-sm" href="https://pypi.org/project/bantamtrain/" rel="noopener" target="_blank">View on PyPI</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-open="false">
+    <div class="shell">
+      <ul>
+        <li><a href="/chat/">Chat</a></li>
+        <li><a href="/documentation/">Documentation</a></li>
+        <li><a href="/models/">Our Products</a></li>
+        <li><a href="/automa/">Automa</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/developers/">Developers</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="shell page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/models/">Our Products</a></li>
+        <li><span aria-current="page">Bantam</span></li>
+      </ol>
+    </nav>
+
+    <div class="tag-row" style="margin-top:22px">
+      <span class="tag tag-live"><i class="dot" aria-hidden="true"></i> New</span>
+      <span class="tag">Training toolkit</span>
+      <span class="tag">Plain PyTorch</span>
+      <span class="tag">MIT</span>
+      <span class="tag">No GPU runs yet</span>
+    </div>
+
+    <h1>Bantam</h1>
+    <p class="lede">Train and fine-tune small language models and small weather models on limited
+      compute, in plain PyTorch. One command, <code>bantam</code>, covers the whole path, from
+      preparing the data to talking to the trained model.</p>
+
+    <div class="btn-row mt-m">
+      <a class="btn btn-primary" href="https://pypi.org/project/bantamtrain/" rel="noopener" target="_blank">
+        View on PyPI
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#results">See the results</a>
+    </div>
+    <p class="mt-s" style="font-size:.82rem;color:var(--faint)">
+      Package: <code>bantamtrain</code> 0.3.0 &middot; Python &ge; 3.10 &middot; PyTorch &ge; 2.4 &middot; Developer: Nathan &middot; Origin: Jamaica
+    </p>
+  </div>
+
+  <div class="shell"><hr class="rule"></div>
+
+  <!-- Answer-first summary -->
+  <section class="section-tight" id="what-it-is">
+    <div class="shell">
+      <div class="answer-box" style="margin-top:0" data-reveal>
+        <p><strong>Bantam</strong> is a training toolkit built by <a href="/about/">CorX Labs</a> in
+          Jamaica and published as the <code>bantamtrain</code> package. Its core needs only PyTorch,
+          NumPy and zstandard. With one command you can pretrain a small GPT on a Hugging Face text
+          dataset at a fixed compute budget, fine-tune a Hugging Face language model with LoRA, QLoRA or
+          DoRA and export a standard PEFT adapter, train a small 6-hour weather forecaster on ERA5, or
+          estimate the memory a run needs before you rent a GPU.</p>
+        <p>It is meant for learning how training works, for testing training ideas at small scale, and
+          for a CPU or one GPU. It does not replace Unsloth, Axolotl, TRL with PEFT or LLaMA-Factory on
+          GPUs: Bantam has no fused GPU kernels, no multi-node training and no RL or DPO.</p>
+      </div>
+
+      <div class="callout mt-m" data-reveal>
+        <p><strong>Every number on this page comes from one CPU:</strong> a sandbox with 4 cores and
+          16&nbsp;GB of RAM, running PyTorch 2.15 for CPU. Nothing has been run on a GPU yet. The models
+          are small (5.8M parameters for pretraining, 135M for fine-tuning and 1.26M for weather) and
+          each result has 1 to 3 seeds. <a href="#limits">The limits are below.</a></p>
+      </div>
+
+      <dl class="spec-list mt-m" data-reveal>
+        <div><dt>Package</dt><dd><code>bantamtrain</code> 0.3.0</dd></div>
+        <div><dt>Command</dt><dd><code>bantam</code>, 11 subcommands</dd></div>
+        <div><dt>Core needs</dt><dd>PyTorch, NumPy, zstandard</dd></div>
+        <div><dt>Fine-tuning</dt><dd>LoRA, QLoRA, DoRA</dd></div>
+        <div><dt>Adapter format</dt><dd>PEFT</dd></div>
+        <div><dt>Measured on</dt><dd>4-core CPU</dd></div>
+        <div><dt>GPU runs</dt><dd>None yet</dd></div>
+        <div><dt>Licence</dt><dd>MIT</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section class="section-tight" id="what-it-does">
+    <div class="shell">
+      <h2>1. What it does</h2>
+      <div class="prose">
+        <p>Eleven commands, one for each step. <code>python -m bantamtrain</code> works the same way as
+          <code>bantam</code>.</p>
+        <ul>
+          <li><strong>Prepare and pack text.</strong> <code>prepare-text</code> reads a Hugging Face
+            dataset or local parquet files, trains a BPE tokenizer or reuses one, and writes token files.
+            <code>pack-text</code> removes duplicate documents and stores the tokens 2.68 times smaller
+            than 16-bit ids, with nothing lost.</li>
+          <li><strong>Pretrain.</strong> <code>pretrain</code> trains a small GPT at a fixed compute
+            budget, and <code>--recipe best</code> sets the best settings measured so far.
+            <code>generate</code> samples from the result.</li>
+          <li><strong>Fine-tune.</strong> <code>finetune</code> trains LoRA, QLoRA (a 4-bit NF4 base in
+            pure PyTorch, no bitsandbytes) or DoRA on a Hugging Face causal language model, with examples
+            packed into windows that keep them apart. <code>chat</code> talks to the result.</li>
+          <li><strong>Forecast weather.</strong> <code>prepare-era5</code> downloads ERA5 from
+            WeatherBench&nbsp;2, <code>pack-era5</code> stores it 5.2 times smaller with a bounded error,
+            and <code>weather</code> trains a 6-hour forecaster and rolls it forward.</li>
+          <li><strong>Plan.</strong> <code>memory</code> estimates memory and time for one GPU, and
+            <code>doctor</code> prints versions, devices, threads, RAM and which extras import.</li>
+        </ul>
+        <p>All three trainers write resumable checkpoints. On a CPU a resumed run matches an
+          uninterrupted one bit for bit, and the tests check it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Measurements -->
+  <section class="section-tight" id="results">
+    <div class="shell">
+      <h2>2. What has been measured</h2>
+      <div class="prose">
+        <p>On one 4-core CPU, at small sizes. <em>n</em> is the number of seeds and &plusmn; is the sample
+          standard deviation over seeds.</p>
+      </div>
+
+      <h3 class="mt-m">Pretraining a small language model</h3>
+      <div class="prose">
+        <p>A 5.8M-parameter GPT on TinyStories (a 4,096-token BPE, about 117M training tokens), every
+          run at the same budget of 6.8e13 model FLOPs. Lower validation loss is better. &ldquo;Baseline
+          compute to match&rdquo; is how much more compute the plain Muon baseline needs to reach the same
+          loss.</p>
+      </div>
+      <div class="table-wrap mt-s" data-reveal>
+        <table>
+          <caption class="visually-hidden">Validation loss of a 5.8M-parameter GPT on TinyStories at equal compute, by training recipe</caption>
+          <thead>
+            <tr><th scope="col">Recipe</th><th scope="col">Validation loss</th><th scope="col">Baseline compute to match</th><th scope="col">n</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">AdamW baseline, tuned learning rate</th><td>3.332</td><td>n/a</td><td>1</td></tr>
+            <tr><th scope="row">Muon baseline</th><td>2.737 &plusmn; 0.012</td><td>1.00&times;</td><td>3</td></tr>
+            <tr><th scope="row">Zoom, k=2 for the first half, batch &times;2</th><td>2.685 &plusmn; 0.004</td><td>1.12&times;</td><td>3</td></tr>
+            <tr><th scope="row">QK-norm, a known trick</th><td>2.639 &plusmn; 0.003</td><td>1.24&times;</td><td>2</td></tr>
+            <tr><th scope="row">QK-norm and Zoom: <code>--recipe best</code></th><td>2.589 &plusmn; 0.006</td><td>1.41&times;</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose mt-s">
+        <p>QK-norm and Zoom together need about 29% less compute than the plain Muon baseline for the
+          same loss. That evidence is 2 seeds at this one small size, on a CPU.</p>
+        <ul>
+          <li><strong>Muon is the biggest single win at this size</strong>: 2.737 against 3.332 for
+            AdamW. The comparison changes two things at once: in Muon runs the parameters left on AdamW
+            get 16 times the tuned AdamW learning rate, and the AdamW baseline is one seed.</li>
+          <li><strong>Zoom&rsquo;s gain is small, and it repeats across seeds.</strong> Patch-level
+            training, the published method it varies, reports about half the training cost at 370M to
+            2.7B parameters. Bantam measures 1.12 to 1.14 times at 5.8M.</li>
+          <li><strong>A known trick beat it.</strong> QK-norm alone did better than Zoom alone, and the
+            two stack.</li>
+          <li><strong>What did not help</strong> (one seed each, against 2.737): a WSD schedule (2.773),
+            ReLU&sup2; (2.829), the Polar Express orthogonalizer (2.755) and Zoom schedules with k=4. The
+            first Zoom schedule, k=4 then 2 then 1, lost on all 3 seeds: 2.874.</li>
+        </ul>
+      </div>
+
+      <h3 class="mt-m">Against published TinyStories models</h3>
+      <div class="prose">
+        <p>1,000 TinyStories validation stories that none of these models trained on, scored in bits per
+          byte so different tokenizers compare fairly; lower is better. The Bantam row is one CPU run of
+          the plain Muon baseline, without QK-norm or Zoom.</p>
+      </div>
+      <div class="table-wrap mt-s" data-reveal>
+        <table>
+          <caption class="visually-hidden">Bits per byte on 1,000 held-out TinyStories stories, Bantam against published models</caption>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Bits per byte</th><th scope="col">Parameters</th><th scope="col">Training FLOPs</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bantam, plain Muon baseline</th><td>1.029</td><td>5.8M</td><td>6.4e13</td></tr>
+            <tr><th scope="row">llama2.c stories260K</th><td>1.097</td><td>0.26M</td><td>1.0e16</td></tr>
+            <tr><th scope="row">TinyStories-1M</th><td>0.822</td><td>3.75M</td><td>about 2.1e17</td></tr>
+            <tr><th scope="row">TinyStories-3M</th><td>0.677</td><td>8.3M</td><td>about 4.7e17</td></tr>
+            <tr><th scope="row">llama2.c stories15M</th><td>0.577</td><td>15.2M</td><td>3.6e18</td></tr>
+            <tr><th scope="row">TinyStories-33M</th><td>0.542</td><td>68.5M</td><td>about 3.9e18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout mt-m" data-reveal>
+        <p><strong>Bantam is behind every TinyStories model.</strong> It is 0.207 bits per byte behind
+          TinyStories-1M, which used about 3,350 times more compute. It beats llama2.c stories260K with at
+          least 157 times less compute, in one run, and with 22 times more parameters than that model.</p>
+      </div>
+
+      <h3 class="mt-m">The fine-tuning race</h3>
+      <div class="prose">
+        <p>Hugging Face Trainer with PEFT against <code>bantam finetune</code>, on SmolLM2-135M in fp32 on
+          the same 4-core CPU: one epoch over 800 Dolly examples, the same LoRA modules, learning rate and
+          schedule in every arm, and held-out loss on 200 examples judged the same way.</p>
+      </div>
+      <div class="table-wrap mt-s" data-reveal>
+        <table>
+          <caption class="visually-hidden">Fine-tuning SmolLM2-135M on a CPU: Hugging Face Trainer with PEFT against Bantam</caption>
+          <thead>
+            <tr><th scope="col">Arm</th><th scope="col">Held-out loss</th><th scope="col">Minutes</th><th scope="col">Peak RAM</th><th scope="col">Tokens/s</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Hugging Face Trainer + PEFT, AdamW</th><td>2.260</td><td>13.2</td><td>4.17&nbsp;GB</td><td>151</td></tr>
+            <tr><th scope="row">Bantam, the same AdamW</th><td>2.259</td><td>9.7</td><td>2.57&nbsp;GB</td><td>206</td></tr>
+            <tr><th scope="row">Bantam, QLoRA with an NF4 base</th><td>2.368</td><td>9.4</td><td>2.12&nbsp;GB</td><td>212</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose mt-s">
+        <p>Bantam reached the same held-out loss <strong>1.36 times faster with 38% less peak RAM</strong>,
+          mainly because packing computes no padding tokens. Packing also means fewer, larger optimizer
+          steps: at 2&nbsp;&times;&nbsp;2 packed windows per step Bantam took 58 steps instead of 200 and
+          lost 0.056. QLoRA used the least memory and ended 0.109 higher in loss. Muon on the LoRA matrices
+          did not beat AdamW. It was one run per arm, and GPU tools with fused kernels, such as Unsloth,
+          were not in the race.</p>
+      </div>
+
+      <h3 class="mt-m">A small weather model</h3>
+      <div class="prose">
+        <p>ERA5 at 5.625&deg; (a 64&nbsp;&times;&nbsp;32 grid, 6 channels), a 1.26M-parameter vision
+          transformer, 5.5e13 FLOPs per run, trained on 2010 to 2017. The score is the normalized error of
+          the 6-hour forecast on 2018, and the error in z500 after 24 hours of rollout; lower is
+          better.</p>
+      </div>
+      <div class="table-wrap mt-s" data-reveal>
+        <table>
+          <caption class="visually-hidden">Normalized 6-hour forecast error of a 1.26M-parameter ERA5 model on 2018, by training recipe</caption>
+          <thead>
+            <tr><th scope="col">Recipe</th><th scope="col">Normalized MSE</th><th scope="col">z500 RMSE at 24&nbsp;h (m&sup2;/s&sup2;)</th><th scope="col">n</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">AdamW baseline</th><td>0.229</td><td>346</td><td>1</td></tr>
+            <tr><th scope="row">Muon baseline</th><td>0.124 &plusmn; 0.001</td><td>217</td><td>2</td></tr>
+            <tr><th scope="row">Muon and Zoom</th><td>0.159 &plusmn; 0.001, worse</td><td>253 to 258</td><td>2</td></tr>
+            <tr><th scope="row">Muon and a low-resolution warm-up</th><td>0.112</td><td>194</td><td>1</td></tr>
+            <tr><th scope="row">Persistence: the forecast is the current state</th><td>n/a</td><td>569</td><td>n/a</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose mt-s">
+        <p>Muon is again the biggest win. <strong>Zoom made the forecast worse</strong> under Muon.
+          Training on a coarser grid first, a known method called progressive resizing, lowered the error
+          by about 10% in one run. The learning rates were chosen on 2018, the year the runs are scored
+          on, and these are not WeatherBench scorecards: at 5.625&deg; the model is a demo.</p>
+      </div>
+
+      <h3 class="mt-m">Memory and storage</h3>
+      <div class="prose">
+        <ul>
+          <li><strong>8-bit optimizer state and bf16 weights</strong> with stochastic rounding: loss 2.728
+            in one run against 2.737 over 3 seeds, with the weights and optimizer state 2.7 times smaller
+            (50.4&nbsp;MB to 18.5&nbsp;MB). It ran 1.6 times slower on this CPU, so it saves memory and
+            costs time.</li>
+          <li><strong>Quantized bases</strong>, on SmolLM2-135M before any training: int8 costs 0.003 in
+            loss, and NF4 with int8 embeddings 0.18. On a model this small, 4-bit costs real quality.
+            These were measured with the 0.2 code.</li>
+          <li><strong>Data stores.</strong> TokPack keeps tokens 2.68 times smaller than 16-bit ids, with
+            nothing lost. GridPack keeps ERA5 5.2 times smaller than float32, each value within 5% of its
+            channel&rsquo;s 6-hour-change standard deviation.</li>
+          <li><strong>A 5B model on one 96&nbsp;GB GPU</strong> fits by arithmetic: about 6 bytes per
+            parameter of model state with bf16 weights and 8-bit state, against 16 to 18 for standard
+            mixed-precision AdamW. This comes from <code>bantam memory</code> and has not been measured.
+            It is not new either: ZeRO-Offload trained models over 13B on one 32&nbsp;GB GPU in 2021, and
+            torchao ships 8-bit AdamW with bf16 stochastic rounding.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limits -->
+  <section class="section-tight" id="limits">
+    <div class="shell">
+      <h2>3. Where it falls short</h2>
+
+      <div class="callout" data-reveal>
+        <p><strong>Nothing has been run on a GPU.</strong> Speed and memory against Unsloth, Liger,
+          torchtune, Axolotl or plain Hugging Face on a GPU are unknown, and the 5B figure is arithmetic.
+          The CUDA code paths exist and have only been tested with CPU stand-ins.</p>
+      </div>
+
+      <div class="prose mt-m">
+        <ul>
+          <li><strong>Small scale.</strong> One model size per task: 5.8M parameters for pretraining, 135M
+            for fine-tuning and 1.26M for weather. Nothing shows the gains hold at larger scale, and
+            patch-level training, the closest prior work, found its own advantage shrinking with model
+            size.</li>
+          <li><strong>Few seeds.</strong> Headline rows have 2 or 3 seeds; most ablations have 1.</li>
+          <li><strong>Baselines may be under-tuned.</strong> The learning rate was tuned on the baseline
+            and reused for Zoom, and weak baselines can inflate a claimed speed-up by up to 2 times
+            (Wen et al., 2025).</li>
+          <li><strong>Matched in FLOPs, not in time.</strong> Muon&rsquo;s own optimizer FLOPs, about 20%
+            of the model FLOPs at this size, are not charged to the budget.</li>
+          <li><strong>Weather.</strong> The runs had no separate validation year, and their learning
+            rates were chosen on the test year.</li>
+          <li><strong>Fine-tuning.</strong> The race is one run per arm on one 135M model, and packing
+            changes the number of optimizer steps.</li>
+          <li><strong>Not built:</strong> FSDP or ZeRO, RL and preference training (DPO, GRPO), fused GPU
+            kernels and FP8.</li>
+        </ul>
+      </div>
+
+      <h3 class="mt-m">Corrected in 0.3</h3>
+      <div class="prose">
+        <p>Version 0.2 had bugs that changed results, and 0.3.0 fixed them. Packed examples attended to
+          each other, LoRA runs reported as Muon runs were trained by 8-bit AdamW, the chunked loss skipped
+          some models&rsquo; logit transforms, and gradient accumulation weighted micro-batches wrongly. The
+          comparison with published models now scores each model family in its own text format, which
+          widened Bantam&rsquo;s gap to the TinyStories models. And 0.2&rsquo;s estimate that a 5B model
+          trains 2.6 times faster on one GPU mixed GB and GiB: it is about 1.9 times, and that comes from
+          Muon&rsquo;s published saving, not from a Bantam measurement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credit -->
+  <section class="section-tight" id="credit">
+    <div class="shell">
+      <h2>4. Whose ideas these are</h2>
+      <div class="prose">
+        <p>Most of Bantam is other people&rsquo;s ideas, re-implemented in plain PyTorch: the Muon
+          optimizer (Keller Jordan and others), QK-norm, 8-bit optimizer state (Dettmers and others), bf16
+          weights with stochastic rounding, LoRA, QLoRA and NF4, DoRA, LoRA+, rsLoRA, the PEFT adapter
+          format and progressive resizing. Zoom is a learned-gate variant of patch-level training (Shao and
+          others, ICLR 2025).</p>
+        <p>Bantam&rsquo;s own part is that Zoom design, the TokPack and GridPack file formats, and the
+          tooling that ties it all together. The data comes from TinyStories (Eldan and Li), the llama2.c
+          models (Karpathy) and WeatherBench&nbsp;2 (Rasp and others).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Using it -->
+  <section class="section-tight" id="usage">
+    <div class="shell">
+      <h2>5. Using it</h2>
+      <div class="prose">
+        <p>Install from PyPI. The extras add what each workflow needs:</p>
+      </div>
+      <pre class="mt-s"><code>pip install bantamtrain                # core: torch, numpy, zstandard
+pip install 'bantamtrain[data]'        # prepare-text, generate
+pip install 'bantamtrain[finetune]'    # finetune, chat
+pip install 'bantamtrain[weather]'     # prepare-era5</code></pre>
+
+      <h3 class="mt-m">Pretrain a small language model</h3>
+      <pre class="mt-s"><code>bantam prepare-text --hf roneneldan/TinyStories --out data/tinystories --vocab 4096
+bantam pack-text --data data/tinystories          # dedup + compressed token store
+bantam pretrain --data data/tinystories --budget 6.8e13 --recipe best \
+    --name qk_zoom --out runs/tinystories --save runs/tinystories/qk_zoom.pt
+bantam generate --model runs/tinystories/qk_zoom_pretrained --prompt "Once upon a time"</code></pre>
+
+      <h3 class="mt-m">Fine-tune a Hugging Face model</h3>
+      <pre class="mt-s"><code># LoRA r=16 on every linear layer, 8-bit AdamW (the defaults)
+bantam finetune --model HuggingFaceTB/SmolLM2-135M \
+    --dataset databricks/databricks-dolly-15k --max_examples 2000 --out runs/dolly
+# QLoRA (NF4 base) or DoRA: add --quant nf4 --low_ram 1 --grad_ckpt 1, or --dora 1
+bantam chat --model HuggingFaceTB/SmolLM2-135M --adapter runs/dolly \
+    --prompt "Give me three tips for staying healthy."</code></pre>
+      <div class="prose mt-s">
+        <p>The output is a standard PEFT adapter (<code>adapter_config.json</code> and
+          <code>adapter_model.safetensors</code>) that loads in PEFT.</p>
+      </div>
+
+      <h3 class="mt-m">Train a small weather model</h3>
+      <pre class="mt-s"><code>bantam prepare-era5 --out data/era5          # WeatherBench2 ERA5, 5.625 deg, 2010-2018
+# Muon and a low-resolution warm-up: the best measured weather run (1 seed)
+bantam weather --data data/era5 --val_year 2017 --budget 5.5e13 --recipe best \
+    --name lowres --out runs/era5 --save runs/era5/lowres.pt
+bantam weather --forecast --load runs/era5/lowres.pt --init 2018-03-01T00 --steps 12</code></pre>
+
+      <div class="prose mt-m">
+        <p><strong>Check first.</strong> <code>bantam doctor</code> reports versions, devices and which
+          extras import, and <code>bantam memory --params 1e9 --gpu_gb 24</code> estimates whether a run
+          fits a card before you rent one.</p>
+        <p><strong>Next.</strong> Version 0.4 is being prepared and is not on PyPI yet. Its changelog adds
+          experimental commands that compress large models to 2, 3 or 4 bits per weight, and ten training
+          techniques, all off by default. No large model has been compressed or run with it.</p>
+        <p><strong>Licence.</strong> MIT.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-tight" id="faq">
+    <div class="shell">
+      <h2>6. Questions</h2>
+      <div class="faq mt-m">
+        <details>
+          <summary>What is Bantam?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Bantam is a small toolkit for training and fine-tuning small language models and small weather models on limited compute, in plain PyTorch. Nathan made it at CorX Labs in Jamaica, and it is published on PyPI as <code>bantamtrain</code> under the MIT licence. One command, <code>bantam</code>, pretrains a small GPT, fine-tunes a Hugging Face model with LoRA, QLoRA or DoRA, trains a 6-hour ERA5 weather forecaster, and estimates memory before you rent a GPU.</p></div>
+        </details>
+        <details>
+          <summary>Has Bantam been run on a GPU?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>No. Every result was measured in one CPU-only sandbox: 4 cores, 16 GB of RAM, PyTorch 2.15 for CPU. The CUDA code paths exist (bf16 autocast, TF32, torch.compile and multi-GPU DDP through torchrun) but have only been tested with CPU stand-ins. There is no FSDP, no FP8 and no fused GPU kernel.</p></div>
+        </details>
+        <details>
+          <summary>How much compute does Bantam save in pretraining?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>On a 5.8M-parameter GPT trained on TinyStories at a fixed budget, the best measured recipe (Muon, QK-norm and Zoom) reached validation loss 2.589, where the plain Muon baseline reached 2.737. The baseline needs 1.41 times the compute to match it, so the recipe needs about 29% less compute for that loss. That is 2 seeds at one small size on a CPU, and it has not been tested on larger models or a GPU.</p></div>
+        </details>
+        <details>
+          <summary>Is Bantam faster than Hugging Face for fine-tuning?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>In one race on a 4-core CPU, fine-tuning SmolLM2-135M with LoRA on 800 Dolly examples, Bantam matched Hugging Face Trainer with PEFT on held-out loss (2.259 against 2.260) 1.36 times faster and with 38% less peak RAM, mostly because packing computes no padding. With fewer, larger optimizer steps (58 instead of 200) it lost 0.056. It was one run per arm, and GPU tools with fused kernels, such as Unsloth, were not in the race.</p></div>
+        </details>
+        <details>
+          <summary>How does Bantam compare with published small models?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>It is behind every TinyStories model. One CPU run of its plain Muon baseline scores 1.029 bits per byte on 1,000 TinyStories validation stories; TinyStories-1M scores 0.822 with about 3,350 times more compute. It beats llama2.c stories260K (1.097) with at least 157 times less compute, and that model has 22 times fewer parameters.</p></div>
+        </details>
+        <details>
+          <summary>What is Zoom?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Zoom merges each pair of neighbouring tokens into one position for the first part of training, then trains at full resolution. It is a learned-gate variant of patch-level training (Shao et al., ICLR 2025), which reports about half the training cost at 370M to 2.7B parameters. In Bantam, at 5.8M parameters, Zoom alone saved less: the baseline needs 1.12 times the compute to match it (3 seeds). On the weather model under Muon it made the forecast worse.</p></div>
+        </details>
+        <details>
+          <summary>Should I use Bantam or Unsloth or Axolotl?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>On a GPU, use the established tools: Unsloth for the fastest LoRA and QLoRA on NVIDIA GPUs, and Axolotl, TRL with PEFT or LLaMA-Factory for multi-GPU training and DPO or GRPO. Bantam is for learning how training works, testing training ideas at small scale, and training on a CPU or one GPU, with every experiment small enough to rerun on a laptop.</p></div>
+        </details>
+        <details>
+          <summary>How do I install Bantam?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Run <code>pip install bantamtrain</code>. The core needs only PyTorch, NumPy and zstandard; add <code>[data]</code> to prepare text, <code>[finetune]</code> to fine-tune and chat, and <code>[weather]</code> for ERA5. It needs Python 3.10 or newer and PyTorch 2.4 or newer. <code>bantam --help</code> lists its 11 commands, and <code>bantam doctor</code> checks your setup.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="shell">
+      <div class="cta-band" data-reveal>
+        <p class="eyebrow is-plain" style="justify-content:center">Try it yourself</p>
+        <h2 class="mt-s">Small enough to run on a laptop.</h2>
+        <p>Every quickstart above runs on a CPU, at the sizes measured on this page.
+          <code>bantam doctor</code> checks your setup first, and <code>bantam memory</code> says what
+          a bigger run would need.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://pypi.org/project/bantamtrain/" rel="noopener" target="_blank">
+            View on PyPI
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="/models/">Back to all products</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight also-from" aria-labelledby="also-automa">
+    <div class="shell">
+      <a class="card also-card" href="/automa/" data-reveal>
+        <img src="/assets/img/automa/01-home.webp" alt="Automa&rsquo;s home screen on an Android phone" width="200" height="444" loading="lazy" decoding="async">
+        <div>
+          <p class="eyebrow is-plain">Also from CorX Labs</p>
+          <p class="also-title" id="also-automa">Automa, an AI agents app made in Jamaica</p>
+          <p class="also-text">Run a team of AI agents from your Android phone (research, writing, pictures and apps) on free AI models with no API key. A free APK download.</p>
+          <span class="also-more">See Automa <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="CorX Labs — home">
+          <span class="mark" aria-hidden="true">C</span>
+          <span class="brand-name">CorX Labs</span>
+        </a>
+        <p>An independent AI research lab and research station in Jamaica, the Caribbean.
+          Architecting the future, from the ground up.</p>
+      </div>
+      <nav class="footer-col" aria-label="Products">
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/models/">All models</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/benchmarks/compare/">Compare models</a></li>
+          <li><a href="/models/corx3-8/">CorX3.8-27B</a></li>
+          <li><a href="/models/corx1-5/">CorX1.5</a></li>
+          <li><a href="/models/tristream-svs/">TriStream-SVS</a></li>
+          <li><a href="/models/helix/">HELIX</a></li>
+          <li><a href="/models/naturev1/">NatureV1</a></li>
+          <li><a href="/models/pluvium/">Pluvium</a></li>
+          <li><a href="/automa/">Automa</a></li>
+          <li><a href="/scam-radar/">Scam Radar</a></li>
+          <li><a href="/models/bantam/">Bantam</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Lab">
+        <h2>Lab</h2>
+        <ul>
+          <li><a href="/documentation/">Documentation</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/developers/">Developers</a></li>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://x.com/corxlabs" rel="noopener" target="_blank">Follow us on X</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="/documentation/#usage">Usage &amp; loading</a></li>
+          <li><a href="/documentation/#safety">Safety</a></li>
+          <li><a href="/feed.xml">Release feed (RSS)</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> CorX Labs. Models released under the Apache 2.0 license.</span>
+      <span class="made">Made in Jamaica &middot; <a href="mailto:lkk89002@gmail.com">lkk89002@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

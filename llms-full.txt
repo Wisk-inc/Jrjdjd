@@ -1,7 +1,7 @@
 # CorX Labs: complete site content
 
 Source: https://www.corx-labs.com/
-Last updated: 2026-11-16
+Last updated: 2026-11-29
 Licence of described models: Apache 2.0
 
 ===============================================================================
@@ -27,6 +27,7 @@ Models: CorX1.5 (language model, from scratch) (https://huggingface.co/Sigmandnd
         Pluvium (version 0.5.7: rain for every town, hourly for three days and daily to 14 days, and hurricane tracks; a research model, not an official forecast; the full-size network has a first training checkpoint on Hugging Face and is not finished)) https://www.corx-labs.com/models/pluvium/ , https://pypi.org/project/pluvium/ , https://huggingface.co/CorxLabs/Pluvium-500/tree/main/checkpoint/stage_a/best
 App:    Automa (Android app for running a company of AI agents from a phone, version 1.9.20): https://www.corx-labs.com/automa/ , APK: https://www.corx-labs.com/downloads/Automa-1.9.20.apk
 Tool:   Scam Radar (checks any link for scam signals; live scam and phishing websites by country, from a scanner watching 18 million domains; a new scan about once an hour; sites named only on strong evidence) — https://www.corx-labs.com/scam-radar/ , map: https://www.corx-labs.com/scam-radar/map/
+Tool:   Bantam (a toolkit for training and fine-tuning small language and weather models in plain PyTorch, version 0.3.0, MIT; every result measured on a 4-core CPU, nothing on a GPU yet): https://www.corx-labs.com/models/bantam/ , https://pypi.org/project/bantamtrain/
 
 ===============================================================================
 CORX1.5: MODEL CARD
@@ -522,6 +523,51 @@ Caribbean, agents research the web with sources; Moan's built-in index is the Ja
 WHERE IT RUNS
 The agents work on an Automa server the user controls: a computer, a cloud machine, or the phone
 itself inside the free Termux app. Organizations, tasks, chats and files live on that server.
+
+===============================================================================
+BANTAM: https://www.corx-labs.com/models/bantam/
+===============================================================================
+
+Bantam is a small toolkit, made in Jamaica by Nathan at CorX Labs, for training and fine-tuning small
+language models and small weather models on limited compute, in plain PyTorch. It is published on
+PyPI as bantamtrain (version 0.3.0, 26 November 2026; first release 25 October 2026) under the MIT
+licence: https://pypi.org/project/bantamtrain/ . The core needs only PyTorch, NumPy and zstandard;
+Python 3.10 or newer and PyTorch 2.4 or newer.
+
+WHAT IT DOES (one command, bantam, with 11 subcommands)
+   - prepare-text and pack-text: token files from a Hugging Face dataset or local parquet, deduplicated
+     and stored 2.68 times smaller than 16-bit ids, with nothing lost.
+   - pretrain: a small GPT at a fixed compute budget; --recipe best sets the best measured settings.
+     generate samples from it.
+   - finetune: LoRA, QLoRA (a 4-bit NF4 base in pure PyTorch, no bitsandbytes) or DoRA on a Hugging
+     Face causal language model, saved as a standard PEFT adapter. chat talks to the result.
+   - prepare-era5, pack-era5 and weather: a small 6-hour ERA5 forecaster at 5.625 degrees.
+   - memory and doctor: memory and time estimates for one GPU, and a setup report.
+
+WHAT HAS BEEN MEASURED (one CPU sandbox: 4 cores, 16 GB RAM; nothing on a GPU)
+   - Pretraining, a 5.8M-parameter GPT on TinyStories at 6.8e13 model FLOPs per run: Muon baseline
+     2.737 (3 seeds), AdamW 3.332 (1 seed), Zoom 2.685 (3 seeds), QK-norm 2.639 (2 seeds), QK-norm and
+     Zoom 2.589 (2 seeds). The Muon baseline needs 1.41 times the compute to reach 2.589.
+   - Against published models (bits per byte, 1,000 held-out TinyStories stories): Bantam's plain
+     Muon baseline 1.029, behind every TinyStories model (TinyStories-1M 0.822 with about 3,350 times
+     more compute). It beats llama2.c stories260K (1.097), a 22 times smaller model.
+   - Fine-tuning race, SmolLM2-135M with LoRA on 800 Dolly examples, fp32 on the CPU: Hugging Face
+     Trainer + PEFT 13.2 minutes, 4.17 GB peak RAM, held-out loss 2.260; Bantam 9.7 minutes, 2.57 GB,
+     2.259. With fewer, larger optimizer steps Bantam lost 0.056. One run per arm.
+   - Weather, a 1.26M-parameter model on ERA5, normalized 6-hour MSE on 2018: AdamW 0.229, Muon 0.124,
+     Muon and Zoom 0.159 (worse), Muon and a low-resolution warm-up 0.112 (one seed). The learning
+     rates were chosen on the test year.
+   - 8-bit optimizer state and bf16 weights: loss 2.728 against 2.737, model state 2.7 times smaller,
+     1.6 times slower on the CPU.
+
+LIMITS
+   - No GPU measurements; the CUDA paths are tested only with CPU stand-ins.
+   - One small model per task and 1 to 3 seeds; gains at larger scale are not measured.
+   - Matched in model FLOPs, not wall-clock; Muon's optimizer FLOPs (about 20%) are not charged.
+   - No FSDP or ZeRO, no RL or DPO, no fused GPU kernels, no FP8.
+   - Most of it is other people's ideas re-implemented (Muon, QK-norm, LoRA, QLoRA, DoRA, 8-bit
+     optimizer state); Bantam's own part is the Zoom design, the TokPack and GridPack formats, and the
+     tooling. Version 0.2 had bugs that changed results; 0.3.0 fixed them.
 
 ===============================================================================
 CONTACT
