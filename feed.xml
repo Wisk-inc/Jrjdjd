@@ -6,13 +6,31 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Sun, 29 Nov 2026 23:09:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 23:16:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>Training Small AI Models on Four CPU Cores: What Bantam Measured</title>
+      <link>https://www.corx-labs.com/blog/training-small-models-on-a-cpu/</link>
+      <guid isPermaLink="true">https://www.corx-labs.com/blog/training-small-models-on-a-cpu/</guid>
+      <pubDate>Sun, 29 Nov 2026 23:16:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Build notes</category>
+      <description><![CDATA[
+        <p>Bantam trains and fine-tunes small language and weather models in plain PyTorch, and every number
+        behind it came from one 4-core CPU. Its best pretraining recipe needs about 29% less compute than a plain
+        baseline for the same loss, at one small size and with 2 seeds, and a CPU fine-tuning race against
+        Hugging Face matched its loss 1.36 times faster with 38% less memory. It is still behind every published
+        TinyStories model, Zoom made its weather model worse, version 0.3 had to correct bugs that changed 0.2's
+        results, and no large model has been compressed or run with it.
+        <a href="https://www.corx-labs.com/blog/training-small-models-on-a-cpu/">Read the post</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Automa 1.9.21: Debian tools install again, and an idle Automa does less</title>
