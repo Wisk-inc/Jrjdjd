@@ -51,13 +51,25 @@ check runs these steps when one appears.
 - The site's address is `https://www.corx-labs.com` (Vercel redirects `corx-labs.com` there). Every absolute link
   in a page, the sitemap, llms.txt and feed links use www. Feed `<guid>` values stay as first published.
 - FAQ answers must match their FAQPage JSON-LD text exactly.
+- `python3 tools/seo-audit.py` before a commit: it must list no errors (a finding in brackets is a note). It checks
+  canonicals, titles, descriptions, headings, links, share tags, JSON-LD and the sitemap.
+  `python3 -I tools/jsonld-check.py <schema.d.ts>` checks the JSON-LD against schema.org; its docstring says where
+  the file comes from.
+- JSON-LD: Google rejects an app (`SoftwareApplication`, `MobileApplication`, `WebApplication`) that has no `offers`,
+  and wants a real star rating before it shows one as a rich result. Never invent a rating or a review. A model in
+  the benchmark catalogue is a `CreativeWork`, not an app. The lab's own products keep the app type and always
+  carry `offers` (price 0). A headline is 110 characters at most. An `@id` has one `#`.
+- A page's dates (`dateModified`, `article:modified_time`, sitemap `lastmod`) agree with each other.
 - Check pages in a browser under the CSP in `_headers`, at 360, 390 and 1440 px, in light and dark.
 - `models/pluvium/index.html` is generated: edit `tools/build-pluvium-page.py` and `tools/pluvium_scorecard.py`,
   then run `python3 tools/build-pluvium-page.py`. Benchmark pages come from `tools/build-benchmarks.py`, which
   keeps each page's last-changed date in `tools/benchmarks-lastmod.json` (commit it with the pages): a page
   whose text did not change keeps its date in `dateModified` and the sitemap (the site's header and footer do
   not count as its text). The compare tool takes its models
-  as `#m=`, not `?m=`: robots.txt blocks every address with a `?`.
+  as `#m=`, not `?m=`: robots.txt blocks every address with a `?`. One comparison page per pair: the catalogue
+  refuses A-vs-B when B-vs-A is listed, because the two pages are duplicates. When a comparison is removed, redirect
+  its address in `vercel.json` (with and without the last `/`) and in `_redirects`, and paste
+  `tools/sitemap-benchmarks.xml` into `sitemap.xml` between the two benchmarks comments.
 - `models/bantam/index.html` describes Bantam (PyPI `bantamtrain`; its docs are in Wisk-inc/AboxRebuildcode, branch
   `ccr-7311f534-ijbzpp`, folder `bantam/`). Its numbers come from the published package's README, so update the
   page, the products and home cards, the founder table, llms.txt and llms-full.txt when a new version is on PyPI.

@@ -335,6 +335,12 @@ def crumbs(trail):
     return '<nav class="crumbs" aria-label="Breadcrumb"><ol>%s</ol></nav>' % "".join(items)
 
 
+def crumb_id(page_id):
+    """The breadcrumb's @id: the page's address with #breadcrumb. page_id ends in #webpage, and an address
+    takes one fragment, so "#breadcrumb" cannot simply be added to it."""
+    return page_id.split("#", 1)[0] + "#breadcrumb"
+
+
 def crumb_ld(trail, page_id):
     items = []
     for i, (href, label) in enumerate(trail, start=1):
@@ -342,7 +348,7 @@ def crumb_ld(trail, page_id):
         if href:
             entry["item"] = SITE + href
         items.append(entry)
-    return {"@type": "BreadcrumbList", "@id": page_id + "#breadcrumb", "itemListElement": items}
+    return {"@type": "BreadcrumbList", "@id": crumb_id(page_id), "itemListElement": items}
 
 
 ICON_INFO = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '

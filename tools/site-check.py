@@ -254,6 +254,22 @@ def main():
     say(f"{www}/ -> {err or status} {h.get('location', '')}")
     status, h, body, final, err = fetch(SITE + "/scam-radar", follow=False, method="HEAD")
     say(f"{SITE}/scam-radar -> {err or status} {h.get('location', '')}")
+    # Addresses that moved: each must end, by redirects alone, at a page that answers 200. The first three are
+    # comparisons that were listed twice (A-vs-B and B-vs-A); the rest are short links from vercel.json.
+    for old, want in (
+        ("/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/", "/benchmarks/compare/claude-fable-5-1-vs-claude-fable-5/"),
+        ("/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/", "/benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/"),
+        ("/benchmarks/compare/kimi-k3-vs-glm-5-3/", "/benchmarks/compare/glm-5-3-vs-kimi-k3/"),
+        ("/benchmarks/compare/kimi-k3-vs-glm-5-3", "/benchmarks/compare/glm-5-3-vs-kimi-k3/"),
+        ("/docs", "/documentation/"),
+        ("/leaderboard", "/benchmarks/leaderboard/"),
+    ):
+        status, h, body, final, err = fetch(SITE + old, method="HEAD")
+        ends = urlsplit(final).path
+        ok = status == 200 and ends == want
+        say(f"{old} -> {err or status} at {ends}" + ("" if ok else f" (NOT {want})"))
+        if not ok:
+            problems.append(f"{old} does not lead to {want}")
     say()
 
     say("## Scan API (link checks that visit the page)")

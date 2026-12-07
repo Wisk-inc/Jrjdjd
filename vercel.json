@@ -391,6 +391,36 @@
       "source": "/nathan-lyttle",
       "destination": "/nathan/",
       "permanent": true
+    },
+    {
+      "source": "/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1",
+      "destination": "/benchmarks/compare/claude-fable-5-1-vs-claude-fable-5/",
+      "permanent": true
+    },
+    {
+      "source": "/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/",
+      "destination": "/benchmarks/compare/claude-fable-5-1-vs-claude-fable-5/",
+      "permanent": true
+    },
+    {
+      "source": "/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1",
+      "destination": "/benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/",
+      "permanent": true
+    },
+    {
+      "source": "/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/",
+      "destination": "/benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/",
+      "permanent": true
+    },
+    {
+      "source": "/benchmarks/compare/kimi-k3-vs-glm-5-3",
+      "destination": "/benchmarks/compare/glm-5-3-vs-kimi-k3/",
+      "permanent": true
+    },
+    {
+      "source": "/benchmarks/compare/kimi-k3-vs-glm-5-3/",
+      "destination": "/benchmarks/compare/glm-5-3-vs-kimi-k3/",
+      "permanent": true
     }
   ],
   "headers": [

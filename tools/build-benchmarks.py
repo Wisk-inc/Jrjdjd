@@ -40,6 +40,7 @@ from bm_common import (  # noqa: E402
     company_url, compare_url, crumb_ld, crumbs, esc, fmt_category,
     fmt_price, fmt_score,
     fmt_tokens, logo_img, logo_tile, logo_url, model_url, modality_label, page,
+    crumb_id,
     overall_standings, score_pct, scorecard, test_url,
 )
 from model_catalog import COMPARISONS, MODELS, validate  # noqa: E402
@@ -184,6 +185,27 @@ def tag_row(m):
     if m.get("ctx"):
         tags.append('<span class="tag">%s context</span>' % fmt_tokens(m["ctx"]))
     return '<div class="tag-row">%s</div>' % "".join(tags)
+
+
+# How a catalogue model is named in a page's structured data. It was a SoftwareApplication. Google reads that
+# type as an app listing and rejects one without a price and a star rating, and this index has neither for
+# other labs' models, so every model page and every list of models was an invalid "Software app" in Search
+# Console. A model is a published work with a maker, a licence and a price per token, which is what
+# CreativeWork says, and no rich result is tied to it.
+def maker_ld(co):
+    org = {"@type": "Organization", "name": co["name"]}
+    site = co.get("site")
+    if site:
+        own = site.removeprefix("www.") == SITE.split("://", 1)[1].removeprefix("www.")
+        org["url"] = SITE + "/" if own else "https://" + site
+    return org
+
+
+def model_ref_ld(m, url=None, describe=False):
+    ref = {"@type": "CreativeWork", "name": m["name"], "url": url or SITE + model_url(m["slug"])}
+    if describe and m.get("desc"):
+        ref["description"] = m["desc"]
+    return ref
 
 
 def head_to_heads_for(slug):
@@ -619,7 +641,7 @@ def build_hub():
                 "isPartOf": {"@id": SITE + "/#website"},
                 "inLanguage": "en",
                 "dateModified": UPDATED,
-                "breadcrumb": {"@id": page_id + "#breadcrumb"},
+                "breadcrumb": {"@id": crumb_id(page_id)},
                 "mainEntity": {"@id": SITE + "/benchmarks/#dataset"},
             },
             crumb_ld([("/", "Home"), (None, "Benchmarks")], page_id),
@@ -913,34 +935,28 @@ def build_model(m):
     }
 
     page_id = url + "#webpage"
+    # The benchmark scores are in the page's tables and in assets/data/models.json. They were also listed here
+    # as additionalProperty, which schema.org does not define for a creative work or for software.
     app = {
-        "@type": "SoftwareApplication",
+        "@type": "CreativeWork",
         "@id": url + "#model",
         "name": m["name"],
         "url": url,
-        "applicationCategory": "DeveloperApplication",
-        "applicationSubCategory": "Large language model",
-        "operatingSystem": "Cross-platform",
+        "genre": m.get("kind", "Language model"),
         "description": m.get("desc", ""),
-        "author": {"@type": "Organization", "name": co["name"]},
+        "author": maker_ld(co),
     }
     if m.get("lic"):
         app["license"] = m["lic"]
     if m.get("pin") is not None:
         app["offers"] = {"@type": "Offer", "price": str(m["pin"]), "priceCurrency": "USD",
                          "description": "USD per million input tokens"}
-    ratings = [
-        {"@type": "PropertyValue", "name": BENCH_BY_KEY[k]["name"], "value": v}
-        for k, v in (m.get("b") or {}).items()
-    ]
-    if ratings:
-        app["additionalProperty"] = ratings
 
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": page_id, "url": url,
          "name": "%s — specs, price and benchmarks" % m["name"],
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)},
          "mainEntity": {"@id": url + "#model"}},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"), (None, m["name"])], page_id),
         app,
@@ -1375,11 +1391,8 @@ def build_comparison(a_slug, b_slug):
         {"@type": "WebPage", "@id": page_id, "url": url,
          "name": "%s — benchmarks, price and specs compared" % title_pair,
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"},
-         "about": [{"@type": "SoftwareApplication", "name": a["name"],
-                    "url": SITE + model_url(a_slug)},
-                   {"@type": "SoftwareApplication", "name": b["name"],
-                    "url": SITE + model_url(b_slug)}]},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)},
+         "about": [model_ref_ld(a), model_ref_ld(b)]},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"),
                   ("/benchmarks/compare/", "Compare"), (None, title_pair)], page_id),
         {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
@@ -1490,7 +1503,7 @@ def build_compare_tool():
         {"@type": "WebPage", "@id": page_id, "url": url,
          "name": "Compare AI models side by side",
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"}},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)}},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"), (None, "Compare")], page_id),
     ]}
 
@@ -1733,7 +1746,7 @@ def build_leaderboard():
                         "instruction following and human preference, from published benchmark "
                         "figures.",
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)},
          "mainEntity": {"@id": url + "#list"}},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"), (None, "Leaderboard")], page_id),
         {"@type": "ItemList", "@id": url + "#list",
@@ -1742,8 +1755,7 @@ def build_leaderboard():
          "itemListOrder": "https://schema.org/ItemListOrderDescending",
          "itemListElement": [
              {"@type": "ListItem", "position": i,
-              "item": {"@type": "SoftwareApplication", "name": e["model"]["name"],
-                       "url": SITE + model_url(e["model"]["slug"])}}
+              "item": model_ref_ld(e["model"])}
              for i, e in enumerate(top, start=1)]},
         {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
             {"@type": "Question", "name": q,
@@ -1848,7 +1860,7 @@ def build_test(b):
         {"@type": "WebPage", "@id": page_id, "url": url,
          "name": "%s — what it measures and which models lead" % b["name"],
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)},
          "mainEntity": {"@id": url + "#term"}},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"), (None, b["name"])], page_id),
         {"@type": "DefinedTerm", "@id": url + "#term", "name": b["name"],
@@ -2115,15 +2127,13 @@ def build_corx_company(cid, meta):
         {"@type": "CollectionPage", "@id": page_id, "url": url,
          "name": "CorX Labs models — every model built by the lab",
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)},
          "about": {"@id": SITE + "/#organization"}},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"), (None, meta["name"])], page_id),
         {"@type": "ItemList", "@id": url + "#list", "numberOfItems": len(models),
          "itemListElement": [
              {"@type": "ListItem", "position": i,
-              "item": {"@type": "SoftwareApplication", "name": m["name"],
-                       "url": SITE + (m.get("local") or model_url(m["slug"])),
-                       "description": m.get("desc", "")}}
+              "item": model_ref_ld(m, SITE + (m.get("local") or model_url(m["slug"])), describe=True)}
              for i, m in enumerate(models, start=1)]},
     ]}
 
@@ -2192,13 +2202,12 @@ def build_company(cid, meta):
         {"@type": "CollectionPage", "@id": page_id, "url": url,
          "name": "%s AI models — specs, pricing and benchmarks" % meta["name"],
          "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en",
-         "dateModified": UPDATED, "breadcrumb": {"@id": page_id + "#breadcrumb"}},
+         "dateModified": UPDATED, "breadcrumb": {"@id": crumb_id(page_id)}},
         crumb_ld([("/", "Home"), ("/benchmarks/", "Benchmarks"), (None, meta["name"])], page_id),
         {"@type": "ItemList", "@id": url + "#list", "numberOfItems": len(models),
          "itemListElement": [
              {"@type": "ListItem", "position": i,
-              "item": {"@type": "SoftwareApplication", "name": m["name"],
-                       "url": SITE + model_url(m["slug"])}}
+              "item": model_ref_ld(m)}
              for i, m in enumerate(models, start=1)]},
     ]}
 

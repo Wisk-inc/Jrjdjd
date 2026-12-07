@@ -184,16 +184,16 @@
   "hash": "f0b97b31549e3570"
  },
  "/benchmarks/compare/claude-fable-5-1-vs-claude-opus-5/": {
-  "date": "2026-11-16",
-  "hash": "74d81b74d85539f3"
+  "date": "2026-12-07",
+  "hash": "2bb87f965638c3e9"
  },
  "/benchmarks/compare/claude-fable-5-1-vs-gemini-3-pro/": {
-  "date": "2026-11-16",
-  "hash": "756f6b6b489a5e49"
+  "date": "2026-12-07",
+  "hash": "c799c5e3d26654b5"
  },
  "/benchmarks/compare/claude-fable-5-2-vs-claude-fable-5-1/": {
-  "date": "2026-11-26",
-  "hash": "2279b88db7c1a944"
+  "date": "2026-12-07",
+  "hash": "cd73969155102cda"
  },
  "/benchmarks/compare/claude-fable-5-2-vs-claude-opus-5-5/": {
   "date": "2026-11-26",
@@ -207,10 +207,6 @@
   "date": "2026-11-26",
   "hash": "e3b214d25d9eea1e"
  },
- "/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/": {
-  "date": "2026-11-16",
-  "hash": "21624b2ba7214129"
- },
  "/benchmarks/compare/claude-haiku-4-5-vs-gemini-2-5-flash/": {
   "date": "2026-11-16",
   "hash": "b52ef5f6e38a8075"
@@ -220,8 +216,8 @@
   "hash": "e909a5bb12503f88"
  },
  "/benchmarks/compare/claude-mythos-5-1-vs-claude-fable-5-1/": {
-  "date": "2026-11-16",
-  "hash": "f49aeb2e05cf46e8"
+  "date": "2026-12-07",
+  "hash": "368754d9187d4f17"
  },
  "/benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/": {
   "date": "2026-11-16",
@@ -232,16 +228,12 @@
   "hash": "e810bfa385f24cfa"
  },
  "/benchmarks/compare/claude-mythos-5-vs-claude-fable-5/": {
-  "date": "2026-11-16",
-  "hash": "343ed75b708c6281"
- },
- "/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/": {
-  "date": "2026-11-16",
-  "hash": "50606c6ba06607cd"
+  "date": "2026-12-07",
+  "hash": "27824cd31dc31878"
  },
  "/benchmarks/compare/claude-mythos-5-vs-claude-opus-5/": {
-  "date": "2026-11-16",
-  "hash": "076b410c46a83e84"
+  "date": "2026-12-07",
+  "hash": "2fd322150c775083"
  },
  "/benchmarks/compare/claude-opus-4-5-vs-gemini-3-pro/": {
   "date": "2026-11-16",
@@ -268,8 +260,8 @@
   "hash": "c0bd58167a4a119b"
  },
  "/benchmarks/compare/claude-opus-5-5-vs-claude-fable-5-1/": {
-  "date": "2026-11-26",
-  "hash": "ed41bbfc413a0018"
+  "date": "2026-12-07",
+  "hash": "c06ccfad50c1c07d"
  },
  "/benchmarks/compare/claude-opus-5-5-vs-claude-opus-5/": {
   "date": "2026-11-26",
@@ -468,16 +460,16 @@
   "hash": "751526d5866de29d"
  },
  "/benchmarks/compare/glm-5-3-vs-claude-opus-5/": {
-  "date": "2026-11-16",
-  "hash": "53b0b42e800bb3df"
+  "date": "2026-12-07",
+  "hash": "a3bfdc6d048bad4f"
  },
  "/benchmarks/compare/glm-5-3-vs-deepseek-v3-2/": {
-  "date": "2026-11-16",
-  "hash": "6e6816e06d4bb0c3"
+  "date": "2026-12-07",
+  "hash": "3b49a6a991ac63d3"
  },
  "/benchmarks/compare/glm-5-3-vs-glm-4-6/": {
-  "date": "2026-11-16",
-  "hash": "c4900ed40a918f24"
+  "date": "2026-12-07",
+  "hash": "61935a6f9b316e45"
  },
  "/benchmarks/compare/glm-5-3-vs-kimi-k3/": {
   "date": "2026-11-16",
@@ -584,8 +576,8 @@
   "hash": "6869de907a47c435"
  },
  "/benchmarks/compare/gpt-6-astra-vs-claude-fable-5-1/": {
-  "date": "2026-11-26",
-  "hash": "7baafb4b35017cf5"
+  "date": "2026-12-07",
+  "hash": "68a7dce31fec5393"
  },
  "/benchmarks/compare/gpt-6-astra-vs-claude-opus-5-5/": {
   "date": "2026-11-26",
@@ -656,20 +648,16 @@
   "hash": "eee9b9b3b0a8e57e"
  },
  "/benchmarks/compare/kimi-k3-vs-claude-opus-5/": {
-  "date": "2026-11-16",
-  "hash": "0a327e0e2088456a"
+  "date": "2026-12-07",
+  "hash": "1967cbd51f75451a"
  },
  "/benchmarks/compare/kimi-k3-vs-deepseek-v3-2/": {
-  "date": "2026-11-16",
-  "hash": "022d87bdb720bacb"
- },
- "/benchmarks/compare/kimi-k3-vs-glm-5-3/": {
-  "date": "2026-11-16",
-  "hash": "9bbfc225a5f30fec"
+  "date": "2026-12-07",
+  "hash": "00fd0454b12f87d7"
  },
  "/benchmarks/compare/kimi-k3-vs-kimi-k2-thinking/": {
-  "date": "2026-11-16",
-  "hash": "a199e72a4baca1b6"
+  "date": "2026-12-07",
+  "hash": "443d16c04798ac85"
  },
  "/benchmarks/compare/llama-3-1-70b-vs-llama-3-3-70b/": {
   "date": "2026-11-16",
@@ -828,16 +816,16 @@
   "hash": "b036a5e11ffebcf7"
  },
  "/benchmarks/models/claude-fable-5-1/": {
-  "date": "2026-11-26",
-  "hash": "0e0d90d0cf463165"
+  "date": "2026-12-07",
+  "hash": "d5d74d9ea4b51b79"
  },
  "/benchmarks/models/claude-fable-5-2/": {
   "date": "2026-11-26",
   "hash": "fc6e2071d3bad14b"
  },
  "/benchmarks/models/claude-fable-5/": {
-  "date": "2026-11-26",
-  "hash": "c6caba3521055259"
+  "date": "2026-12-07",
+  "hash": "d73a6cc1ab065dd0"
  },
  "/benchmarks/models/claude-haiku-4-5/": {
   "date": "2026-11-26",
@@ -848,16 +836,16 @@
   "hash": "f9ae24bf193faf3f"
  },
  "/benchmarks/models/claude-mythos-5-1/": {
-  "date": "2026-11-26",
-  "hash": "72c182dca14a758b"
+  "date": "2026-12-07",
+  "hash": "3f6b30ac3d468725"
  },
  "/benchmarks/models/claude-mythos-5-2/": {
   "date": "2026-11-26",
   "hash": "ab97cb06ed67e406"
  },
  "/benchmarks/models/claude-mythos-5/": {
-  "date": "2026-11-26",
-  "hash": "32280cb1b6450ceb"
+  "date": "2026-12-07",
+  "hash": "fe9d8e99fc2f2b7e"
  },
  "/benchmarks/models/claude-opus-4-1/": {
   "date": "2026-11-26",
@@ -1108,8 +1096,8 @@
   "hash": "cb6a40292e851f75"
  },
  "/benchmarks/models/glm-5-3/": {
-  "date": "2026-11-16",
-  "hash": "427f1873dd580a76"
+  "date": "2026-12-07",
+  "hash": "7ebe3053b5f4baf0"
  },
  "/benchmarks/models/glm-5/": {
   "date": "2026-11-16",
@@ -1280,8 +1268,8 @@
   "hash": "c49a93a776a20bc3"
  },
  "/benchmarks/models/kimi-k3/": {
-  "date": "2026-11-16",
-  "hash": "f2b00789a0189fc9"
+  "date": "2026-12-07",
+  "hash": "bb2bb85fbb607c25"
  },
  "/benchmarks/models/lfm2-8b-a1b/": {
   "date": "2026-11-16",

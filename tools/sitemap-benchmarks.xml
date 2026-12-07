@@ -1368,7 +1368,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/models/kimi-k3/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/models/kimi-k3/"/>
@@ -1400,7 +1400,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/models/glm-5-3/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/models/glm-5-3/"/>
@@ -1712,7 +1712,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/models/claude-fable-5-1/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/models/claude-fable-5-1/"/>
@@ -1720,7 +1720,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/models/claude-fable-5/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/models/claude-fable-5/"/>
@@ -1728,7 +1728,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/models/claude-mythos-5-1/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/models/claude-mythos-5-1/"/>
@@ -1736,7 +1736,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/models/claude-mythos-5/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/models/claude-mythos-5/"/>
@@ -2560,31 +2560,15 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-fable-5-1-vs-claude-opus-5/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-fable-5-1-vs-claude-opus-5/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/benchmarks/compare/claude-fable-5-1-vs-claude-opus-5/"/>
   </url>
   <url>
-    <loc>https://www.corx-labs.com/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/"/>
-  </url>
-  <url>
-    <loc>https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/"/>
-  </url>
-  <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-fable-5/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-fable-5/"/>
@@ -2592,7 +2576,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-1-vs-claude-fable-5-1/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-1-vs-claude-fable-5-1/"/>
@@ -2600,7 +2584,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-opus-5/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-mythos-5-vs-claude-opus-5/"/>
@@ -2640,7 +2624,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-fable-5-1-vs-gemini-3-pro/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-fable-5-1-vs-gemini-3-pro/"/>
@@ -2664,7 +2648,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/glm-5-3-vs-claude-opus-5/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/glm-5-3-vs-claude-opus-5/"/>
@@ -2672,7 +2656,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-claude-opus-5/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-claude-opus-5/"/>
@@ -2680,7 +2664,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-deepseek-v3-2/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-deepseek-v3-2/"/>
@@ -2688,7 +2672,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/glm-5-3-vs-glm-4-6/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/glm-5-3-vs-glm-4-6/"/>
@@ -2696,7 +2680,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/glm-5-3-vs-deepseek-v3-2/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/glm-5-3-vs-deepseek-v3-2/"/>
@@ -2704,19 +2688,11 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-kimi-k2-thinking/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-kimi-k2-thinking/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-kimi-k2-thinking/"/>
-  </url>
-  <url>
-    <loc>https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-glm-5-3/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-glm-5-3/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/benchmarks/compare/kimi-k3-vs-glm-5-3/"/>
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/llama-3-1-70b-vs-llama-3-3-70b/</loc>
@@ -2856,7 +2832,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/gpt-6-astra-vs-claude-fable-5-1/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/gpt-6-astra-vs-claude-fable-5-1/"/>
@@ -2968,7 +2944,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-opus-5-5-vs-claude-fable-5-1/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-opus-5-5-vs-claude-fable-5-1/"/>
@@ -3224,7 +3200,7 @@
   </url>
   <url>
     <loc>https://www.corx-labs.com/benchmarks/compare/claude-fable-5-2-vs-claude-fable-5-1/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.corx-labs.com/benchmarks/compare/claude-fable-5-2-vs-claude-fable-5-1/"/>
