@@ -88,7 +88,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/",
+      "destination": "/documentation/",
+      "permanent": true
+    },
+    {
       "source": "/docs/:path*",
+      "destination": "/documentation/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/:path*/",
       "destination": "/documentation/",
       "permanent": true
     },
@@ -98,7 +108,17 @@
       "permanent": true
     },
     {
+      "source": "/products/",
+      "destination": "/models/",
+      "permanent": true
+    },
+    {
       "source": "/corx1-5",
+      "destination": "/models/corx1-5/",
+      "permanent": true
+    },
+    {
+      "source": "/corx1-5/",
       "destination": "/models/corx1-5/",
       "permanent": true
     },
@@ -108,7 +128,17 @@
       "permanent": true
     },
     {
+      "source": "/corx15/",
+      "destination": "/models/corx1-5/",
+      "permanent": true
+    },
+    {
       "source": "/about-us",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
       "destination": "/about/",
       "permanent": true
     },
@@ -123,12 +153,27 @@
       "permanent": true
     },
     {
+      "source": "/ai/",
+      "destination": "/chat/",
+      "permanent": true
+    },
+    {
       "source": "/assistant",
       "destination": "/chat/",
       "permanent": true
     },
     {
+      "source": "/assistant/",
+      "destination": "/chat/",
+      "permanent": true
+    },
+    {
       "source": "/benchmark",
+      "destination": "/benchmarks/",
+      "permanent": true
+    },
+    {
+      "source": "/benchmark/",
       "destination": "/benchmarks/",
       "permanent": true
     },
@@ -143,7 +188,17 @@
       "permanent": true
     },
     {
+      "source": "/leaderboard/",
+      "destination": "/benchmarks/leaderboard/",
+      "permanent": true
+    },
+    {
       "source": "/leaderboards",
+      "destination": "/benchmarks/leaderboard/",
+      "permanent": true
+    },
+    {
+      "source": "/leaderboards/",
       "destination": "/benchmarks/leaderboard/",
       "permanent": true
     },
@@ -153,7 +208,17 @@
       "permanent": true
     },
     {
+      "source": "/compare/",
+      "destination": "/benchmarks/compare/",
+      "permanent": true
+    },
+    {
       "source": "/vs",
+      "destination": "/benchmarks/compare/",
+      "permanent": true
+    },
+    {
+      "source": "/vs/",
       "destination": "/benchmarks/compare/",
       "permanent": true
     },
@@ -163,7 +228,17 @@
       "permanent": true
     },
     {
+      "source": "/models/compare/",
+      "destination": "/benchmarks/compare/",
+      "permanent": true
+    },
+    {
       "source": "/model-comparison",
+      "destination": "/benchmarks/compare/",
+      "permanent": true
+    },
+    {
+      "source": "/model-comparison/",
       "destination": "/benchmarks/compare/",
       "permanent": true
     },
@@ -173,7 +248,17 @@
       "permanent": true
     },
     {
+      "source": "/llm-benchmarks/",
+      "destination": "/benchmarks/",
+      "permanent": true
+    },
+    {
       "source": "/ai-models",
+      "destination": "/benchmarks/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-models/",
       "destination": "/benchmarks/",
       "permanent": true
     },
@@ -183,7 +268,17 @@
       "permanent": true
     },
     {
+      "source": "/rankings/",
+      "destination": "/benchmarks/leaderboard/",
+      "permanent": true
+    },
+    {
       "source": "/top-models",
+      "destination": "/benchmarks/leaderboard/",
+      "permanent": true
+    },
+    {
+      "source": "/top-models/",
       "destination": "/benchmarks/leaderboard/",
       "permanent": true
     },
@@ -193,7 +288,17 @@
       "permanent": true
     },
     {
+      "source": "/best-ai-model/",
+      "destination": "/benchmarks/leaderboard/",
+      "permanent": true
+    },
+    {
       "source": "/chatbot",
+      "destination": "/chat/",
+      "permanent": true
+    },
+    {
+      "source": "/chatbot/",
       "destination": "/chat/",
       "permanent": true
     },
@@ -203,12 +308,27 @@
       "permanent": true
     },
     {
+      "source": "/chat/docs/",
+      "destination": "/chat/documentation/",
+      "permanent": true
+    },
+    {
       "source": "/chat/setup",
       "destination": "/chat/documentation/",
       "permanent": true
     },
     {
+      "source": "/chat/setup/",
+      "destination": "/chat/documentation/",
+      "permanent": true
+    },
+    {
       "source": "/chat/guide",
+      "destination": "/chat/documentation/",
+      "permanent": true
+    },
+    {
+      "source": "/chat/guide/",
       "destination": "/chat/documentation/",
       "permanent": true
     },
@@ -223,7 +343,17 @@
       "permanent": true
     },
     {
+      "source": "/products/:path*/",
+      "destination": "/models/",
+      "permanent": true
+    },
+    {
       "source": "/model",
+      "destination": "/models/",
+      "permanent": true
+    },
+    {
+      "source": "/model/",
       "destination": "/models/",
       "permanent": true
     },
@@ -243,12 +373,27 @@
       "permanent": true
     },
     {
+      "source": "/corx3-8/",
+      "destination": "/models/corx3-8/",
+      "permanent": true
+    },
+    {
       "source": "/corx38",
       "destination": "/models/corx3-8/",
       "permanent": true
     },
     {
+      "source": "/corx38/",
+      "destination": "/models/corx3-8/",
+      "permanent": true
+    },
+    {
       "source": "/corx3.8-27b",
+      "destination": "/models/corx3-8/",
+      "permanent": true
+    },
+    {
+      "source": "/corx3.8-27b/",
       "destination": "/models/corx3-8/",
       "permanent": true
     },
@@ -278,12 +423,27 @@
       "permanent": true
     },
     {
+      "source": "/posts/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/posts/:path*",
       "destination": "/blog/",
       "permanent": true
     },
     {
+      "source": "/posts/:path*/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/news",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/news/",
       "destination": "/blog/",
       "permanent": true
     },
@@ -298,7 +458,17 @@
       "permanent": true
     },
     {
+      "source": "/team/",
+      "destination": "/developers/",
+      "permanent": true
+    },
+    {
       "source": "/team/:path*",
+      "destination": "/developers/",
+      "permanent": true
+    },
+    {
+      "source": "/team/:path*/",
       "destination": "/developers/",
       "permanent": true
     },
@@ -308,7 +478,17 @@
       "permanent": true
     },
     {
+      "source": "/tristream/",
+      "destination": "/models/tristream-svs/",
+      "permanent": true
+    },
+    {
       "source": "/tristream-svs",
+      "destination": "/models/tristream-svs/",
+      "permanent": true
+    },
+    {
+      "source": "/tristream-svs/",
       "destination": "/models/tristream-svs/",
       "permanent": true
     },
@@ -318,7 +498,17 @@
       "permanent": true
     },
     {
+      "source": "/svs/",
+      "destination": "/models/tristream-svs/",
+      "permanent": true
+    },
+    {
       "source": "/models/tristream",
+      "destination": "/models/tristream-svs/",
+      "permanent": true
+    },
+    {
+      "source": "/models/tristream/",
       "destination": "/models/tristream-svs/",
       "permanent": true
     },
@@ -338,7 +528,17 @@
       "permanent": true
     },
     {
+      "source": "/naturev1/",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
       "source": "/nature-v1",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
+      "source": "/nature-v1/",
       "destination": "/models/naturev1/",
       "permanent": true
     },
@@ -348,7 +548,17 @@
       "permanent": true
     },
     {
+      "source": "/nature/",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
       "source": "/hurricane",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
+      "source": "/hurricane/",
       "destination": "/models/naturev1/",
       "permanent": true
     },
@@ -358,7 +568,17 @@
       "permanent": true
     },
     {
+      "source": "/hurricane-ai/",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
       "source": "/weather",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
+      "source": "/weather/",
       "destination": "/models/naturev1/",
       "permanent": true
     },
@@ -368,12 +588,27 @@
       "permanent": true
     },
     {
+      "source": "/weather-ai/",
+      "destination": "/models/naturev1/",
+      "permanent": true
+    },
+    {
       "source": "/helix",
       "destination": "/models/helix/",
       "permanent": true
     },
     {
+      "source": "/helix/",
+      "destination": "/models/helix/",
+      "permanent": true
+    },
+    {
       "source": "/helix-lm",
+      "destination": "/models/helix/",
+      "permanent": true
+    },
+    {
+      "source": "/helix-lm/",
       "destination": "/models/helix/",
       "permanent": true
     },
@@ -389,6 +624,11 @@
     },
     {
       "source": "/nathan-lyttle",
+      "destination": "/nathan/",
+      "permanent": true
+    },
+    {
+      "source": "/nathan-lyttle/",
       "destination": "/nathan/",
       "permanent": true
     },

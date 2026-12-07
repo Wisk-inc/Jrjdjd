@@ -88,7 +88,8 @@ def fetch(url, follow=True, method="GET", limit=None):
             return r.status, {k.lower(): v for k, v in r.headers.items()}, body, r.geturl(), None
     except urllib.error.HTTPError as e:
         body = e.read(4096) if method == "GET" else b""
-        return e.code, {k.lower(): v for k, v in e.headers.items()}, body, url, None
+        # e.geturl() is where the redirects ended, which is what a "404 at ..." line should name
+        return e.code, {k.lower(): v for k, v in e.headers.items()}, body, (e.geturl() if follow else None) or url, None
     except Exception as e:  # DNS, TLS, timeout
         return None, {}, b"", url, f"{type(e).__name__}: {e}"
 
@@ -254,22 +255,23 @@ def main():
     say(f"{www}/ -> {err or status} {h.get('location', '')}")
     status, h, body, final, err = fetch(SITE + "/scam-radar", follow=False, method="HEAD")
     say(f"{SITE}/scam-radar -> {err or status} {h.get('location', '')}")
-    # Addresses that moved: each must end, by redirects alone, at a page that answers 200. The first three are
-    # comparisons that were listed twice (A-vs-B and B-vs-A); the rest are short links from vercel.json.
-    for old, want in (
-        ("/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/", "/benchmarks/compare/claude-fable-5-1-vs-claude-fable-5/"),
-        ("/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/", "/benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/"),
-        ("/benchmarks/compare/kimi-k3-vs-glm-5-3/", "/benchmarks/compare/glm-5-3-vs-kimi-k3/"),
-        ("/benchmarks/compare/kimi-k3-vs-glm-5-3", "/benchmarks/compare/glm-5-3-vs-kimi-k3/"),
-        ("/docs", "/documentation/"),
-        ("/leaderboard", "/benchmarks/leaderboard/"),
-    ):
+    # Every redirect in vercel.json but the APK ones (checked above): the address as written must end, by
+    # redirects alone, at its destination, and that page must answer 200. Vercel adds the last / to an address
+    # before it looks at these redirects, so a source without one never matches: each short link is listed
+    # with the / too. A wildcard (:path*) is tried with a made-up path under it.
+    moved = [r for r in json.loads((ROOT / "vercel.json").read_text(encoding="utf-8")).get("redirects", [])
+             if not r["source"].startswith("/downloads/")]
+    failed = 0
+    for r in moved:
+        old = r["source"].replace(":path*", "some/old/page")
         status, h, body, final, err = fetch(SITE + old, method="HEAD")
         ends = urlsplit(final).path
-        ok = status == 200 and ends == want
-        say(f"{old} -> {err or status} at {ends}" + ("" if ok else f" (NOT {want})"))
-        if not ok:
-            problems.append(f"{old} does not lead to {want}")
+        if not (status == 200 and ends == r["destination"]):
+            failed += 1
+            say(f"{old} -> {err or status} at {ends} (NOT {r['destination']})")
+            problems.append(f"{old} does not lead to {r['destination']}")
+    say(f"{len(moved)} redirects from vercel.json followed: "
+        + ("each ends at its destination with 200" if not failed else f"{failed} do not reach their destination"))
     say()
 
     say("## Scan API (link checks that visit the page)")
