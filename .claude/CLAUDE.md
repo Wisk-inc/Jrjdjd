@@ -60,6 +60,9 @@ check runs these steps when one appears.
   the benchmark catalogue is a `CreativeWork`, not an app. The lab's own products keep the app type and always
   carry `offers` (price 0). A headline is 110 characters at most. An `@id` has one `#`.
 - A page's dates (`dateModified`, `article:modified_time`, sitemap `lastmod`) agree with each other.
+- In `vercel.json` a redirect's `source` ends in `/`, unless it names a file. Vercel adds the `/` to an address
+  before it reads the redirects, so `/docs` alone never matched: 43 short links answered 404 until 7 December 2026.
+  Each one is listed twice now, with and without the `/`. The site check follows every redirect in the file.
 - Check pages in a browser under the CSP in `_headers`, at 360, 390 and 1440 px, in light and dark.
 - `models/pluvium/index.html` is generated: edit `tools/build-pluvium-page.py` and `tools/pluvium_scorecard.py`,
   then run `python3 tools/build-pluvium-page.py`. Benchmark pages come from `tools/build-benchmarks.py`, which
