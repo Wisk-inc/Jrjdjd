@@ -69,6 +69,11 @@ https://corx-labs.com/*    https://www.corx-labs.com/:splat    301!
 /llm-benchmarks      /benchmarks/           301
 /ai-models           /benchmarks/           301
 
+# Comparisons that were listed twice, as A-vs-B and B-vs-A. One page each now; the other address moves to it.
+/benchmarks/compare/claude-fable-5-vs-claude-fable-5-1/   /benchmarks/compare/claude-fable-5-1-vs-claude-fable-5/   301
+/benchmarks/compare/claude-mythos-5-vs-claude-mythos-5-1/   /benchmarks/compare/claude-mythos-5-1-vs-claude-mythos-5/   301
+/benchmarks/compare/kimi-k3-vs-glm-5-3/   /benchmarks/compare/glm-5-3-vs-kimi-k3/   301
+
 # Scam Finder's API on Netlify (on Vercel, /api/scam-finder.js answers by itself).
 /api/scam-finder     /.netlify/functions/scam-finder   200
 

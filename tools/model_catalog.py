@@ -1734,8 +1734,6 @@ COMPARISONS = [
     ("claude-opus-5", "claude-opus-4-5"),
     ("claude-sonnet-5", "claude-sonnet-4-5"),
     ("claude-fable-5-1", "claude-opus-5"),
-    ("claude-fable-5", "claude-fable-5-1"),
-    ("claude-mythos-5", "claude-mythos-5-1"),
     ("claude-mythos-5", "claude-fable-5"),
     ("claude-mythos-5-1", "claude-fable-5-1"),
     ("claude-mythos-5", "claude-opus-5"),
@@ -1752,7 +1750,6 @@ COMPARISONS = [
     ("glm-5-3", "glm-4-6"),
     ("glm-5-3", "deepseek-v3-2"),
     ("kimi-k3", "kimi-k2-thinking"),
-    ("kimi-k3", "glm-5-3"),
     ("llama-3-1-70b", "llama-3-3-70b"),
     ("qwen3-14b", "gemma-3-12b"),
     ("qwen3-8b", "llama-3-1-8b"),
@@ -1872,6 +1869,13 @@ def validate():
                 errors.append("comparison references unknown model: " + s)
         if a == b:
             errors.append("comparison compares a model with itself: " + a)
+    # One page per pair. "A vs B" and "B vs A" are the same comparison with the columns swapped, and a search
+    # engine files two such pages as duplicates of each other.
+    seen_pairs = set()
+    for a, b in COMPARISONS:
+        if frozenset((a, b)) in seen_pairs:
+            errors.append("comparison listed twice (in either order): %s and %s" % (a, b))
+        seen_pairs.add(frozenset((a, b)))
     if errors:
         raise SystemExit("Catalogue is invalid:\n  " + "\n  ".join(errors))
     return True

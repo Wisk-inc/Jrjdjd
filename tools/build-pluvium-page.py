@@ -300,7 +300,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pluvium — rain, hour by hour, town by town. An open-source rain model made in Jamaica">
 <meta property="article:published_time" content="2026-11-14T00:00:00Z">
-<meta property="article:modified_time" content="2026-11-17T00:00:00Z">
+<meta property="article:modified_time" content="@@MODIFIED@@T00:00:00Z">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@corxlabs">
 <meta name="twitter:title" content="Pluvium — hour-by-hour rain forecasts for every Caribbean town">
@@ -1216,6 +1216,7 @@ print(brief(got["result"], got["names"], got["population"]))</code></pre>
 """
 
 page = (HEAD.replace("@@LD@@", ld)
+              .replace("@@MODIFIED@@", MODIFIED)      # the share tags and the JSON-LD give one date
         + masthead + "\n\n"
         + MAIN.replace("@@DIAGRAM@@", DIAGRAM).replace("@@SCORECARD@@", sc.scorecard()).replace("@@FULLYEAR@@", sc.full_year()).replace("@@MELISSA@@", sc.melissa_chart()).replace("@@CYCLONE@@", sc.cyclone_table()).replace("@@MAYJUN@@", sc.mayjun_chart()).replace("@@FAQ@@", faq_html)
               .replace("@@EXT@@", EXT).replace("@@ODPEM@@", ODPEM).replace("@@ALSO@@", also)
