@@ -55,7 +55,7 @@
       "isPartOf": { "@id": "https://www.corx-labs.com/#website" },
       "about": { "@id": "https://www.corx-labs.com/#organization" },
       "inLanguage": "en",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-08",
       "breadcrumb": { "@id": "https://www.corx-labs.com/models/#breadcrumb" },
       "mainEntity": { "@id": "https://www.corx-labs.com/models/#list" }
     },
@@ -72,7 +72,7 @@
       "@id": "https://www.corx-labs.com/models/#list",
       "name": "Products released by CorX Labs",
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
-      "numberOfItems": 8,
+      "numberOfItems": 9,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -172,6 +172,25 @@
           "position": 6,
           "item": {
             "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+            "@id": "https://www.corx-labs.com/models/tristream-2/#model",
+            "name": "TriStream-2",
+            "url": "https://www.corx-labs.com/models/tristream-2/",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Singing voice conversion",
+            "operatingSystem": "OS Independent",
+            "description": "A 765M parameter singing voice conversion model, the second generation of TriStream: three encoder streams on an ANANSI trunk with a rectified-flow decoder. Trained for 25.8 hours; its weights are not released. The code is in the helix-lm package.",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
+            "publisher": { "@id": "https://www.corx-labs.com/#organization" },
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": ["SoftwareApplication", "SoftwareSourceCode"],
             "@id": "https://www.corx-labs.com/models/helix/#architecture",
             "name": "HELIX",
             "url": "https://www.corx-labs.com/models/helix/",
@@ -188,7 +207,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "item": {
             "@type": "SoftwareApplication",
             "@id": "https://www.corx-labs.com/models/corx1-5/#model",
@@ -206,7 +225,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "item": {
             "@type": ["SoftwareApplication", "SoftwareSourceCode"],
             "@id": "https://www.corx-labs.com/models/bantam/#software",
@@ -537,6 +556,44 @@
         <div class="model-head">
           <div>
             <div class="tag-row" style="margin-bottom:14px">
+              <span class="tag">In training</span>
+              <span class="tag">Singing voice conversion</span>
+              <span class="tag">765M params</span>
+              <span class="tag">Weights not released</span>
+            </div>
+            <h3>TriStream-2</h3>
+            <p class="lede" style="margin-top:12px">The second generation of TriStream. It sings a song again
+              in another voice, shown by a few seconds of singing or speech. On singers it was never taught it
+              keeps words and notes better than a published converter, and takes on the new voice worse, so it
+              is not released yet.</p>
+          </div>
+        </div>
+
+        <dl class="spec-list">
+          <div><dt>Parameters</dt><dd>765M</dd></div>
+          <div><dt>Fusion trunk</dt><dd>ANANSI</dd></div>
+          <div><dt>Generation</dt><dd>Rectified flow, 16 steps</dd></div>
+          <div><dt>Trained</dt><dd>25.8 GPU hours</dd></div>
+          <div><dt>Sample rate</dt><dd>24 kHz</dd></div>
+          <div><dt>Status</dt><dd>In training</dd></div>
+        </dl>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/models/tristream-2/">
+            View model details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">
+            helix-lm on PyPI
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card model-card mt-m" data-reveal>
+        <div class="model-head">
+          <div>
+            <div class="tag-row" style="margin-bottom:14px">
               <span class="tag">Architecture proposal</span>
               <span class="tag">Linear scaling</span>
               <span class="tag">Long context</span>
@@ -551,7 +608,7 @@
         </div>
 
         <dl class="spec-list">
-          <div><dt>Package</dt><dd><code>helix-lm</code> 2.5.0</dd></div>
+          <div><dt>Package</dt><dd><code>helix-lm</code> 2.9.8</dd></div>
           <div><dt>Strands per block</dt><dd>3</dd></div>
           <div><dt>Attention pairs</dt><dd>N<sup>1.00</sup> measured</dd></div>
           <div><dt>Hot decode state</dt><dd>O(1)</dd></div>

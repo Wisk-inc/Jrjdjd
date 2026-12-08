@@ -503,6 +503,46 @@
       "permanent": true
     },
     {
+      "source": "/tristream-2",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/tristream-2/",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/tristream2",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/tristream2/",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/tristream-v2-svs",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/tristream-v2-svs/",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/models/tristream-v2-svs",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
+      "source": "/models/tristream-v2-svs/",
+      "destination": "/models/tristream-2/",
+      "permanent": true
+    },
+    {
       "source": "/models/tristream",
       "destination": "/models/tristream-svs/",
       "permanent": true

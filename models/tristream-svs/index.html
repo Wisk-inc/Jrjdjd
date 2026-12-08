@@ -26,7 +26,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TriStream-SVS — singing voice synthesis, factored by design">
-<meta property="article:modified_time" content="2026-11-16T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-08T00:00:00Z">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@corxlabs">
 <meta name="twitter:title" content="TriStream-SVS — Source-Filter Singing Voice Synthesis">
@@ -95,7 +95,7 @@
       "isPartOf": { "@id": "https://www.corx-labs.com/#website" },
       "mainEntity": { "@id": "https://www.corx-labs.com/models/tristream-svs/#model" },
       "inLanguage": "en",
-      "dateModified": "2026-11-16",
+      "dateModified": "2026-12-08",
       "breadcrumb": { "@id": "https://www.corx-labs.com/models/tristream-svs/#breadcrumb" },
       "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".answer-box"] }
     },
@@ -265,6 +265,8 @@
         <p>The model is <strong>released</strong> and available on Hugging Face. The full pipeline
           runs end to end. CorX Labs has not published objective benchmark scores or listening-test
           results for it.</p>
+        <p>Its successor is <a href="/models/tristream-2/">TriStream-2</a>, a 765M-parameter singing
+          voice conversion model on the ANANSI trunk. It is in training and not released.</p>
       </div>
 
       <dl class="spec-list mt-m" data-reveal>
@@ -820,46 +822,23 @@
           <div class="faq mt-m">
             <details open>
               <summary>What is TriStream-SVS?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>A 321.8M-parameter singing voice synthesis model built from
-                scratch by CorX Labs in Jamaica. It builds the source-filter model of human voice
-                production directly into its architecture: a source stream handles pitch, a filter
-                stream handles timbre and formants, and a residual stream handles breath and
-                fricative texture. The three are processed separately and combined only in a late
-                fusion trunk.</p></div>
+              <div class="faq-body"><p>TriStream-SVS is a 321.8M-parameter singing voice synthesis model built from scratch by CorX Labs in Jamaica. It builds the source-filter model of human voice production directly into its architecture: a source stream handles pitch, a filter stream handles timbre and formants, and a residual stream handles breath and fricative texture. The three are processed separately and combined only in a late fusion trunk.</p></div>
             </details>
             <details>
               <summary>How does TriStream-SVS separate pitch from voice identity?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>Structurally rather than statistically. The source stream
-                receives only a log-scaled F0 contour and a voiced/unvoiced flag: never the mel
-                spectrogram or the singer embedding. There is no pathway through which identity
-                information could reach it, so the separation holds regardless of training
-                pressure.</p></div>
+              <div class="faq-body"><p>Structurally rather than statistically. The source stream receives only a log-scaled F0 contour and a voiced/unvoiced flag: never the mel spectrogram, the singer embedding, or any other timbre-carrying signal. There is no pathway through which identity information could reach it, so the separation holds regardless of what training pressure is applied.</p></div>
             </details>
             <details>
               <summary>Can TriStream-SVS clone a voice it has never heard?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>Yes, that is what the speaker encoder is for. It turns an
-                arbitrary reference clip into a fixed-size voice embedding using dilated convolutions,
-                squeeze-excitation blocks and attentive statistics pooling, trained contrastively so
-                that closeness in the embedding space corresponds to sounding like the same person.
-                Quality depends heavily on the reference clip being dry and clean: see
-                <a href="#limits">limits</a>.</p></div>
+              <div class="faq-body"><p>Yes, that is what the speaker encoder is for. A separate convolutional network with dilated convolutions, squeeze-excitation blocks and attentive statistics pooling turns an arbitrary reference clip into a fixed-size voice embedding. It is trained contrastively, so closeness in that embedding space corresponds to sounding like the same person, which is what makes zero-shot cloning of unseen voices possible.</p></div>
             </details>
             <details>
               <summary>Why does TriStream-SVS use flow matching instead of diffusion?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>Rectified flow matching predicts a direct velocity field from
-                noise toward the target mel spectrogram, instead of reversing a noise-adding process
-                over 100+ steps. That gets full-quality generation in roughly 32 sampling steps, a
-                substantial efficiency gain over the diffusion approach used in systems like the
-                original DiffSinger.</p></div>
+              <div class="faq-body"><p>Rectified flow matching learns to predict a direct velocity field from noise toward the target mel spectrogram, rather than learning to reverse a noise-adding process over 100 or more denoising steps. This allows full-quality generation in roughly 32 sampling steps, a substantial efficiency gain over the diffusion approach used in earlier singing synthesis systems such as the original DiffSinger.</p></div>
             </details>
             <details>
               <summary>Is TriStream-SVS released? Can I use it now?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>Yes: it is released and the weights are on Hugging Face. The
-                architecture and pipeline run end to end. CorX Labs has not published objective
-                benchmark scores or listening tests for it. The
-                <a href="https://huggingface.co/Sigmandndnns/TriStream-SVS-300M" rel="noopener" target="_blank">Hugging
-                Face repository</a> and its commit history are the source of truth for what currently
-                exists.</p></div>
+              <div class="faq-body"><p>Yes. TriStream-SVS is released and available on Hugging Face at huggingface.co/Sigmandndnns/TriStream-SVS-300M. The full architecture and pipeline run end to end and singer-disjoint validation loss improved throughout training. CorX Labs has not published objective benchmark scores or listening-test results for it, and does not claim any it has not measured.</p></div>
             </details>
           </div>
         </section>
