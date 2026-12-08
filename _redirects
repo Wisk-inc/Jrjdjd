@@ -36,6 +36,10 @@ https://corx-labs.com/*    https://www.corx-labs.com/:splat    301!
 /tristream-svs       /models/tristream-svs/ 301
 /svs                 /models/tristream-svs/ 301
 /models/tristream    /models/tristream-svs/ 301
+/tristream-2         /models/tristream-2/ 301
+/tristream2          /models/tristream-2/ 301
+/tristream-v2-svs    /models/tristream-2/ 301
+/models/tristream-v2-svs /models/tristream-2/ 301
 /about               /about/                301
 /about-us            /about/                301
 /contact             /contact/              301

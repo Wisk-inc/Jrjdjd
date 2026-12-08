@@ -21,6 +21,7 @@ Contact: lkk89002@gmail.com
 Website: https://www.corx-labs.com/
 Models: CorX1.5 (language model, from scratch) (https://huggingface.co/Sigmandndnns/CorX1.5-160M
         TriStream-SVS (singing voice synthesis, released)) https://huggingface.co/Sigmandndnns/TriStream-SVS-300M
+        TriStream-2 (765M singing voice conversion model, in training, NOT released; code in helix-lm): https://www.corx-labs.com/models/tristream-2/ , https://pypi.org/project/helix-lm/
         CorX3.8-27B (27B Jamaican Patois LLM, fine-tuned from Qwen3.8-27B) (https://huggingface.co/Sigmandndnns/CorX3.8-27B
         HELIX (sequence architecture, no trained checkpoints)) https://www.corx-labs.com/models/helix/ , https://pypi.org/project/helix-lm/
         NatureV1 (89.45M weather and hurricane model, RELEASED as a research model, not an operational forecast) (https://www.corx-labs.com/models/naturev1/ , https://huggingface.co/Sigmandndnns/NatureV1-500
@@ -232,6 +233,101 @@ people never in its training data. Clone a voice only with the consent of the pe
 Do not use it to impersonate anyone, to produce material attributed to a real artist without their
 agreement, or to deceive listeners about who is singing. The adversarial singer head reduces
 memorisation of training singers; it does not address misuse of zero-shot cloning at inference time.
+
+===============================================================================
+TRISTREAM-2: MODEL CARD
+===============================================================================
+
+TriStream-2 is a 765M parameter singing voice conversion model built by CorX Labs in Jamaica, the
+second generation of TriStream. It takes a song and 10 to 30 seconds of another voice, sung or
+spoken, and sings the song again in that voice. Page: https://www.corx-labs.com/models/tristream-2/
+Code: the helix-lm package (https://pypi.org/project/helix-lm/), Apache 2.0.
+STATUS: IN TRAINING, NOT RELEASED. The model today is TriStream-2.0-765M, trained for 25.8 hours on
+one rented GPU in two runs. Its checkpoints are in a private Hugging Face repository
+(CorxLabs/Tristream-V2-SVS). The bar for a release is a voice match of 0.90 by the WavLM
+speaker-verification judge; it stands at 0.74 on two pairs.
+
+## Building blocks
+
+1. Source stream: 4 transformer layers. Reads 11 numbers a frame: log F0, voicing, log energy,
+   breath, vibrato depth and rate, the change in F0, and F0 at four points inside the frame. It has
+   no path from the singer's identity.
+2. Filter stream: 8 layers, the deepest. Reads the frames (a mask token where the model must sing),
+   HuBERT content units, a 192-number speaker vector, technique and accent tags and the input's
+   quality, and cross-attends to the lyric states. The only stream that carries the singer.
+3. Noise stream: 3 layers. Reads four measurements of the sound (how far a frame is from periodic,
+   the share of power above 4 kHz, spectral flatness, the level above 4 kHz), none of its spectrum.
+4. Lyric encoder: 4 layers. In the network and NOT taught yet: both runs gave it a "no lyrics"
+   token, and the words reach the model as content units.
+5. ANANSI fusion trunk: 2 prelude layers (no attention), 8 core layers run 1 to 3 times (1.5 on
+   average), 2 coda layers, on 2 residual streams mixed by manifold-constrained hyper-connections,
+   with gated attention and the three HELIX strands (a local window of 4 blocks of 32 frames, a
+   delta-rule recurrent state, a landmark index). It sees the pitch and breath one block (a third of
+   a second) ahead, and two blocks ahead before a downbeat or a section change.
+6. Source-filter sketch: an envelope head and a noise head (32 bands each, 60 Hz to 8 kHz). 40
+   harmonics are placed at the F0 by arithmetic, shaped by the envelope, and the noise is added.
+   The sketch is a second input to the decoder.
+7. Singer and accent heads: a bounded confusion loss (the trunk only has to leave a classifier
+   guessing). Gradient reversal ran away in the first paid run and was replaced.
+8. Pitch and duration heads: 256 pitch bins of 21 cents; frames per phoneme in log space.
+9. Rectified-flow decoder: 6 layers. Reads the noisy frame, the trunk's state and the sketch, and
+   gives a velocity for 100 mel bands. 16 Euler steps, guidance 2, a colder start in the notes'
+   bands (0.5) than in the top band (0.9), the path finished in one step from 0.7.
+10. Frames and sound: a 100-band log-mel spectrogram at 93.75 frames a second, turned into 24 kHz
+    mono sound by BigVGAN v2 (NVIDIA, MIT). Content units: HuBERT base (Meta, Apache 2.0), nine
+    layers, 2,048 k-means units. Pitch: YIN with a Viterbi path, up to 2,100 Hz.
+11. Voice: a speaker encoder (ECAPA-TDNN's shape at a tenth of the size) and a prompt of up to 4
+    seconds of real frames of the voice, laid in front of the clip and never masked.
+
+Width 1280, 10 heads, MLP 3816. Losses: flow + 0.3 pitch + 0.1 duration + 0.1 singer confusion +
+0.1 accent confusion + 0.05 formant invariance + 0.02 formant smoothness, plus checks of content,
+voice and pitch on the frames a step would produce.
+
+## Training
+
+Lessons: 60% conversion (every frame masked, the input played up to 20% faster or slower, the voice
+shown by another clip), 40% editing (a span of 10 to 50% masked). A published converter,
+SoulX-Singer-SVC (Apache 2.0), is a teacher: it made 16,098 pairs of one take in two voices, 9,806
+were kept. Other lessons hear a produced lead (pitch correction, compression, delays, reverb), a
+second voice under the lead, or a voice shown by speech. Optimizer: Muon and AdamW at 3e-4, bf16.
+Data for TriStream-2.0: 300 hours of speech (Emilia-YODAS, CC BY 4.0), VocalSet (CC BY 4.0; 15
+singers taught, 5 held out) and the teacher's pairs. The training data holds no commercial songs.
+First run: 9 hours, 17,700 steps; the singer adversary ran away after step 7,645. Second run: to
+25.8 hours and step 44,313, with uniform flow times and the bounded adversary.
+
+## Results on held-out singers (TriStream-2.0 against SoulX-Singer-SVC)
+
+- Words kept: 0.71 to 0.74 against 0.65 to 0.71.
+- Consonants kept: 0.89 to 0.94 against 0.74 to 0.78.
+- Notes lost: 1.0% against 6.8%.
+- Clarity: 11.8 dB against 11.6 dB.
+- Voice match (WavLM, 2 pairs): 0.74 against 0.93. Into a male voice 0.64, into a female voice 0.84.
+- Two real takes of one singer score 0.81 by the same judge, two different singers 0.74.
+- A real dancehall song, man to man: the result was nearer the original singer (0.883) than the
+  voice asked for (0.548).
+
+## Limits
+
+- NOT released, and not at its voice bar. Conversions into a male voice are the weakest.
+- Low voices come out breathy: about 9 dB of clarity where real male singing has 15 to 17.
+- The vowels waver at 2 to 13 Hz, 1.2 to 1.4 times as much as the original take.
+- Mono at 24 kHz. No singing from written lyrics; the sliders and the lyric encoder were never taught.
+- Not ranked: two pairs, no blind listening test, and the 20-pair comparison with the WavLM judge
+  has not run.
+- 15 singers with recordings, mostly classical exercises.
+- NOT for production use. Independent research project.
+
+## What is next
+
+TriStream-2.1-765M is the next run: the same architecture, trained on from the 2.0 weights with more
+singers (GTSinger, the ACE sets; non-commercial, so its weights would be CC BY-NC-SA 4.0).
+TriStream-3 is the next architecture. A watermark on converted files is planned, not built.
+
+## Responsible use
+
+Use songs and voices you have the right to use. Do not use TriStream-2 to impersonate anyone, to
+put out material in a real artist's voice without their agreement, or to deceive listeners about
+who is singing.
 
 ===============================================================================
 CORX3.8-27B: MODEL CARD

@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>TriStream-2 — A 765M Singing Voice Conversion Model | CorX Labs</title>
+<meta name="description" content="TriStream-2 is a 765M-parameter singing voice conversion model from CorX Labs in Jamaica: three streams on an ANANSI trunk. In training, not released.">
+<link rel="canonical" href="https://www.corx-labs.com/models/tristream-2/">
+
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="author" content="Nathan Lyttle">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.corx-labs.com/models/tristream-2/">
+<link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/models/tristream-2/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CorX Labs">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.corx-labs.com/models/tristream-2/">
+<meta property="og:title" content="TriStream-2 — A 765M Singing Voice Conversion Model">
+<meta property="og:description" content="A song, sung again in another voice. Three streams for pitch, vocal tract and breath on an ANANSI trunk, with a rectified-flow decoder. Trained for 25.8 hours; weights not released yet.">
+<meta property="og:image" content="https://www.corx-labs.com/assets/img/og-tristream-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TriStream-2: a song, sung again in another voice">
+<meta property="article:published_time" content="2026-12-08T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-08T00:00:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@corxlabs">
+<meta name="twitter:title" content="TriStream-2 — A 765M Singing Voice Conversion Model">
+<meta name="twitter:description" content="A song, sung again in another voice. Three streams on an ANANSI trunk with a rectified-flow decoder. Trained for 25.8 hours; weights not released yet.">
+<meta name="twitter:image" content="https://www.corx-labs.com/assets/img/og-tristream-2.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="CorX Labs — model releases" href="/feed.xml">
+
+<link rel="preload" href="/assets/fonts/inter-latin.3100e775.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin.d80df8ff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100c}}</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://www.corx-labs.com/models/tristream-2/#model",
+      "name": "TriStream-2",
+      "alternateName": [
+        "TriStream-2.0-765M",
+        "TriStream-V2-SVS",
+        "ts-765m"
+      ],
+      "url": "https://www.corx-labs.com/models/tristream-2/",
+      "description": "TriStream-2 is a 765M-parameter singing voice conversion model built by CorX Labs in Jamaica, the successor to TriStream-SVS. It sings a song again in another voice, shown by a short sung or spoken sample. A source stream (pitch), a filter stream (content and voice) and a noise stream (breath and consonants) meet in an ANANSI fusion trunk; a rectified-flow decoder draws 100-band mel frames with a source-filter sketch as a second input, and BigVGAN v2 renders 24 kHz sound. TriStream-2.0-765M has been trained for 25.8 hours in two runs. Its weights are not released: the code is in the helix-lm package under Apache 2.0.",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Singing voice conversion",
+      "operatingSystem": "OS Independent",
+      "softwareVersion": "2.0",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "PyTorch",
+      "codeRepository": "https://pypi.org/project/helix-lm/",
+      "downloadUrl": "https://pypi.org/project/helix-lm/",
+      "installUrl": "https://pypi.org/project/helix-lm/",
+      "softwareRequirements": "Python >= 3.10, PyTorch",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.corx-labs.com/#nathan",
+        "name": "Nathan Lyttle",
+        "url": "https://www.corx-labs.com/nathan/"
+      },
+      "creator": {
+        "@id": "https://www.corx-labs.com/#nathan"
+      },
+      "publisher": {
+        "@id": "https://www.corx-labs.com/#organization"
+      },
+      "provider": {
+        "@id": "https://www.corx-labs.com/#organization"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Jamaica"
+      },
+      "isBasedOn": {
+        "@id": "https://www.corx-labs.com/models/tristream-svs/#model"
+      },
+      "keywords": "singing voice conversion, SVC, singing voice synthesis, SVS, source-filter model, zero-shot voice cloning, rectified flow, flow matching, ANANSI, HELIX, BigVGAN, HuBERT, voice prompt, TriStream",
+      "featureList": [
+        "Three encoder streams: source (pitch), filter (content and voice), noise (breath and consonants)",
+        "ANANSI fusion trunk: 2 prelude, 8 looped core and 2 coda layers on two residual streams",
+        "Rectified-flow decoder over 100-band mel frames at 93.75 frames a second, 16 Euler steps",
+        "A source-filter sketch (40 harmonics under a predicted envelope) as a second input to the decoder",
+        "Zero-shot voice from a 4-second prompt of real frames and a 192-dimension speaker vector",
+        "HuBERT content units (2,048) for the words, BigVGAN v2 for the sound",
+        "Singer and accent heads with a bounded confusion loss",
+        "A fail-safe loop: a stretch that fails its gates is retried, sketched or handed back unconverted",
+        "Production effects measured on the lead, taken off before conversion and put back after",
+        "Scores locked during training: weights are kept only when no measure falls"
+      ],
+      "isPartOf": {
+        "@id": "https://www.corx-labs.com/models/#list"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.corx-labs.com/models/tristream-2/#webpage",
+      "url": "https://www.corx-labs.com/models/tristream-2/",
+      "name": "TriStream-2 — A 765M Singing Voice Conversion Model",
+      "description": "TriStream-2 is a 765M-parameter singing voice conversion model from CorX Labs in Jamaica: three streams on an ANANSI trunk. In training, not released.",
+      "isPartOf": {
+        "@id": "https://www.corx-labs.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.corx-labs.com/models/tristream-2/#model"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.corx-labs.com/assets/img/og-tristream-2.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://www.corx-labs.com/models/tristream-2/#breadcrumb"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.corx-labs.com/models/tristream-2/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.corx-labs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Our Products",
+          "item": "https://www.corx-labs.com/models/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TriStream-2",
+          "item": "https://www.corx-labs.com/models/tristream-2/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.corx-labs.com/models/tristream-2/#faq",
+      "isPartOf": {
+        "@id": "https://www.corx-labs.com/models/tristream-2/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is TriStream-2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TriStream-2 is a 765M-parameter singing voice conversion model built by CorX Labs in Jamaica, the successor to TriStream-SVS. It takes a song and a short sample of another voice, sung or spoken, and sings the song again in that voice. Three encoder streams (pitch, vocal tract and breath) meet in an ANANSI fusion trunk, and a rectified-flow decoder draws mel frames that BigVGAN v2 turns into 24 kHz sound."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is TriStream-2 released? Can I download it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. TriStream-2.0-765M has been trained for 25.8 hours in two runs, and its checkpoints are in a private Hugging Face repository, CorxLabs/Tristream-V2-SVS. The lab will not release weights until voice match reaches 0.90 on the WavLM speaker-verification judge. The code that trains and runs it is public: helix-lm on PyPI, under Apache 2.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How good is TriStream-2 today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On held-out singers it keeps more of the song than SoulX-Singer-SVC, a published converter: words 0.71 to 0.74 against 0.65 to 0.71, consonants 0.89 to 0.94 against 0.74 to 0.78, and 1.0% of notes lost against 6.8%. It takes on the new voice worse: 0.74 against 0.93 on two pairs, and conversions into a male voice are the weakest at 0.64."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is TriStream-2 different from TriStream-SVS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is wider and deeper: 1280 wide against 768, with 4, 8 and 3 layers in the three streams against 3, 5 and 2, and about 765M parameters against 321.8M. The fusion trunk is ANANSI in place of a plain 8-layer transformer. The voice is shown by a 4-second prompt of real frames as well as a speaker vector. A source-filter sketch is a second input to the decoder, and the singer and accent heads use a bounded confusion loss in place of gradient reversal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What was TriStream-2 trained on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TriStream-2.0 learned from 300 hours of speech from Emilia-YODAS, the sung takes of 15 VocalSet singers, and 9,806 pairs of one take in two voices made by SoulX-Singer-SVC as a teacher. Five VocalSet singers are held out for scoring. The training data holds no commercial songs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can TriStream-2 sing from written lyrics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. The network has a lyric encoder and a duration head, but both training runs taught conversion and editing only: every lesson gave the lyric encoder its no-lyrics token, and the words came from HuBERT content units. Changing lyrics is planned for a later generation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does TriStream-2 need to run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The convert cell fetches about 3 GB: the best weights and the codec file with the vocoder and the content model. A GPU makes it quick. On four CPU cores a song of 2 minutes 49 seconds took 57 minutes with one try for each stretch. The output is mono at 24 kHz."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="brand" href="/" aria-label="CorX Labs — home">
+      <span class="mark" aria-hidden="true">C</span>
+      <span class="brand-name">CorX Labs</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/chat/">Chat</a>
+      <a href="/documentation/">Documentation</a>
+      <a href="/models/" aria-current="page">Our Products</a>
+      <a href="/automa/">Automa</a>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/blog/">Blog</a>
+      <a href="/developers/">Developers</a>
+      <a href="/about/">About Us</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="masthead-actions">
+      <a class="btn btn-primary btn-sm" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">PyPI</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-open="false">
+    <div class="shell">
+      <ul>
+        <li><a href="/chat/">Chat</a></li>
+        <li><a href="/documentation/">Documentation</a></li>
+        <li><a href="/models/">Our Products</a></li>
+        <li><a href="/automa/">Automa</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/developers/">Developers</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">helix-lm on PyPI</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="shell page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/models/">Our Products</a></li>
+        <li><span aria-current="page">TriStream-2</span></li>
+      </ol>
+    </nav>
+
+    <div class="tag-row" style="margin-top:22px">
+      <span class="tag">In training</span>
+      <span class="tag">Singing voice conversion</span>
+      <span class="tag">765M params</span>
+      <span class="tag">Zero-shot voice</span>
+      <span class="tag">Weights not released</span>
+    </div>
+
+    <h1>TriStream-2</h1>
+    <p class="lede">The second generation of TriStream. Give it a song and a few seconds of another voice, and
+      it sings the song again in that voice. It keeps the three streams of the first model (pitch, vocal tract,
+      breath) and rebuilds everything around them.</p>
+
+    <div class="btn-row mt-m">
+      <a class="btn btn-primary" href="#architecture">Jump to the architecture</a>
+      <a class="btn btn-ghost" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">
+        helix-lm on PyPI
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+    <p class="mt-s" style="font-size:.82rem;color:var(--faint)">
+      Also written TriStream-V2-SVS &middot; Model: <code>TriStream-2.0-765M</code> &middot; Code: helix-lm, Apache 2.0 &middot; Developer: Nathan &middot; Origin: Jamaica
+    </p>
+  </div>
+
+  <div class="shell"><hr class="rule"></div>
+
+  <!-- Answer-first summary -->
+  <section class="section-tight" id="what-it-is">
+    <div class="shell">
+      <div class="answer-box" style="margin-top:0" data-reveal>
+        <p><strong>TriStream-2</strong> is a 765M-parameter singing voice conversion model built by
+          <a href="/about/">CorX Labs</a> in Jamaica. It takes a song and 10 to 30 seconds of another voice, sung
+          or spoken, and sings the song again in that voice, with the words, the melody and the timing kept. It is
+          the successor to <a href="/models/tristream-svs/">TriStream-SVS</a> (321.8M parameters), and its code is
+          in the <a href="/models/helix/">helix-lm</a> package.</p>
+        <p>The model today is <strong>TriStream-2.0-765M</strong>. It has been trained for 25.8 hours on one
+          rented GPU, in two runs. On singers it was never taught, it keeps the words, the consonants and the
+          notes of a song better than SoulX-Singer-SVC, the published converter it was partly taught by. It takes
+          on the new voice worse: 0.74 against 0.93 by the WavLM speaker-verification judge, on two pairs. The
+          lab&rsquo;s bar for a release is 0.90, so the weights are not public yet.</p>
+      </div>
+
+      <dl class="spec-list mt-m" data-reveal>
+        <div><dt>Parameters</dt><dd>765M</dd></div>
+        <div><dt>Task</dt><dd>Singing voice conversion</dd></div>
+        <div><dt>Fusion trunk</dt><dd>ANANSI</dd></div>
+        <div><dt>Decoder</dt><dd>Rectified flow, 16 steps</dd></div>
+        <div><dt>Frames</dt><dd>100-band mel, 93.75 a second</dd></div>
+        <div><dt>Sound</dt><dd>24 kHz mono, BigVGAN v2</dd></div>
+        <div><dt>Status</dt><dd>In training, not released</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-tight" id="architecture" style="padding-top:0">
+    <div class="shell">
+      <h2>1. Architecture graph</h2>
+      <div class="prose">
+        <p>Every block of the model as it was trained, and how a clip moves through it. Solid lines carry
+          representations forward. Dashed lines are cross-attention and the confusion loss that goes back into
+          the trunk.</p>
+      </div>
+
+      <figure class="diagram mt-m" data-reveal>
+        <div class="diagram-scroll">
+          <svg viewBox="0 0 1180 580" width="1180" height="580" role="img" aria-labelledby="dg-title dg-desc">
+            <title id="dg-title">TriStream-2 architecture</title>
+            <desc id="dg-desc">Four inputs (pitch and loudness, content units, the voice shown, and noise
+              measures) feed three encoder streams: source, filter and noise. A lyric encoder cross-attends into
+              the filter stream and the trunk. The streams meet in the ANANSI fusion trunk, which feeds the singer
+              and accent heads, a source-filter sketch, and the pitch and duration heads. A six-layer
+              rectified-flow decoder reads the noisy frames, the trunk state and the sketch and draws mel frames,
+              which the BigVGAN v2 vocoder turns into 24 kHz sound.</desc>
+
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" class="dg-arrow"/>
+              </marker>
+              <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" class="dg-arrow-soft"/>
+              </marker>
+            </defs>
+
+            <!-- inputs -->
+            <rect class="dg-box" x="16" y="58" width="186" height="62" rx="9"/>
+            <text class="dg-title" x="32" y="82">Pitch and loudness</text>
+            <text class="dg-sub" x="32" y="99">F0 on the frame grid</text>
+            <text class="dg-sub" x="32" y="114">+ 4 sub-frame offsets</text>
+
+            <rect class="dg-box" x="16" y="150" width="186" height="62" rx="9"/>
+            <text class="dg-title" x="32" y="174">Content units</text>
+            <text class="dg-sub" x="32" y="191">HuBERT base, 9 layers</text>
+            <text class="dg-sub" x="32" y="206">nearest of 2,048 units</text>
+
+            <rect class="dg-box-a" x="16" y="226" width="186" height="78" rx="9"/>
+            <rect class="dg-accent" x="16" y="226" width="3" height="78" rx="1.5"/>
+            <text class="dg-tag" x="32" y="244">Zero-shot</text>
+            <text class="dg-title" x="32" y="262">Voice shown</text>
+            <text class="dg-sub" x="32" y="279">4 s prompt of real frames</text>
+            <text class="dg-sub" x="32" y="294">+ 192-dim speaker vector</text>
+
+            <rect class="dg-box" x="16" y="344" width="186" height="62" rx="9"/>
+            <text class="dg-title" x="32" y="368">Noise measures</text>
+            <text class="dg-sub" x="32" y="385">aperiodicity, air above</text>
+            <text class="dg-sub" x="32" y="400">4 kHz, flatness, top band</text>
+
+            <!-- streams -->
+            <rect class="dg-box" x="242" y="50" width="204" height="78" rx="10"/>
+            <rect class="dg-accent" x="242" y="50" width="3" height="78" rx="1.5"/>
+            <text class="dg-title" x="260" y="74">Source stream</text>
+            <text class="dg-sub" x="260" y="91">4 layers · pitch, voicing,</text>
+            <text class="dg-sub" x="260" y="106">loudness, vibrato</text>
+            <text class="dg-tag" x="260" y="121">No timbre path</text>
+
+            <rect class="dg-box" x="242" y="150" width="204" height="156" rx="10"/>
+            <rect class="dg-accent" x="242" y="150" width="3" height="156" rx="1.5"/>
+            <text class="dg-title" x="260" y="176">Filter stream</text>
+            <text class="dg-sub" x="260" y="193">8 layers · the deepest stream</text>
+            <text class="dg-sub" x="260" y="209">frames with the span masked,</text>
+            <text class="dg-sub" x="260" y="225">content units, the voice,</text>
+            <text class="dg-sub" x="260" y="241">technique and accent tags,</text>
+            <text class="dg-sub" x="260" y="257">input quality</text>
+            <text class="dg-sub" x="260" y="273">cross-attends to lyrics</text>
+            <text class="dg-tag" x="260" y="293">Only identity-carrying</text>
+
+            <rect class="dg-box" x="242" y="336" width="204" height="78" rx="10"/>
+            <rect class="dg-accent" x="242" y="336" width="3" height="78" rx="1.5"/>
+            <text class="dg-title" x="260" y="360">Noise stream</text>
+            <text class="dg-sub" x="260" y="377">3 layers · breath, consonants</text>
+            <text class="dg-sub" x="260" y="392">four measures of the sound,</text>
+            <text class="dg-sub" x="260" y="407">none of its spectrum</text>
+
+            <!-- trunk -->
+            <rect class="dg-box-a" x="490" y="112" width="190" height="280" rx="10"/>
+            <text class="dg-tag" x="508" y="138">Late fusion</text>
+            <text class="dg-title" x="508" y="160">ANANSI trunk</text>
+            <text class="dg-sub" x="508" y="180">2 prelude layers</text>
+            <text class="dg-sub" x="508" y="196">8 core layers, run 1 to 3</text>
+            <text class="dg-sub" x="508" y="212">times (1.5 on average)</text>
+            <text class="dg-sub" x="508" y="228">2 coda layers</text>
+            <text class="dg-sub" x="508" y="250">2 residual streams mixed</text>
+            <text class="dg-sub" x="508" y="266">by hyper-connections</text>
+            <text class="dg-sub" x="508" y="288">HELIX strands: local window,</text>
+            <text class="dg-sub" x="508" y="304">recurrence, landmark index</text>
+            <text class="dg-sub" x="508" y="326">sees 1 block ahead (0.34 s),</text>
+            <text class="dg-sub" x="508" y="342">2 blocks before a drop</text>
+            <text class="dg-sub" x="508" y="364">cross-attends to lyrics</text>
+
+            <!-- heads -->
+            <rect class="dg-box" x="724" y="24" width="190" height="78" rx="10"/>
+            <text class="dg-tag" x="742" y="44">Anti-memorisation</text>
+            <text class="dg-title" x="742" y="64">Singer, accent heads</text>
+            <text class="dg-sub" x="742" y="81">bounded confusion loss,</text>
+            <text class="dg-sub" x="742" y="96">no gradient reversal</text>
+
+            <rect class="dg-box" x="724" y="132" width="190" height="114" rx="10"/>
+            <rect class="dg-accent" x="724" y="132" width="3" height="114" rx="1.5"/>
+            <text class="dg-tag" x="742" y="154">Physical prior</text>
+            <text class="dg-title" x="742" y="174">Source-filter sketch</text>
+            <text class="dg-sub" x="742" y="191">envelope head, 32 bands</text>
+            <text class="dg-sub" x="742" y="207">noise-band head, 32 bands</text>
+            <text class="dg-sub" x="742" y="223">40 harmonics placed at F0</text>
+            <text class="dg-sub" x="742" y="238">by arithmetic</text>
+
+            <rect class="dg-box" x="724" y="276" width="190" height="78" rx="10"/>
+            <text class="dg-title" x="742" y="300">Pitch and duration</text>
+            <text class="dg-sub" x="742" y="317">256 bins of 21 cents,</text>
+            <text class="dg-sub" x="742" y="333">unvoiced, offset, vibrato</text>
+
+            <!-- decoder and output -->
+            <rect class="dg-box-a" x="958" y="112" width="206" height="114" rx="10"/>
+            <rect class="dg-accent" x="958" y="112" width="3" height="114" rx="1.5"/>
+            <text class="dg-tag" x="976" y="134">Generation</text>
+            <text class="dg-title" x="976" y="156">Rectified-flow decoder</text>
+            <text class="dg-sub" x="976" y="173">6 layers · a velocity field</text>
+            <text class="dg-sub" x="976" y="189">from noisy frames, the trunk</text>
+            <text class="dg-sub" x="976" y="205">state and the sketch</text>
+            <text class="dg-sub" x="976" y="220">16 Euler steps</text>
+
+            <rect class="dg-box" x="958" y="252" width="206" height="58" rx="10"/>
+            <text class="dg-title" x="976" y="276">Mel frames</text>
+            <text class="dg-sub" x="976" y="293">100 bands, 93.75 a second</text>
+
+            <rect class="dg-box" x="958" y="336" width="206" height="58" rx="10"/>
+            <text class="dg-title" x="976" y="360">BigVGAN v2</text>
+            <text class="dg-sub" x="976" y="377">pretrained vocoder, 112M</text>
+
+            <rect class="dg-box" x="958" y="420" width="206" height="50" rx="10"/>
+            <text class="dg-title" x="976" y="442">Sound</text>
+            <text class="dg-sub" x="976" y="458">24 kHz, mono</text>
+
+            <!-- lyric encoder -->
+            <rect class="dg-box" x="242" y="476" width="438" height="84" rx="10"/>
+            <rect class="dg-accent" x="242" y="476" width="3" height="84" rx="1.5"/>
+            <text class="dg-tag" x="260" y="498">In the network, not taught yet</text>
+            <text class="dg-title" x="260" y="520">Lyric / phoneme encoder</text>
+            <text class="dg-sub" x="260" y="538">4 layers · both runs gave it the “no lyrics” token:</text>
+            <text class="dg-sub" x="260" y="553">the words reach the model as content units</text>
+
+            <!-- edges: inputs to streams -->
+            <path class="dg-edge" d="M202,89 L235,89" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M202,181 C220,181 222,198 235,202" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M202,265 C220,265 222,252 235,248" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M202,375 L235,375" marker-end="url(#ah)"/>
+
+            <!-- streams to trunk -->
+            <path class="dg-edge" d="M446,89 C470,89 470,168 483,176" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M446,228 C468,228 468,250 483,252" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M446,375 C470,375 470,336 483,328" marker-end="url(#ah)"/>
+
+            <!-- trunk to heads -->
+            <path class="dg-edge" d="M680,150 C702,150 702,63 717,63" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M680,196 C702,196 702,189 717,189" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M680,306 C702,306 702,315 717,315" marker-end="url(#ah)"/>
+
+            <!-- confusion loss back into the trunk -->
+            <path class="dg-edge-dash" d="M819,24 L819,10 L585,10 L585,105" marker-end="url(#ahs)"/>
+            <text class="dg-tag" x="596" y="26">Confusion loss</text>
+
+            <!-- sketch and trunk state to decoder -->
+            <path class="dg-edge" d="M914,189 C936,189 936,160 951,160" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M680,376 L700,376 L700,408 L936,408 L936,200 L951,200" marker-end="url(#ah)"/>
+            <text class="dg-tag" x="760" y="402">Trunk state</text>
+
+            <!-- decoder to sound -->
+            <path class="dg-edge" d="M1061,226 L1061,245" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M1061,310 L1061,329" marker-end="url(#ah)"/>
+            <path class="dg-edge" d="M1061,394 L1061,413" marker-end="url(#ah)"/>
+
+            <!-- lyric encoder cross-attention -->
+            <path class="dg-edge-dash" d="M290,476 L290,452 L222,452 L222,286 L235,286" marker-end="url(#ahs)"/>
+            <path class="dg-edge-dash" d="M585,476 L585,399" marker-end="url(#ahs)"/>
+            <text class="dg-tag" x="595" y="440">Cross-attn</text>
+            <text class="dg-tag" x="214" y="447" text-anchor="end">Cross-attn</text>
+          </svg>
+        </div>
+
+        <div class="diagram-key">
+          <span><i aria-hidden="true"></i> Forward representation</span>
+          <span><i class="is-dashed" aria-hidden="true"></i> Cross-attention &amp; confusion loss</span>
+          <span>Streams stay separate until the trunk</span>
+        </div>
+
+        <figcaption>TriStream-2 as trained. Inputs on the left, three encoder streams, the ANANSI fusion trunk,
+          the heads, the rectified-flow decoder, and the vocoder. The lyric encoder is in the network and has not
+          been taught yet.</figcaption>
+      </figure>
+
+      <div class="prose mt-m">
+        <p>In list form: <strong>three encoder streams</strong> (source, filter, noise), a
+          <strong>lyric encoder</strong>, a <strong>speaker encoder</strong> and a <strong>voice prompt</strong>
+          for a voice never heard before, the <strong>ANANSI fusion trunk</strong>, <strong>singer and accent
+          heads</strong>, a <strong>source-filter sketch</strong>, <strong>pitch and duration heads</strong>, a
+          <strong>rectified-flow decoder</strong>, and a <strong>pretrained vocoder</strong>. Each is described
+          below, with what was measured and what was not.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell section-tight" style="padding-top:0">
+    <div class="doc-layout">
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#architecture">1. Architecture graph</a></li>
+          <li><a href="#changes">2. Changes from TriStream-SVS</a></li>
+          <li><a href="#inputs">3. What the model is given</a></li>
+          <li><a href="#streams">4. The three streams</a></li>
+          <li><a href="#trunk">5. The ANANSI trunk</a></li>
+          <li><a href="#sketch">6. Source-filter sketch</a></li>
+          <li><a href="#decoder">7. Flow decoder &amp; sampling</a></li>
+          <li><a href="#losses">8. Losses</a></li>
+          <li><a href="#lessons">9. How it is taught</a></li>
+          <li><a href="#song">10. Converting a song</a></li>
+          <li><a href="#failsafe">11. The fail-safe loop</a></li>
+          <li><a href="#data">12. Data</a></li>
+          <li><a href="#runs">13. Training runs</a></li>
+          <li><a href="#results">14. Results</a></li>
+          <li><a href="#specs">15. Specifications</a></li>
+          <li><a href="#limits">16. Limits &amp; status</a></li>
+          <li><a href="#family">17. The family &amp; what is next</a></li>
+          <li><a href="#responsible">18. Responsible use</a></li>
+          <li><a href="#faq">19. FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+
+        <!-- 2. CHANGES -->
+        <section class="doc-section" id="changes">
+          <h2>2. What changed from TriStream-SVS</h2>
+          <div class="prose">
+            <p><a href="/models/tristream-svs/">TriStream-SVS</a> built the source-filter theory of the voice into
+              its wiring: a source stream for pitch, a filter stream for the vocal tract and the singer, a noise
+              stream for breath, and a fusion trunk placed as late as possible. TriStream-2 keeps each of those
+              decisions and changes what they are made of.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">TriStream-SVS and TriStream-2 compared</caption>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">TriStream-2 (<code>ts-765m</code>)</th><th scope="col">TriStream-SVS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Parameters</td><td>About 765M</td><td>321.8M</td></tr>
+                <tr><td>Width, heads</td><td>1280, 10 heads, MLP 3816</td><td>768, 12 heads</td></tr>
+                <tr><td>Source, filter, noise, lyric encoders</td><td>4, 8, 3 and 4 layers</td><td>3, 5, 2 and 4 layers</td></tr>
+                <tr><td>Fusion</td><td>ANANSI trunk: 2 prelude, 8 core layers looped 1.5 times on average, 2 coda, on two residual streams</td><td>8-layer transformer</td></tr>
+                <tr><td>Decoder</td><td>6 layers, rectified flow, with a source-filter sketch as a second input</td><td>5 layers, rectified flow</td></tr>
+                <tr><td>Voice</td><td>A speaker vector and a 4-second prompt of real frames</td><td>A speaker vector</td></tr>
+                <tr><td>Adversaries</td><td>Singer and accent, bounded confusion loss</td><td>Singer, gradient reversal</td></tr>
+                <tr><td>Words</td><td>HuBERT content units, so no transcript is needed</td><td>Phonemes from lyrics</td></tr>
+                <tr><td>Trained task</td><td>Conversion and editing</td><td>Synthesis and editing</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p><strong>Two backends.</strong> The package can train its own audio codec first
+              (<code>--backend own</code>: 25 frames a second, 256 numbers a frame), or take its frames, its sound
+              and its words from published models (<code>--backend pretrained</code>). TriStream-2.0 uses the
+              second. Frames are a 100-band log-mel spectrogram, the sound comes from BigVGAN v2 (NVIDIA, MIT) and
+              the content units from HuBERT base (Meta, Apache 2.0). No codec is trained, so every GPU hour goes
+              to the singing model. This page describes the model as it was trained that way.</p>
+            <p>Three sizes share the design: <code>ts-tiny</code> for tests on a CPU, <code>ts-300m</code> (768
+              wide, the first model&rsquo;s depths) and <code>ts-765m</code>.</p>
+          </div>
+        </section>
+
+        <!-- 3. INPUTS -->
+        <section class="doc-section" id="inputs">
+          <h2>3. What the model is given</h2>
+          <div class="prose">
+            <p>In a conversion the model never sees the input singer&rsquo;s frames. Every frame of the clip is
+              masked, and the song reaches it as measurements: its pitch, its words, its breath. The voice comes
+              from somewhere else.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The inputs of TriStream-2</caption>
+              <thead>
+                <tr><th scope="col">Input</th><th scope="col">What it is</th><th scope="col">Goes to</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Frames</td><td>A log-mel spectrogram: 100 bands, 93.75 frames a second at 24 kHz, so a frame is 10.7 ms. Scaled to zero mean and unit spread on the run&rsquo;s own audio</td><td>Filter stream, and the decoder&rsquo;s target</td></tr>
+                <tr><td>Pitch and loudness</td><td>11 numbers a frame: log F0, voicing, log energy, breath, vibrato depth and rate, the change in F0, and F0 at four points inside the frame</td><td>Source stream, sketch</td></tr>
+                <tr><td>Content units</td><td>HuBERT base features (nine of its twelve layers), each frame set to the nearest of 2,048 units. The units are fitted by k-means on the run&rsquo;s own audio, half sung and half spoken</td><td>Filter stream</td></tr>
+                <tr><td>Voice prompt</td><td>Up to 4 seconds of the voice asked for, as real frames laid in front of the clip and never masked</td><td>All three streams</td></tr>
+                <tr><td>Speaker vector</td><td>192 numbers from a speaker encoder trained with the model</td><td>Filter stream</td></tr>
+                <tr><td>Noise measures</td><td>Four numbers a frame: how far the frame is from periodic, the share of its power above 4 kHz, the flatness of its spectrum from 300 Hz to 8 kHz, and the level above 4 kHz</td><td>Noise stream</td></tr>
+                <tr><td>Tags</td><td>Technique and accent with every clip, and the input&rsquo;s quality from 0 to 1</td><td>Filter stream</td></tr>
+                <tr><td>Song events</td><td>Beat phase, downbeat, section change and loudness surge, from the song analysis</td><td>Trunk, now and one block ahead</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p><strong>The pitch tracker.</strong> Pitch is tracked on the GPU, at the frame rate, by YIN with a
+              path through the whole clip. YIN compares a stretch of sound with the stretch one period later, and
+              a sound that repeats every period also repeats every two. A voice with one strong harmonic (a man
+              singing &ldquo;u&rdquo;, a belt) was read an octave up for whole notes. The tracker now keeps the
+              five deepest dips of every frame and picks one for each frame along the whole clip at once, as a
+              Viterbi path found by two running min-plus products. Then it measures the period again on about
+              three periods centred on the frame&rsquo;s own time. It reads up to 2,100 Hz.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The pitch tracker on voices whose pitch is known exactly</caption>
+              <thead>
+                <tr><th scope="col">Case (pitch known exactly)</th><th scope="col">New tracker</th><th scope="col">Before</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Vibrato of 200 cents at 7.5 Hz, on 440 Hz</td><td>3.4 cents</td><td>57.7 cents</td></tr>
+                <tr><td>A run, a note every 45 ms, from 330 Hz</td><td>3.5 cents</td><td>49.9 cents</td></tr>
+                <tr><td>A held 1,400 Hz</td><td>2.3 cents, no frame far off</td><td>Every frame far off</td></tr>
+                <tr><td>A man on &ldquo;u&rdquo; at 220 Hz</td><td>No frame far off</td><td>99.6% far off</td></tr>
+                <tr><td>A breathy 180 Hz</td><td>No frame far off</td><td>40.4% far off</td></tr>
+                <tr><td>A third above the lead, 6 dB under it</td><td>No frame far off</td><td>79.7% far off</td></tr>
+                <tr><td>Frames far off, mean of 112 cases</td><td>9.6%</td><td>33.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p>Against a tracker from outside: on a sung example that ships with SoulX-Singer, the new tracker is
+              7.3 cents from that model&rsquo;s own neural tracker, with voicing agreeing in 98.7% of frames. It
+              still fails when a second voice is as loud as the lead (78% of frames far off for a third, 3 dB
+              under), and it costs three to four times what the old tracker did.</p>
+            <p><strong>Why the noise stream reads four numbers.</strong> Until helix-lm 2.7 the noise stream read
+              32 projections of the whole input frame. Most of the input&rsquo;s spectrum, and with it the input
+              singer&rsquo;s voice, went around the content units into the model. Four measurements say where a
+              breath, an &ldquo;s&rdquo; or a &ldquo;t&rdquo; sits and how strong it is, and next to nothing about
+              whose voice it is.</p>
+            <p><strong>The units are tied to the model.</strong> A model learns what each unit number means. The
+              units carry a fingerprint, stored in the codec file, in the model and in the best weights, and a
+              model is never used with other units: it would sing nonsense without an error.</p>
+            <p><strong>The speaker encoder</strong> has the shape of ECAPA-TDNN at a tenth of the size: dilated
+              1-D convolutions with squeeze-and-excitation, attentive statistics pooling, and a 192-number unit
+              vector. It is trained beside the model: the voice read from a reference must be nearer the voice
+              read from the clip than any other singer&rsquo;s in the batch. The reference clip is cut into one-second
+              windows; windows that are whispered, shouted or too quiet are dropped, and the rest are combined by
+              a trimmed mean, so one window cannot steer the voice.</p>
+            <p><strong>Inputs that exist and were never taught.</strong> The network also has inputs for ten
+              sliders (breathiness, whisper, power, tension, vibrato, warmth, echo, room, volume, brightness),
+              emotion and register tags, and lyrics. Training never gave it any of them, so they move nothing it
+              learned, and the convert command does not offer them.</p>
+          </div>
+        </section>
+
+        <!-- 4. STREAMS -->
+        <section class="doc-section" id="streams">
+          <h2>4. The three streams and the lyric encoder</h2>
+          <div class="prose">
+            <p>Three encoders look at the same moment of sound from three sides and cannot exchange anything
+              until the trunk. Each is a pre-norm transformer encoder, 1280 wide with 10 heads, with learned
+              positions and a dropout of 0.1 in training.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The encoder streams of TriStream-2</caption>
+              <thead>
+                <tr><th scope="col">Stream</th><th scope="col">Depth</th><th scope="col">Reads</th><th scope="col">Models</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Source</td><td>4 layers</td><td>The 11 pitch and loudness numbers</td><td>What the vocal folds do</td></tr>
+                <tr><td>Filter</td><td>8 layers</td><td>Frames (a mask token where the model must sing), content units, the speaker vector, technique, accent and quality, with cross-attention to the lyric states</td><td>The vocal tract: the vowel, the timbre, the singer</td></tr>
+                <tr><td>Noise</td><td>3 layers</td><td>The four noise measures</td><td>Breath, fricatives, consonant bursts</td></tr>
+                <tr><td>Lyric</td><td>4 layers</td><td>Phoneme numbers, or one &ldquo;no lyrics&rdquo; token</td><td>What is sung (not taught yet)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <p><strong>The source stream still has no path from identity.</strong> It is given pitch, voicing and
+              loudness and nothing else: no frames, no speaker vector, no content units. Whatever training does,
+              it cannot describe who is singing. The filter stream is the only one that carries the singer.</p>
+          </div>
+
+          <div class="prose">
+            <p><strong>Pitch inside a frame.</strong> The source stream reads F0 at four points inside every
+              frame, as offsets from the frame&rsquo;s own value, so a fast run or a vibrato is not averaged
+              away.</p>
+            <p><strong>The lyric path.</strong> When phonemes are given, a frame can only attend near the phoneme
+              that is sung there: the cross-attention carries a Gaussian prior in frame distance, built from the
+              durations, four frames wide and up to four times wider on a held note, so a long melisma is not
+              hurried. With no lyrics, the encoder gets one &ldquo;no lyrics&rdquo; token. Both training runs used
+              that token in every lesson.</p>
+          </div>
+        </section>
+
+        <!-- 5. TRUNK -->
+        <section class="doc-section" id="trunk">
+          <h2>5. The ANANSI fusion trunk</h2>
+          <div class="prose">
+            <p>The three streams are joined once (one linear layer over the three, side by side) and handed to
+              the trunk. The trunk is an ANANSI body: the three <a href="/models/helix/">HELIX</a> strands in a
+              network with several residual streams and a core that loops. It is named after the spider of
+              Jamaican and Akan stories.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The parts of the ANANSI trunk in TriStream-2</caption>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">In <code>ts-765m</code></th><th scope="col">What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prelude</td><td>2 layers, run once</td><td>Recurrence and an MLP, with no attention: the recurrent strand carries the long musical context at a fixed cost</td></tr>
+                <tr><td>Core</td><td>8 layers, run 1 to 3 times</td><td>The fusing itself. The prelude&rsquo;s output is fed in again at every pass. In training the number of passes is drawn for each step, 1.5 on average</td></tr>
+                <tr><td>Coda</td><td>2 layers, run once</td><td>Brings the looped state to one answer</td></tr>
+                <tr><td>Residual streams</td><td>2</td><td>Every layer reads a mixture of the two streams and writes back to them, mixed by a doubly-stochastic matrix (manifold-constrained hyper-connections). It starts as a plain residual network and is free to re-wire</td></tr>
+                <tr><td>Attention</td><td>10 heads of 128, 5 key-value heads</td><td>Gated: a sigmoid of the block&rsquo;s input multiplies the attention&rsquo;s output</td></tr>
+                <tr><td>HELIX strands</td><td>Blocks of 32 frames, a local window of 4 blocks, 5 recurrent heads, a landmark index (branching 4, top 4, 32 numbers a landmark)</td><td>An exact local window, a delta-rule recurrent state, and an index that reaches further back by landmarks</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p><strong>It sees ahead.</strong> The index strand chooses its landmarks at block boundaries. In a
+              streaming language model that is a lag of one block. A singing model works offline and knows the
+              whole song, so the trunk&rsquo;s input at each frame also carries the source and noise streams one
+              block ahead: 32 frames, a third of a second. In the frames before a downbeat or a section change it
+              carries them two blocks ahead as well, so the choice before a drop is made with the drop in
+              hand.</p>
+            <p><strong>After the trunk</strong> the fused state cross-attends to the lyric states once more, and
+              from there it feeds the heads, the sketch and the decoder.</p>
+            <p>The trunk&rsquo;s hashed n-gram memory and multi-token prediction, which ANANSI has for language
+              models, are switched off here: there are no tokens.</p>
+          </div>
+        </section>
+
+        <!-- 6. SKETCH -->
+        <section class="doc-section" id="sketch">
+          <h2>6. The source-filter sketch</h2>
+          <div class="prose">
+            <p>Two small heads read the trunk&rsquo;s state: one predicts a spectral envelope in 32 bands, the
+              other the noise in the same 32 bands. The bands are spaced evenly in log frequency from 60 Hz to
+              8 kHz. From them the model draws a rough spectrum by arithmetic:</p>
+            <ul>
+              <li>40 harmonics are placed at whole multiples of the F0 it was given, each spread over the nearby
+                bands by a Gaussian 1.5 semitones wide;</li>
+              <li>that comb is shaped by the predicted envelope, on voiced frames only;</li>
+              <li>the predicted noise is added, at full strength where the frame is unvoiced and at 0.3 where it
+                is voiced.</li>
+            </ul>
+            <p>The sketch goes to the decoder as an input, beside the noisy frames and the trunk&rsquo;s state.
+              The decoder only has to learn the difference between a textbook source-filter voice and a real one.
+              This is the idea of neural source-filter models and DDSP: the harmonics of a high note or a belt
+              are placed, not guessed.</p>
+            <p><strong>A bounded formant move.</strong> A vocal tract does not scale with the pitch. When a
+              melody leaves the new voice&rsquo;s own range, the envelope may be warped by a ratio that follows a
+              curve: nothing inside the range, a ramp over three semitones past its top, a quarter of the excess
+              in log terms, never more than 1.2, smoothed over 150 ms. A step at a register break would be heard
+              as a click.</p>
+            <p>The sketch can also be rendered by itself. It has no learned sound of its own and cannot buzz or
+              phase, which makes it the fail-safe loop&rsquo;s second-to-last rung
+              (<a href="#failsafe">section 11</a>).</p>
+          </div>
+        </section>
+
+        <!-- 7. DECODER -->
+        <section class="doc-section" id="decoder">
+          <h2>7. The flow decoder and how it is sampled</h2>
+          <div class="prose">
+            <p>The decoder is a 6-layer transformer. At each frame it reads three things side by side: the noisy
+              frame (100 numbers), the trunk&rsquo;s state (1280) and the sketch (32). A sinusoidal embedding of
+              the flow time goes through a small MLP and is added. The output is a velocity for each of the 100
+              mel bands.</p>
+            <p><strong>Rectified flow.</strong> Training draws noise <em>z</em> and a time <em>t</em>, mixes
+              <em>(1 &minus; t)&middot;z + t&middot;target</em>, and asks for the velocity
+              <em>target &minus; z</em>, on the masked frames only. Masked frames are what the model must sing, so
+              the model learns to edit a vocal given what surrounds it. A conversion is the case where the whole
+              clip is masked.</p>
+            <p><strong>Flow times.</strong> The first run drew its times near the middle of the path
+              (logit-normal), which put 1.4% of its lessons past 0.9. The end of the path, where the last noise
+              leaves the frames, was never learned, and the result sounded breathy and wavering. Times are uniform
+              now, about nine times as many past 0.9.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">How a conversion samples the flow</caption>
+              <thead>
+                <tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Why</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Steps</td><td>16, Euler</td><td>On a grid bent towards the start of the path, where the coarse structure is decided (sway sampling). A midpoint solver is an option</td></tr>
+                <tr><td>Guidance</td><td>2</td><td>Training drops the speaker vector and hides the voice prompt in a tenth of the rows, so sampling can compare &ldquo;with the voice&rdquo; and &ldquo;without&rdquo; and push towards the first</td></tr>
+                <tr><td>Starting noise</td><td>0.5 in the notes&rsquo; bands, 0.9 in the top band</td><td>A colder start is cleaner and loses fewer notes. One cold start for every band left breaths and consonants flat, so the top band (rising from 1.5 kHz to 4 kHz) starts warmer</td></tr>
+                <tr><td>End of the path</td><td>Finished in one step from 0.7</td><td>From there the model&rsquo;s own estimate of the clean frames is taken</td></tr>
+                <tr><td>Input voice</td><td>Hidden when that costs nothing</td><td>The input can be played at the speed that moves its formants towards the new voice&rsquo;s, within the 20% training used. The second run&rsquo;s pick switched it off: words rose from 0.685 to 0.711, and male voice match fell from 0.70 to 0.64</td></tr>
+                <tr><td>Held notes</td><td>The tracker&rsquo;s jitter is taken off first</td><td>The model sings the pitch it is given, jitter included. Nine tenths of a vibrato&rsquo;s depth is kept</td></tr>
+                <tr><td>Warble</td><td>Calmed after sampling</td><td>What moves at 2 to 13 Hz in the vowels&rsquo; envelope is scaled down to the take&rsquo;s own, never up</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p>Measured on the first run&rsquo;s best weights, four conversions between held-out singers: the
+              colder start, the early finish, the steadied melody and a hidden input voice took clarity from 11.9
+              to 14.8 dB and the notes lost from 9.7% to 5.1%. The calming took warble from 1.25 to 1.13 times the take&rsquo;s. It
+              did not remove it: the wavering is in the model&rsquo;s frames.</p>
+          </div>
+        </section>
+
+        <!-- 8. LOSSES -->
+        <section class="doc-section" id="losses">
+          <h2>8. Losses</h2>
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The loss terms of TriStream-2</caption>
+              <thead>
+                <tr><th scope="col">Term</th><th scope="col">Weight</th><th scope="col">What it asks</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Flow</td><td>1</td><td>The velocity on the masked frames, as a squared error</td></tr>
+                <tr><td>Pitch</td><td>0.3</td><td>The pitch head must name the pitch from the fused state: 256 bins of 21 cents, with the target blurred over 1.2 bins</td></tr>
+                <tr><td>Duration</td><td>0.1</td><td>Frames per phoneme, in log space (idle while there are no lyrics)</td></tr>
+                <tr><td>Singer confusion</td><td>0.1</td><td>The trunk&rsquo;s pooled state must leave a singer classifier guessing</td></tr>
+                <tr><td>Accent confusion</td><td>0.1</td><td>The same for the accent, on the filter stream. A clip whose accent is unknown is left out</td></tr>
+                <tr><td>Formant invariance</td><td>0.05</td><td>On half of each batch the pitch is moved by up to seven semitones. The sketched envelope must not move</td></tr>
+                <tr><td>Formant smoothness</td><td>0.02</td><td>The envelope may not jump between frames of a held pitch</td></tr>
+                <tr><td>Content, voice and pitch checks</td><td>Grow from zero over 2,000 steps</td><td>The frames a step would produce are read back. A small reader (5M weights) must find the target&rsquo;s content units and the pitch asked for, and the speaker encoder must hear the voice shown</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p><strong>Frames that count more.</strong> A loud frame with no pitch (a consonant) counts double.
+              A frame counts more where the pitch moves fast and where it sits above 500 Hz. In a voiced frame
+              sung below 300 Hz, the bands under 1.5 kHz count up to twice, in full from 150 Hz down: a low
+              voice&rsquo;s harmonics sit about three mel bands apart there, and the first run left that comb
+              shallow. A spoken clip counts half.</p>
+            <p><strong>Why the adversary is bounded.</strong> The first model trained its trunk against a singer
+              classifier through gradient reversal: the trunk learned to make the classifier&rsquo;s error as
+              large as it could. A cross-entropy has no top. In the first paid run that loss went from 3 to past
+              400, the trunk&rsquo;s state was pushed further and further out, and the flow score rose from 0.105
+              to 0.226. Now the classifier learns from a detached copy of the state, and the trunk is only asked
+              to make every clip&rsquo;s guess the same as the batch&rsquo;s average. That is zero once the
+              classifier cannot tell, and the pull stops there. In a toy test with the old form the task&rsquo;s
+              error rose from 0.0046 to 0.27. With the bounded form it kept falling, from 0.0034 to 0.0023.</p>
+          </div>
+        </section>
+
+        <!-- 9. LESSONS -->
+        <section class="doc-section" id="lessons">
+          <h2>9. How it is taught</h2>
+          <div class="prose">
+            <p>No open dataset has the same take sung in two voices. So most of the training design is about
+              where a conversion lesson can come from.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The lessons of TriStream-2 training</caption>
+              <thead>
+                <tr><th scope="col">Lesson</th><th scope="col">Share</th><th scope="col">What happens</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Conversion</td><td>60% of batches</td><td>Every frame masked. The input is played up to 20% faster or slower, so its pitch and formants are another singer&rsquo;s, and the model is asked for the clip as it was sung. The voice is shown by another clip of that singer</td></tr>
+                <tr><td>Editing</td><td>40% of batches</td><td>A span of 10 to 50% of the clip is masked and filled in from what surrounds it</td></tr>
+                <tr><td>Voice prompt</td><td>70% of conversion lessons</td><td>Two to four seconds of another take of the singer laid in front, never masked</td></tr>
+                <tr><td>Teacher pairs</td><td>60% of conversion lessons in the second run</td><td>A real take and SoulX-Singer-SVC&rsquo;s rendition of it in another training voice. 70% of the time the rendition is heard and the real take is asked for, so the teacher&rsquo;s mistakes are in the input</td></tr>
+                <tr><td>Words in another voice</td><td>0.5 of conversion lessons in the second run, 0.25 before</td><td>The averaged model sings a clip in another singer&rsquo;s voice, the content model hears that, and the real clip is still the target</td></tr>
+                <tr><td>New singers by speed</td><td>35% of batches</td><td>Target, reference and pitch track played up to 15% faster or 8% slower together</td></tr>
+                <tr><td>A produced lead</td><td>About a third of conversion clips</td><td>The input gets hard pitch correction, compression, saturation, a telephone band, a double, delays or a long reverb. The target stays the dry voice. One clip in ten is sung pitch-corrected, as the target</td></tr>
+                <tr><td>A second voice</td><td>15% of conversion batches</td><td>A harmony under the lead in the input. The lead alone is asked for</td></tr>
+                <tr><td>A spoken voice</td><td>A quarter of a singer&rsquo;s sung clips</td><td>The voice is shown by the same singer reading the words, so the model learns to hold a note in a voice shown by speech</td></tr>
+                <tr><td>Rooms and dirt</td><td>Half of all clips</td><td>Rooms, echoes, EQ, noise, codec holes and music leftovers on the input, never on the target</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p><strong>The teacher.</strong> SoulX-Singer-SVC (Soul AI Lab, Apache 2.0) is a published converter:
+              Whisper&rsquo;s encoder for the words, a 22-layer flow transformer and a Vocos vocoder at 24 kHz.
+              Its conversion path was written into the package and checked against the original code on the same
+              inputs and noise: a whole conversion differs by 0.00007, which is 90.9 dB under the sound. In the
+              first run it made 16,098 pairs in 0.56 hours. Each was judged for pitch, words, voice and onsets,
+              and 9,806 were kept. A singer is never paired with themselves, and never with a singer the model is
+              scored on. The renditions stay in the private repository: each is a real person&rsquo;s voice
+              singing what that person never sang.</p>
+            <p><strong>Speech and singing.</strong> Speech is there for the machinery of a voice (breath,
+              consonants, the tract), and 300 hours of it would swamp the singing in a sampler that draws by clip
+              count. So the sampler fixes the share of each first. Speech starts at half of every batch and is
+              turned down as training goes on. Clips of the hard kinds (belting, vibrato, trills, fast runs) are
+              drawn twice as often as other sung clips.</p>
+            <p><strong>Optimizer.</strong> Muon on the 2-D weights and AdamW on the rest, at 3e-4 with a weight
+              decay of 0.05, a warm-up of 1,000 steps and a cosine down to a tenth. Clips are 12 seconds. The
+              batch starts small and doubles while that gives 30% more clips a second. Training runs in bf16; the
+              content units and the nearest-unit search stay in full precision. An averaged copy of the weights is
+              what gets scored and used.</p>
+            <p><strong>Scores that stay.</strong> Every two hours the averaged weights convert 20 held-out pairs
+              (five singers, each sung into every other), on the same noise each time. Nine measures are locked:
+              the voice, its margin over the singer heard, words, consonants, clarity, notes lost, tone, pitch
+              error and frames far off pitch, with men&rsquo;s and women&rsquo;s voices apart. Weights are kept
+              only when no measure falls under its best and at least one rises. Weights the lock turns away that
+              have a clearly better voice are kept beside them, with their scores, for a person to choose. This
+              was built after the second run and has not run on a GPU yet.</p>
+          </div>
+        </section>
+
+        <!-- 10. SONG -->
+        <section class="doc-section" id="song">
+          <h2>10. Converting a song</h2>
+          <div class="prose">
+            <p>The model converts a dry voice. A song is a produced voice on top of a band, so the model sits in
+              the middle of a longer pipeline.</p>
+          </div>
+
+          <ol class="steps mt-m">
+            <li><div><h3>Split the voice from the band</h3><p>HT-Demucs (MIT) separates the vocal. The report
+              gives the bleed of the band into the vocal in dB. In a stereo song the lead is what both channels
+              agree on; harmonies and doubles at the sides are kept as they are, dropped, or converted too.</p></div></li>
+            <li><div><h3>Measure the production</h3><p>Pitch correction, echo and delay, a long reverb, and colour
+              (saturation, a telephone band, heavy compression) are measured on the lead. On 85 natural takes the
+              pitch-correction detector found none; on hard-tuned takes at 0 ms it found 73%.</p></div></li>
+            <li><div><h3>Clean it for reading</h3><p>The echo&rsquo;s repeats come off, the reverb&rsquo;s tail
+              is lowered, and what compression lifted between the lines is turned down. A slapback at 110 ms left
+              13% phantom voiced frames in the pitch track; taken off, 2.7%. Snaps of a pitch corrector become
+              glides a singer would make.</p></div></li>
+            <li><div><h3>Choose the key</h3><p>The new voice&rsquo;s range is read from the sample. The melody
+              moves by whole octaves only when that clearly helps: what is left outside the range must halve.
+              Nothing is squeezed. Notes still out of reach are sung as written, and the report says how
+              many.</p></div></li>
+            <li><div><h3>Sing it in stretches</h3><p>A stretch is at most 12 seconds, the longest clip training
+              showed. Edges snap to beats and are pasted back at their absolute position, so nothing drifts over
+              a long song. Each stretch can be sung three times; the take kept holds the words, the pitch and the
+              consonants best. On four conversions three tries gave no gain in voice match over one.</p></div></li>
+            <li><div><h3>Check every stretch</h3><p>The fail-safe loop listens to each stretch and retries,
+              repairs, sketches or hands back the original (<a href="#failsafe">section 11</a>).</p></div></li>
+            <li><div><h3>Put the production back</h3><p>The corrector (in the key the melody was moved to), the
+              colour, the delay and the reverb go back on the new voice, in a vocal chain&rsquo;s order. The new
+              lead is placed where the original lead sat against the band.</p></div></li>
+          </ol>
+
+          <div class="prose mt-m">
+            <p><strong>Controls.</strong> Each one changes what the model is given or how its sound is drawn.
+              Nothing is painted on afterwards, and the defaults change nothing.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The voice controls of a conversion</caption>
+              <thead>
+                <tr><th scope="col">Control</th><th scope="col">Range</th><th scope="col">What it moves</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>strength</code></td><td>0 to 2</td><td>The guidance on the voice. Past 1.5 it turns harsh</td></tr>
+                <tr><td><code>depth</code></td><td>&minus;1 to 1</td><td>The voice sample heard smaller or bigger, within the 20% training moved voices by</td></tr>
+                <tr><td><code>breath</code></td><td>0 to 1</td><td>How much of the new voice&rsquo;s breath and grit replaces the singer&rsquo;s</td></tr>
+                <tr><td><code>liveliness</code></td><td>0 to 1</td><td>The sampler: steadier and cleaner, or livelier with more air</td></tr>
+                <tr><td><code>vibrato</code></td><td>0 to 2</td><td>The vibrato&rsquo;s depth in the melody the model sings</td></tr>
+                <tr><td><code>tune</code></td><td>0 to 1</td><td>Pitch correction of that melody, from none to hard snaps</td></tr>
+                <tr><td><code>key</code></td><td>octave, free, none, or semitones</td><td>How the melody is moved for the new voice</td></tr>
+                <tr><td><code>fx</code></td><td>keep, dry, off</td><td>Whether the lead&rsquo;s production goes back on the new voice</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p>The commands are in the package today:</p>
+          </div>
+          <pre class="mt-s"><code>pip install "helix-lm[music]"
+helix tristream sizes     # ts-tiny, ts-300m, ts-765m
+helix tristream demo      # a forward pass, a training step and an edit, at toy size
+helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code></pre>
+          <div class="prose mt-s">
+            <p>The swap command needs trained weights in its folder. With none it says so and stops. The weights
+              are not public yet (<a href="#limits">section 16</a>).</p>
+          </div>
+        </section>
+
+        <!-- 11. FAILSAFE -->
+        <section class="doc-section" id="failsafe">
+          <h2>11. The fail-safe loop</h2>
+          <div class="prose">
+            <p>Nothing that fails its gates is handed over as it is. Each stretch goes down this ladder until it
+              passes:</p>
+            <ol>
+              <li>Generate, then listen: artifacts, pitch error, voice, timing against the melody, level.</li>
+              <li>A local fault (a click, a dropout, a smeared onset): sing that span again through the editing
+                path.</li>
+              <li>Otherwise double the steps, raise the guidance by 0.5, draw new noise, and try again.</li>
+              <li>Consonants or air still smeared: put the input&rsquo;s own unvoiced high band into the new
+                voice. Unvoiced bursts carry little of who is singing.</li>
+              <li>Repair glitches, and listen again.</li>
+              <li>Still failing a sound gate: render the span from the source-filter sketch.</li>
+              <li>Still failing: hand back the original voice for that stretch, and say so.</li>
+            </ol>
+            <p>The report gives the time of every stretch that was sketched or handed back, and the gates it
+              failed. An undertrained model produces noise; the last rungs turn that into a plain sketch of the
+              voice or the untouched original.</p>
+            <p><strong>The gates were held against real singing.</strong> Real takes were sent through the vocoder
+              and back, which is what a perfect model would produce. A perfect model must pass. At first it
+              failed often: the pitch gate failed 12 of 24 takes on a tracker&rsquo;s one-frame octave slips, and
+              the buzz detector failed 8 of 24, all of them men, because a baritone&rsquo;s pitch sits on the frame
+              rate. After the gates were rebuilt, a faithful copy passes on 71 of 71 real takes. The gates are
+              calibrated on one corpus; rough voices and other styles may show more.</p>
+            <p>The loop is right for a conversion and wrong as a score: a model of 35 training steps once read as
+              perfect, because the loop had handed back the take on every clip. The evaluation now also reports
+              what the model sang by itself, and on how many clips the take was handed back.</p>
+          </div>
+        </section>
+
+        <!-- 12. DATA -->
+        <section class="doc-section" id="data">
+          <h2>12. Data</h2>
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">The datasets of TriStream-2</caption>
+              <thead>
+                <tr><th scope="col">Set</th><th scope="col">Used for</th><th scope="col">What it is</th><th scope="col">Licence</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Emilia-YODAS</td><td>TriStream-2.0</td><td>Speech: 300 hours, about 4,100 speakers</td><td>CC BY 4.0</td></tr>
+                <tr><td>VocalSet</td><td>TriStream-2.0</td><td>10 hours of 20 professional singers, by technique. 15 are taught, 5 are held out for scoring</td><td>CC BY 4.0</td></tr>
+                <tr><td>Teacher pairs</td><td>TriStream-2.0</td><td>9,806 renditions by SoulX-Singer-SVC of training takes in other training voices</td><td>Made in the run, kept private</td></tr>
+                <tr><td>GTSinger</td><td>Set for 2.1</td><td>80.6 hours, 20 singers, 9 languages, each technique beside a plain take</td><td>CC BY-NC-SA 4.0</td></tr>
+                <tr><td>ACE-Opencpop, ACE-KiSing</td><td>Set for 2.1</td><td>64 voices of a singing synthesizer, the same phrases in every voice. Held to a quarter of the sung clips, never scored on</td><td>CC BY-NC 4.0</td></tr>
+                <tr><td>M4Singer, OpenSinger</td><td>Fetched by 2.9.9</td><td>20 singers (30 hours) and 76 singers (50 hours) of Mandarin pop</td><td>CC BY-NC-SA 4.0</td></tr>
+                <tr><td>SoulX-Singer-Eval</td><td>Scoring only</td><td>50 singers neither model was taught. Never trained on</td><td>CC BY-NC 4.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p>Under 100 hours of clean singing that a product may use exist in the open. That is the main limit
+              of this model, and code cannot change it. For scale, from their papers: SoulX-Singer was trained on
+              42,000 hours of singing, Seed-VC on about 101,000 hours of speech, and YingMusic-SVC on 2,000 hours
+              of speech with about 230 hours of singing. TriStream-2.0 heard 15 singers.</p>
+            <p><strong>Rules the data follows.</strong> The licence each publisher states is read at download
+              time, and a set that turns out non-commercial is refused unless the run was told to train on such
+              sets. Weights trained on them are shared under CC BY-NC-SA 4.0, and the model card switches by
+              itself. Validation is singer-disjoint. The training data holds no commercial songs. A repackaged
+              set that is labelled MIT and holds non-commercial sets and commercial vocals was looked at and
+              refused.</p>
+          </div>
+        </section>
+
+        <!-- 13. RUNS -->
+        <section class="doc-section" id="runs">
+          <h2>13. Training runs</h2>
+          <div class="prose">
+            <p>Both runs were on one rented B300 GPU with 24 CPU cores, 346 GB of RAM and a 512 GB disk. A new
+              machine prepares the data again: 3 hours 10 minutes for 300 hours of speech and the singing sets.
+              A checkpoint is saved every 20 minutes of training and pushed to a private Hub repository in the
+              background, and a new machine goes on from there.</p>
+          </div>
+
+          <ol class="steps mt-m">
+            <li><div><h3>Before any paid hour</h3><p>The program was read by 18 reviews and run on real
+              recordings on a CPU. The dryness check had accepted 3 of 48 real VocalSet takes and 0 of 240 speech
+              clips: a held note read as a room. Rebuilt, it accepts 47 of 48 and 240 of 240. Training had masked
+              10 to 50% of a clip and taken the voice from the clip itself, so it had never taught conversion.
+              The trunk&rsquo;s first attention block would have been NaN at step one on a GPU.</p></div></li>
+            <li><div><h3>The first run: 9 hours</h3><p>The teacher made its pairs, and the model trained for
+              17,700 steps. Its score on held-out singers fell from 2.07 to 0.1047 at step 7,645, about four hours
+              in, and then rose again to 0.2256: the singer adversary had run away. The Hub&rsquo;s storage filled
+              at 98 GB with old versions, and no checkpoint after step 7,600 reached it.</p></div></li>
+            <li><div><h3>Listening to the best weights</h3><p>Converting singers it was never taught, it sounded
+              wavering, breathy on low notes, and still like the singer it heard. Clarity was 11.9 dB where real
+              singing has 19.3, and 9.7% of the notes were lost. Three causes were measured: the end of the flow
+              path was never learned, the content units carry the singer, and the tracker&rsquo;s jitter was
+              sung.</p></div></li>
+            <li><div><h3>The second run: to 25.8 hours</h3><p>From the best weights of the first, with uniform
+              flow times, the low bands of low voices counted twice, the bounded adversary, and more lessons
+              where the voice heard is not the voice asked for. The weights handed on are from step 44,313, with
+              a held-out flow score of 0.127. They are TriStream-2.0-765M.</p></div></li>
+            <li><div><h3>Since then, on a CPU</h3><p>helix-lm 2.9.7 to 2.9.9 fixed what a real song showed
+              (<a href="#results">section 14</a>), made the voice judge load everywhere, added the score lock, and
+              wrote the fetch code for more singers. The package notes dated 7 December 2026 describe the next run
+              as planned.</p></div></li>
+          </ol>
+        </section>
+
+        <!-- 14. RESULTS -->
+        <section class="doc-section" id="results">
+          <h2>14. Results</h2>
+          <div class="prose">
+            <p>All numbers are on singers the model was never taught (VocalSet&rsquo;s five held-out singers),
+              from the lab&rsquo;s own notes on the final weights. The other column is SoulX-Singer-SVC, a
+              published converter, on the same conversions.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">TriStream-2.0 against SoulX-Singer-SVC on held-out singers</caption>
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">TriStream-2.0</th><th scope="col">SoulX-Singer-SVC</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Words kept (content features, aligned)</td><td>0.71 to 0.74</td><td>0.65 to 0.71</td></tr>
+                <tr><td>Consonants kept (onset flux)</td><td>0.89 to 0.94</td><td>0.74 to 0.78</td></tr>
+                <tr><td>Notes lost</td><td>1.0%</td><td>6.8%</td></tr>
+                <tr><td>Clarity (harmonics to noise)</td><td>11.8 dB</td><td>11.6 dB</td></tr>
+                <tr><td>Voice match, WavLM, 2 pairs</td><td>0.74</td><td>0.93</td></tr>
+                <tr><td>Voice match into a male voice</td><td>0.64</td><td>Not given</td></tr>
+                <tr><td>Voice match into a female voice</td><td>0.84</td><td>Not given</td></tr>
+                <tr><td>Voice match, the model&rsquo;s own encoder, 20 pairs</td><td>0.36</td><td>0.60</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p>The model keeps the song better and takes on the voice worse. At a guidance strength of 2.0 the
+              voice match is 0.76 (male 0.64, female 0.87). The gap is mostly conversions into a male voice, where
+              clarity is about 9 dB against 15 to 17 for real male singing.</p>
+            <p><strong>What the voice number means.</strong> Voice match is the cosine between the result and
+              another take of the singer asked for, by WavLM&rsquo;s speaker-verification model. On real VocalSet
+              takes, two clips of one singer score 0.81 at the median, and clips of two different singers 0.74.
+              On SoulX-Singer-Eval, whose two segments of a singer are cut from one recording, real segments score
+              0.92 and different singers 0.72. So 0.90 on VocalSet pairs is above what a singer&rsquo;s own other
+              takes reach.</p>
+            <p><strong>What these numbers cannot say.</strong> Two pairs cannot rank models. The 20-pair
+              comparison at the end of the second run fell back to the model&rsquo;s own encoder, because the
+              WavLM judge did not load on that machine, so its voice numbers are on another scale. No blind
+              listening test has been run. On the same two pairs, other published converters score 0.93 (Seed-VC,
+              NeuCoSVC), 0.89 (kNN-SVC, Vevo1.5), 0.75 (kNN-VC) and 0.67 (HQ-SVC) by the same judge.</p>
+            <p><strong>A real song.</strong> A dancehall song of 2 minutes 49 seconds, with a compressed male
+              lead and a dense beat, was swapped into a held-out male voice shown by a 10-second sung clip. It
+              took 57 minutes on four CPU cores. The first result came back an octave up, in falsetto, with beeps:
+              the 10-second sample had been read as speech. After the key rule was fixed, on 50 seconds of the
+              same song:</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">A real song before and after the key fix</caption>
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">With the fix</th><th scope="col">Before</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Melody moved</td><td>0 semitones</td><td>+12 semitones</td></tr>
+                <tr><td>Beeps not in the original</td><td>0.10 s</td><td>0.98 s</td></tr>
+                <tr><td>Loudness contour against the original</td><td>0.948</td><td>0.81</td></tr>
+                <tr><td>Voice against the voice asked for</td><td>0.548</td><td>0.528</td></tr>
+                <tr><td>Voice against the original singer</td><td>0.883</td><td>0.752</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p>With the melody where the singer sang it, the result is heard as the original singer. Words and
+              pronunciation came through with no smearing. A man&rsquo;s voice into a man&rsquo;s voice is where
+              the model changes least, and no setting at conversion fixes that. It is what the next training run
+              is for.</p>
+            <p><strong>Tried and not built.</strong> A loss that asks a speaker-verification model for the voice
+              directly was measured on real frames. It took the model it was heard by from about 0.5 to 0.99,
+              while a second model heard a fifth of the change. Most of what such a gradient finds is a way to
+              please one judge. So the release judge is never trained against.</p>
+          </div>
+        </section>
+
+        <!-- 15. SPECS -->
+        <section class="doc-section" id="specs">
+          <h2>15. Technical specifications</h2>
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">TriStream-2 technical specifications</caption>
+              <thead><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead>
+              <tbody>
+                <tr><td>Model</td><td>TriStream-2.0-765M (size <code>ts-765m</code>)</td></tr>
+                <tr><td>Parameters</td><td>About 765M, plus a 112M pretrained vocoder</td></tr>
+                <tr><td>Width, heads, MLP</td><td>1280, 10, 3816</td></tr>
+                <tr><td>Encoders</td><td>Source 4, filter 8, noise 3, lyric 4 layers</td></tr>
+                <tr><td>Fusion trunk</td><td>ANANSI: 2 prelude, 8 core (1 to 3 passes), 2 coda, 2 residual streams</td></tr>
+                <tr><td>Decoder</td><td>6 layers, rectified flow, 16 Euler steps, guidance 2</td></tr>
+                <tr><td>Frames</td><td>100-band log-mel, 93.75 a second (10.7 ms)</td></tr>
+                <tr><td>Sample rate</td><td>24 kHz, mono</td></tr>
+                <tr><td>Vocoder</td><td>BigVGAN v2, 24 kHz, 100 bands (NVIDIA, MIT)</td></tr>
+                <tr><td>Content</td><td>HuBERT base, 9 layers, 2,048 k-means units (Meta, Apache 2.0)</td></tr>
+                <tr><td>Voice</td><td>192-number speaker vector and a prompt of up to 4 seconds</td></tr>
+                <tr><td>Pitch</td><td>YIN with a Viterbi path, up to 2,100 Hz, at the frame rate</td></tr>
+                <tr><td>Longest stretch at once</td><td>12 seconds; longer songs are sung in stretches</td></tr>
+                <tr><td>Optimizer</td><td>Muon and AdamW, 3e-4, bf16</td></tr>
+                <tr><td>Trained</td><td>25.8 hours on one B300 GPU, to step 44,313</td></tr>
+                <tr><td>Memory in training</td><td>About 8 GB for the weights and the optimizer&rsquo;s state; the batch fills the rest</td></tr>
+                <tr><td>To convert</td><td>About 3 GB to fetch: the best weights and the codec file</td></tr>
+                <tr><td>Code</td><td>helix-lm (PyPI), Apache 2.0, Python 3.10 or newer, PyTorch</td></tr>
+                <tr><td>Weights</td><td>Not released</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 16. LIMITS -->
+        <section class="doc-section" id="limits">
+          <h2>16. Limits and release status</h2>
+
+          <div class="answer-box">
+            <p><strong>TriStream-2 is not released.</strong> TriStream-2.0-765M exists as checkpoints in a private
+              Hugging Face repository, <code>CorxLabs/Tristream-V2-SVS</code>. The bar for a release is a voice
+              match of 0.90 by the WavLM judge on the 20-pair comparison, without giving up the words, the
+              consonants or the notes. It stands at 0.74 on two pairs. The code is public in helix-lm.</p>
+          </div>
+
+          <div class="grid grid-2 mt-m">
+            <div class="card">
+              <h3 style="font-family:var(--sans);font-size:1rem;font-weight:600">What is working</h3>
+              <ul class="check-list mt-s">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> Words, consonants and notes: ahead of the published converter it was compared with</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> Into a female voice, on the one pair measured: 0.84 by the judge, where two real takes of one singer score 0.81</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> The whole pipeline on a real song: separation, effects, key, stretches, gates and a report</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> A run that survives a lost machine: it goes on from the Hub&rsquo;s checkpoints</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 style="font-family:var(--sans);font-size:1rem;font-weight:600">What it is not, yet</h3>
+              <ul class="check-list is-limits mt-s">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Not at the voice bar.</strong> 0.74 against 0.93 for SoulX-Singer-SVC, and 0.64 into a male voice</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Weak from man to man.</strong> On a real song the result was nearer the original singer (0.883) than the voice asked for (0.548)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Breathy low voices.</strong> About 9 dB of clarity into a male voice, where real male singing has 15 to 17</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>A warble.</strong> The vowels waver at 2 to 13 Hz, 1.2 to 1.4 times as much as the original take, in the model&rsquo;s own frames</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Mono at 24 kHz.</strong> Nothing above 12 kHz, and no stereo</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>No singing from lyrics.</strong> The lyric encoder, the duration head and the ten sliders were never taught</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Not ranked.</strong> Two pairs and no blind listening test. The 20-pair comparison with the WavLM judge has not run</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Few voices.</strong> 15 singers with recordings, mostly classical exercises. Pop, rap and rough voices are outside what it heard</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Not for production use.</strong> This is an independent research project</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="prose mt-m">
+            <p>Parts of the music stack around the model are written and tested at toy scale and not trained: a
+              song analyser (beats, key, chords, structure), a critic that scores each beat for &ldquo;chills&rdquo;
+              from weights taken from the research literature, and a conductor that plans where a voice enters.
+              Their outputs are priors until they are fitted on labels.</p>
+          </div>
+        </section>
+
+        <!-- 17. FAMILY -->
+        <section class="doc-section" id="family">
+          <h2>17. The family and what comes next</h2>
+          <div class="prose">
+            <p>TriStream is a family. A model&rsquo;s name says its generation, its release and its size:
+              <code>TriStream-&lt;generation&gt;.&lt;release&gt;-&lt;size&gt;</code>.</p>
+          </div>
+
+          <div class="table-wrap mt-m">
+            <table>
+              <caption class="visually-hidden">How TriStream models are named</caption>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">Changes when</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Generation</td><td>The architecture is upgraded: new streams or inputs, a new backbone</td><td>TriStream-2 to TriStream-3</td></tr>
+                <tr><td>Release</td><td>The same architecture is trained further: more data, new lessons. The weights of the release before load into it</td><td>TriStream-2.0 to TriStream-2.1</td></tr>
+                <tr><td>Size</td><td>The same design at another scale</td><td>-300M, -765M</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-m">
+            <p><strong>TriStream-2.1-765M</strong> is the next run. It goes on from the 2.0 weights with the same
+              architecture and adds people who sing: the training cell is set for GTSinger&rsquo;s 20 singers and
+              the 64 synthesizer voices of the ACE sets, with the fetch code for M4Singer and OpenSinger written
+              since. Those sets are non-commercial, so its weights would be shared under CC BY-NC-SA 4.0. The
+              score lock means it cannot hand on weights that score worse than the ones it started from.</p>
+            <p><strong>TriStream-3</strong> is the next architecture. It is to be released only when it beats the
+              last TriStream-2 release on the comparison and keeps the 0.90 voice bar. Changing the lyrics of a
+              song is planned for a later generation.</p>
+            <p><strong>After the voice bar:</strong> better capture of a song&rsquo;s effects, and a mark on what
+              TriStream made (<a href="#responsible">section 18</a>).</p>
+          </div>
+        </section>
+
+        <!-- 18. RESPONSIBLE USE -->
+        <section class="doc-section" id="responsible">
+          <h2>18. Responsible use</h2>
+          <div class="prose">
+            <p>TriStream-2 is built to put one person&rsquo;s voice on another person&rsquo;s singing, from a
+              sample of a few seconds. That is the first thing to know about it.</p>
+            <p>Use songs and voices you have the right to use: your own, or ones whose owners said yes. Do not
+              use it to impersonate anyone, to put out material in a real artist&rsquo;s voice without their
+              agreement, or to deceive a listener about who is singing. Do not present a converted performance as
+              a recording of the person whose voice was used.</p>
+            <p>The training data holds no commercial songs, and the teacher&rsquo;s renditions never leave the
+              private repository. The singer and accent heads lower the model&rsquo;s pull towards the voices it
+              was taught. They do nothing about misuse of the voice prompt at conversion time.</p>
+            <p><strong>Planned, not built:</strong> every file TriStream converts is to carry an inaudible
+              watermark that survives MP3 at 128 kb/s, a level change and a cut, with a detector that says which
+              seconds were changed. It is to be on by default.</p>
+          </div>
+        </section>
+
+        <!-- 19. FAQ -->
+        <section class="doc-section" id="faq">
+          <h2>19. FAQ</h2>
+          <div class="faq mt-m">
+            <details open>
+              <summary>What is TriStream-2?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>TriStream-2 is a 765M-parameter singing voice conversion model built by CorX Labs in Jamaica, the successor to TriStream-SVS. It takes a song and a short sample of another voice, sung or spoken, and sings the song again in that voice. Three encoder streams (pitch, vocal tract and breath) meet in an ANANSI fusion trunk, and a rectified-flow decoder draws mel frames that BigVGAN v2 turns into 24 kHz sound.</p></div>
+            </details>
+            <details>
+              <summary>Is TriStream-2 released? Can I download it?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>No. TriStream-2.0-765M has been trained for 25.8 hours in two runs, and its checkpoints are in a private Hugging Face repository, CorxLabs/Tristream-V2-SVS. The lab will not release weights until voice match reaches 0.90 on the WavLM speaker-verification judge. The code that trains and runs it is public: helix-lm on PyPI, under Apache 2.0.</p></div>
+            </details>
+            <details>
+              <summary>How good is TriStream-2 today?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>On held-out singers it keeps more of the song than SoulX-Singer-SVC, a published converter: words 0.71 to 0.74 against 0.65 to 0.71, consonants 0.89 to 0.94 against 0.74 to 0.78, and 1.0% of notes lost against 6.8%. It takes on the new voice worse: 0.74 against 0.93 on two pairs, and conversions into a male voice are the weakest at 0.64.</p></div>
+            </details>
+            <details>
+              <summary>How is TriStream-2 different from TriStream-SVS?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>It is wider and deeper: 1280 wide against 768, with 4, 8 and 3 layers in the three streams against 3, 5 and 2, and about 765M parameters against 321.8M. The fusion trunk is ANANSI in place of a plain 8-layer transformer. The voice is shown by a 4-second prompt of real frames as well as a speaker vector. A source-filter sketch is a second input to the decoder, and the singer and accent heads use a bounded confusion loss in place of gradient reversal.</p></div>
+            </details>
+            <details>
+              <summary>What was TriStream-2 trained on?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>TriStream-2.0 learned from 300 hours of speech from Emilia-YODAS, the sung takes of 15 VocalSet singers, and 9,806 pairs of one take in two voices made by SoulX-Singer-SVC as a teacher. Five VocalSet singers are held out for scoring. The training data holds no commercial songs.</p></div>
+            </details>
+            <details>
+              <summary>Can TriStream-2 sing from written lyrics?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>Not yet. The network has a lyric encoder and a duration head, but both training runs taught conversion and editing only: every lesson gave the lyric encoder its no-lyrics token, and the words came from HuBERT content units. Changing lyrics is planned for a later generation.</p></div>
+            </details>
+            <details>
+              <summary>What does TriStream-2 need to run?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>The convert cell fetches about 3 GB: the best weights and the codec file with the vocoder and the content model. A GPU makes it quick. On four CPU cores a song of 2 minutes 49 seconds took 57 minutes with one try for each stretch. The output is mono at 24 kHz.</p></div>
+            </details>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="shell">
+      <div class="cta-band" data-reveal>
+        <p class="eyebrow is-plain" style="justify-content:center">Follow the work</p>
+        <h2 class="mt-s">The next run trains TriStream-2.1.</h2>
+        <p>The code that trains and runs the model is in helix-lm. This page changes when a run reports new
+          numbers, wins and losses alike.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">
+            helix-lm on PyPI
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="/models/tristream-svs/">TriStream-SVS, the first generation</a>
+          <a class="btn btn-ghost" href="/models/">Back to all models</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight also-from" aria-labelledby="also-automa">
+    <div class="shell">
+      <a class="card also-card" href="/automa/" data-reveal>
+        <img src="/assets/img/automa/01-home.webp" alt="Automa&rsquo;s home screen on an Android phone" width="200" height="444" loading="lazy" decoding="async">
+        <div>
+          <p class="eyebrow is-plain">Also from CorX Labs</p>
+          <p class="also-title" id="also-automa">Automa, an AI agents app made in Jamaica</p>
+          <p class="also-text">Run a team of AI agents from your Android phone (research, writing, pictures and apps) on free AI models with no API key. A free APK download.</p>
+          <span class="also-more">See Automa <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="CorX Labs — home">
+          <span class="mark" aria-hidden="true">C</span>
+          <span class="brand-name">CorX Labs</span>
+        </a>
+        <p>An independent AI research lab and research station in Jamaica, the Caribbean.
+          Architecting the future, from the ground up.</p>
+      </div>
+      <nav class="footer-col" aria-label="Products">
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/models/">All models</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/benchmarks/compare/">Compare models</a></li>
+          <li><a href="/models/corx3-8/">CorX3.8-27B</a></li>
+          <li><a href="/models/corx1-5/">CorX1.5</a></li>
+          <li><a href="/models/tristream-svs/">TriStream-SVS</a></li>
+          <li><a href="/models/helix/">HELIX</a></li>
+          <li><a href="/models/naturev1/">NatureV1</a></li>
+          <li><a href="/models/pluvium/">Pluvium</a></li>
+          <li><a href="/automa/">Automa</a></li>
+          <li><a href="/scam-radar/">Scam Radar</a></li>
+          <li><a href="/models/bantam/">Bantam</a></li>
+          <li><a href="https://huggingface.co/Sigmandndnns/TriStream-SVS-300M" rel="noopener" target="_blank">Hugging Face</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Lab">
+        <h2>Lab</h2>
+        <ul>
+          <li><a href="/documentation/">Documentation</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/developers/">Developers</a></li>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://x.com/corxlabs" rel="noopener" target="_blank">Follow us on X</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="/documentation/#usage">Usage &amp; loading</a></li>
+          <li><a href="/documentation/#safety">Safety</a></li>
+          <li><a href="/feed.xml">Release feed (RSS)</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> CorX Labs. Models released under the Apache 2.0 license.</span>
+      <span class="made">Made in Jamaica &middot; <a href="mailto:lkk89002@gmail.com">lkk89002@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

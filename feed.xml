@@ -6,13 +6,32 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Sun, 29 Nov 2026 23:16:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 23:30:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>TriStream-2: a 765M singing voice conversion model, in training</title>
+      <link>https://www.corx-labs.com/models/tristream-2/</link>
+      <guid isPermaLink="true">https://www.corx-labs.com/models/tristream-2/</guid>
+      <pubDate>Tue, 08 Dec 2026 23:30:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Singing voice conversion</category>
+      <description><![CDATA[
+        <p>TriStream-2 is the second generation of TriStream: a 765M-parameter model that sings a song again in
+        another voice, shown by a few seconds of singing or speech. Three encoder streams (pitch, vocal tract,
+        breath) meet in an ANANSI fusion trunk, and a rectified-flow decoder draws mel frames for BigVGAN v2. It
+        has been trained for 25.8 hours in two runs. On singers it was never taught it keeps words, consonants
+        and notes better than SoulX-Singer-SVC, and takes on the new voice worse: 0.74 against 0.93 on two pairs.
+        The bar for a release is 0.90, so its weights are not public yet. The page has the full architecture,
+        both runs and every limit.
+        <a href="https://www.corx-labs.com/models/tristream-2/">Read the model card</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Training Small AI Models on Four CPU Cores: What Bantam Measured</title>
