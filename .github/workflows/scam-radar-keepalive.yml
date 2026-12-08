@@ -1,6 +1,7 @@
 # Keeps the Scam Radar scans going. Each run starts the next one (see scam-radar.yml), so while
 # they run this has nothing to do and ends in seconds. If that chain stops (a run was cancelled by
-# hand, or a run failed early), this starts a new run, which scans at once.
+# hand, a run failed early, or the next run was queued and never started), this starts a new run,
+# which scans at once.
 #
 # GitHub starts scheduled workflows when it has room and skips many of them, so this asks every
 # ten minutes and may still take a while to notice. Starting "Scam Radar" by hand from the Actions
@@ -22,13 +23,27 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Start a scan if none is running or waiting
+      - name: Start a scan if none is running or about to start
         run: |
-          busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow scam-radar.yml --limit 20 --json status \
-            --jq '[.[] | select(.status != "completed")] | length') || busy=0
-          if [ "${busy:-0}" -gt 0 ]; then
-            echo "A scan is running or waiting to start: nothing to do."
+          # A run that waits is about to start: the run before it has just handed over. One that has waited
+          # more than 30 minutes never will. On 7 December 2026 such a run sat as "queued" for 27 hours, this
+          # step read it as a scan about to start, and the page showed day-old numbers. It is cancelled where
+          # GitHub allows (it did not, for that one), and it no longer counts.
+          runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow scam-radar.yml --limit 20 \
+            --json databaseId,status,createdAt) || runs='[]'
+          now=$(date +%s)
+          going=$(jq '[.[] | select(.status == "in_progress")] | length' <<<"$runs")
+          waiting=$(jq --argjson now "$now" '[.[] | select(.status != "completed" and .status != "in_progress")
+            | select($now - (.createdAt | fromdateiso8601) <= 1800)] | length' <<<"$runs")
+          stuck=$(jq -r --argjson now "$now" '.[] | select(.status != "completed" and .status != "in_progress")
+            | select($now - (.createdAt | fromdateiso8601) > 1800) | .databaseId' <<<"$runs")
+          for run in $stuck; do
+            echo "Run $run has waited over 30 minutes without starting: it does not count."
+            gh run cancel "$run" --repo "$GITHUB_REPOSITORY" || echo "(GitHub would not cancel run $run.)"
+          done
+          if [ "$going" -gt 0 ] || [ "$waiting" -gt 0 ]; then
+            echo "A scan is running or about to start: nothing to do."
             exit 0
           fi
           gh workflow run scam-radar.yml --repo "$GITHUB_REPOSITORY" --ref main -f chained=yes
-          echo "No scan was running or waiting, so one was started."
+          echo "No scan was running or about to start, so one was started."
