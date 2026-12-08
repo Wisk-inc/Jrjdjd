@@ -87,7 +87,9 @@ check runs these steps when one appears.
   published by `.github/workflows/scam-radar.yml`: it scans around the clock and publishes after every cycle (300
   visits, then the export and the push: about 100 s in November 2026, longer as the data grows). Each run stops
   starting cycles after 55 minutes, by the clock, and starts the next; `scam-radar-keepalive.yml` restarts the
-  chain if it stops. A cycle count instead of the clock ran every run into the step's 75-minute timeout.
+  chain if it stops. A run that has waited over 30 minutes without starting does not count as a scan there:
+  on 7 December 2026 one sat queued for 27 hours, the keep-alive took it for a scan about to start, and the page
+  showed day-old numbers. A cycle count instead of the clock ran every run into the step's 75-minute timeout.
   GitHub's own schedule skips most starts, so it is only the backstop. The status file says whether a scan is
   running (`scan.state`), and the snapshot keeps the last cycles (`recentCycles`) for the page's live chart.
   raw.githubusercontent.com can serve a branch's old files for minutes after a push, so the page and the map
