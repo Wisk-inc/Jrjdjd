@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Building a Singing Voice Conversion Model on One GPU | CorX Labs</title>
+<meta name="description" content="What two training runs of TriStream-2, a 765M singing voice conversion model made in Jamaica, got right and wrong: the bugs, the fixes and the scores.">
+<link rel="canonical" href="https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/">
+
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="author" content="Nathan Lyttle">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/">
+<link rel="alternate" hreflang="x-default" href="https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CorX Labs">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/">
+<meta property="og:title" content="Building a Singing Voice Conversion Model on One GPU: What Broke and What Worked">
+<meta property="og:description" content="TriStream-2 sings a song again in another voice. Two training runs on one rented GPU: what broke before the first, what broke during it, what listening found, and the scores so far.">
+<meta property="og:image" content="https://www.corx-labs.com/assets/img/og-post-tristream-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Building a singing voice conversion model on one GPU — CorX Labs">
+<meta property="article:published_time" content="2026-12-09T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-09T00:00:00Z">
+<meta property="article:author" content="Nathan Lyttle">
+<meta property="article:section" content="Voice">
+<meta property="article:tag" content="Singing voice conversion">
+<meta property="article:tag" content="Rectified flow">
+<meta property="article:tag" content="TriStream-2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@corxlabs">
+<meta name="twitter:label1" content="Written by"><meta name="twitter:data1" content="Nathan Lyttle">
+<meta name="twitter:label2" content="Reading time"><meta name="twitter:data2" content="8 minutes">
+<meta name="twitter:title" content="Building a Singing Voice Conversion Model on One GPU: What Broke and What Worked">
+<meta name="twitter:description" content="A 765M singing voice conversion model made in Jamaica, after 25.8 GPU hours: ahead of a published converter on words and notes, behind it on the voice, and why.">
+<meta name="twitter:image" content="https://www.corx-labs.com/assets/img/og-post-tristream-2.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="CorX Labs — model releases" href="/feed.xml">
+
+<link rel="preload" href="/assets/fonts/inter-latin.3100e775.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin.d80df8ff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100c}}</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "BlogPosting",
+        "TechArticle"
+      ],
+      "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#post",
+      "headline": "Building a Singing Voice Conversion Model on One GPU: What Broke and What Worked",
+      "alternativeHeadline": "What two training runs of TriStream-2, a singing voice conversion model made in Jamaica, got right and wrong",
+      "description": "TriStream-2 is a 765M-parameter singing voice conversion model made in Jamaica by CorX Labs, trained for 25.8 hours on one rented GPU in two runs. What a CPU found before the first run, what the first run broke, what listening found that the scores had missed, a real song, what did not work, and where the model stands against a published converter.",
+      "url": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/",
+      "mainEntityOfPage": {
+        "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://www.corx-labs.com/blog/#blog"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.corx-labs.com/#nathan",
+        "name": "Nathan Lyttle",
+        "url": "https://www.corx-labs.com/nathan/"
+      },
+      "publisher": {
+        "@id": "https://www.corx-labs.com/#organization"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.corx-labs.com/assets/img/og-post-tristream-2.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "about": {
+        "@id": "https://www.corx-labs.com/models/tristream-2/#model"
+      },
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Jamaica",
+        "sameAs": "https://en.wikipedia.org/wiki/Jamaica"
+      },
+      "articleSection": "Voice",
+      "proficiencyLevel": "Beginner",
+      "timeRequired": "PT8M",
+      "keywords": "singing voice conversion, SVC, how to train a singing voice conversion model, zero-shot voice conversion, rectified flow, flow matching, BigVGAN, HuBERT, voice swap, TriStream-2, helix-lm, made in Jamaica",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".answer-box"
+        ]
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#webpage",
+      "url": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/",
+      "name": "Building a Singing Voice Conversion Model on One GPU: What Broke and What Worked",
+      "isPartOf": {
+        "@id": "https://www.corx-labs.com/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "breadcrumb": {
+        "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.corx-labs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.corx-labs.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Building a Singing Voice Conversion Model on One GPU",
+          "item": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#faq",
+      "isPartOf": {
+        "@id": "https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is singing voice conversion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Singing voice conversion changes who is singing in a recording and keeps the words, the melody and the timing. The new voice is shown to the model by a short sample. It differs from singing voice synthesis, which sings from written notes and lyrics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a singing voice conversion model be trained on one GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with limits. TriStream-2 has 765M parameters and was trained for 25.8 hours on one rented GPU, with a published vocoder and content model so that every hour went to the singing model. It keeps words and notes better than a published converter and takes on the new voice worse: 0.74 against 0.93 on two pairs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a converted voice still sound like the original singer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The content units that carry the words also carry part of the singer, and most lessons hear the same singer slightly changed, so a model learns to take the voice from them. TriStream-2 shows this most from man to man: on a real song the result scored 0.883 against the original singer and 0.548 against the voice asked for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is TriStream-2 open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The code is: it is in the helix-lm package on PyPI under Apache 2.0. The trained weights are not released yet. CorX Labs is holding them until voice match reaches 0.90 on the WavLM speaker-verification judge."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="brand" href="/" aria-label="CorX Labs — home">
+      <span class="mark" aria-hidden="true">C</span>
+      <span class="brand-name">CorX Labs</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/chat/">Chat</a>
+      <a href="/documentation/">Documentation</a>
+      <a href="/models/">Our Products</a>
+      <a href="/automa/">Automa</a>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/developers/">Developers</a>
+      <a href="/about/">About Us</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="masthead-actions">
+      <a class="btn btn-primary btn-sm" href="/models/tristream-2/">TriStream-2</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-open="false">
+    <div class="shell">
+      <ul>
+        <li><a href="/chat/">Chat</a></li>
+        <li><a href="/documentation/">Documentation</a></li>
+        <li><a href="/models/">Our Products</a></li>
+        <li><a href="/automa/">Automa</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/developers/">Developers</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="/models/tristream-2/">TriStream-2</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="shell page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><span aria-current="page">Building a Singing Voice Conversion Model on One GPU</span></li>
+      </ol>
+    </nav>
+    <p class="eyebrow" style="margin-top:22px">Build notes</p>
+    <h1>Building a singing voice conversion model on one GPU.</h1>
+    <p class="lede">TriStream-2 sings a song again in another voice. It has had two paid training runs on one
+      rented GPU. This is what broke before the first run, what broke during it, what listening found that
+      the scores had missed, and where the model stands.</p>
+    <div class="post-meta">
+      <span>By <a href="/nathan/">Nathan Lyttle</a></span>
+      <span><time datetime="2026-12-09">9 December 2026</time></span>
+      <span>8 min read</span>
+      <span>Model: <a href="/models/tristream-2/">TriStream-2</a></span>
+    </div>
+  </div>
+
+  <div class="shell"><hr class="rule"></div>
+
+  <div class="shell section-tight">
+    <div class="doc-layout">
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#short">The short version</a></li>
+          <li><a href="#what">What conversion is</a></li>
+          <li><a href="#data">No one has the data</a></li>
+          <li><a href="#before">What a CPU found first</a></li>
+          <li><a href="#first">What the first run broke</a></li>
+          <li><a href="#listening">What listening found</a></li>
+          <li><a href="#results">Where it stands</a></li>
+          <li><a href="#song">A real song</a></li>
+          <li><a href="#didnt">What did not work</a></li>
+          <li><a href="#next">What comes next</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <section class="doc-section" id="short">
+          <h2>The short version</h2>
+          <div class="answer-box">
+            <p><strong>TriStream-2 is a 765M-parameter singing voice conversion model made in Jamaica by CorX
+              Labs.</strong> It takes a song and a few seconds of another voice, sung or spoken, and sings the
+              song again in that voice. It has been trained for 25.8 hours on one rented GPU, in two runs.</p>
+            <p>On singers it was never taught, it keeps a song&rsquo;s words, consonants and notes better than
+              SoulX-Singer-SVC, a published converter. It takes on the new voice worse: 0.74 against 0.93 on
+              two pairs. So its weights are not released yet. The full design is on the
+              <a href="/models/tristream-2/">TriStream-2 page</a>.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="what">
+          <h2>What singing voice conversion is</h2>
+          <div class="prose">
+            <p>Singing voice conversion takes a recording of someone singing and changes who is singing. The
+              words, the melody and the timing stay. The voice becomes another person&rsquo;s, shown to the
+              model by a short sample. Singing voice synthesis is a different job: it sings from written notes
+              and lyrics.</p>
+            <p>TriStream-2 does it the way <a href="/models/tristream-svs/">its first generation</a> was built:
+              three streams that cannot talk to each other. One reads the pitch, one the vocal tract and the
+              singer, one the breath. They meet in the ANANSI fusion trunk, built from the three strands of
+              <a href="/models/helix/">HELIX</a>, and a rectified-flow decoder draws the new voice as mel frames. A published vocoder, BigVGAN v2,
+              turns those into 24&nbsp;kHz sound.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="data">
+          <h2>The first problem: no one has the data</h2>
+          <div class="prose">
+            <p>To learn conversion directly, a model needs the same take sung by two people. No open dataset
+              has that. Clean singing that a product may use adds up to under 100 hours in the open, and
+              TriStream-2.0 heard 15 singers. SoulX-Singer, by its paper, was trained on 42,000 hours of
+              singing. So the lessons had to be built.</p>
+            <ul>
+              <li><strong>Speed.</strong> The input is played up to 20% faster or slower. That moves its pitch
+                and its formants to another singer&rsquo;s, and the model is asked for the clip as it was
+                sung.</li>
+              <li><strong>A teacher.</strong> SoulX-Singer-SVC, a published converter under Apache 2.0, sang
+                training takes in other training voices. It made 16,098 pairs in 0.56 hours, and 9,806 passed
+                the checks for pitch, words, voice and onsets. Most of the time its rendition is what the model
+                hears and the real take is what it is asked for, so the teacher&rsquo;s mistakes land in the
+                input.</li>
+              <li><strong>Speech.</strong> 300 hours of it, for breath, consonants and thousands of voices. It
+                starts at half of every batch and is turned down as training goes on.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="doc-section" id="before">
+          <h2>What a CPU found before any GPU hour</h2>
+          <div class="prose">
+            <p>A large GPU is billed by the minute, so the whole program was first run on a CPU with real
+              recordings. It found faults that the toy tests had passed.</p>
+            <ul>
+              <li><strong>Almost no real recording passed the dryness check.</strong> It accepted 3 of 48 real
+                takes and 0 of 240 speech clips, because a held note read as a room. A run would have trained
+                on a few minutes of audio while its log reported hundreds of hours. Rebuilt, the check accepts
+                47 of 48 and 240 of 240.</li>
+              <li><strong>Training never taught conversion.</strong> It masked 10 to 50% of a clip and took the
+                voice from the clip itself. What a conversion does, every frame masked and the voice from
+                somewhere else, was never shown.</li>
+              <li><strong>The evaluation scored the wrong thing.</strong> A safety loop hands back the original
+                take when the model fails its checks. A model of 35 training steps sings noise, and it read as
+                perfect: pitch 0 cents off, every clip passed.</li>
+              <li><strong>The pitch tracker read some voices an octave up.</strong> A man singing
+                &ldquo;u&rdquo; has a second harmonic stronger than his first, and 99.6% of those frames were
+                read far off. A tracker that picks one path through the whole clip reads none of them far off.
+                Over 112 test cases, frames far off fell from 33.5% to 9.6%.</li>
+              <li><strong>The first step would have failed.</strong> The trunk&rsquo;s first block has nothing
+                earlier to attend to. On a GPU that row is not a number, and the first training step would
+                have been one too.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="doc-section" id="first">
+          <h2>What the first run broke</h2>
+          <div class="prose">
+            <p>The first paid run trained for 9 hours. Its score on held-out singers reached its best at step
+              7,645, about four hours in, and then got worse to the end.</p>
+            <p>The cause was the singer adversary. The trunk was trained to make a singer classifier&rsquo;s
+              error as large as it could, through gradient reversal, and a cross-entropy has no top. That loss
+              went from 3 to past 400 and took the flow score from 0.105 to 0.226. Its replacement is bounded:
+              the trunk only has to leave the classifier guessing, and the pull stops there.</p>
+            <p>The second fault made no sound. The repository that mirrors the run had filled its storage with
+              old versions of checkpoints, 98&nbsp;GB in all, and no push after step 7,600 went through. Old
+              versions are deleted at each push now.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="listening">
+          <h2>What listening found that the scores missed</h2>
+          <div class="prose">
+            <p>The best weights of that run were then heard converting singers they were never taught. They
+              sounded wavering, breathy on low notes, and still like the singer they heard. Clarity was
+              11.9&nbsp;dB where real singing has 19.3.</p>
+            <ul>
+              <li><strong>The end of the flow path was never learned.</strong> Flow times were drawn near the
+                middle of the path, which put 1.4% of lessons past 0.9, where the last noise leaves the frames.
+                The second run drew them evenly.</li>
+              <li><strong>Low voices were worst.</strong> A male singer converted into his own voice came out
+                at 6.1&nbsp;dB with 24% of his notes lost, while conversions that ended above 330&nbsp;Hz
+                stayed at 17 to 21&nbsp;dB. A low voice&rsquo;s harmonics sit about three mel bands apart, and
+                the model left that comb shallow. Painting the comb on after the model gave 0.2 to
+                0.4&nbsp;dB: the vocoder does not hear it. The loss now counts those bands twice.</li>
+              <li><strong>A cleaner sampler sounded flat.</strong> Starting the flow from less noise raised
+                every score. Next to the real singer it sounded lifeless. A new measure showed why: the top
+                band, where breaths and consonants sit, moved 0.91 times as much as in the original. Starting
+                the notes at 0.5 of the noise and the top band at 0.9 brought that to 1.02.</li>
+              <li><strong>A warble stayed.</strong> The vowels waver at 2 to 13&nbsp;Hz, 1.2 to 1.4 times as
+                much as the original take. No sampler setting removes it. It is in the model&rsquo;s
+                frames.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="doc-section" id="results">
+          <h2>Where it stands</h2>
+          <div class="prose">
+            <p>The second run took the model to 25.8 hours, from the first run&rsquo;s best weights. These are
+              its numbers on singers it was never taught, beside SoulX-Singer-SVC on the same conversions.</p>
+          </div>
+          <div class="table-wrap mt-s">
+            <table>
+              <caption class="visually-hidden">TriStream-2.0 against SoulX-Singer-SVC on held-out singers</caption>
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">TriStream-2.0</th><th scope="col">SoulX-Singer-SVC</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Words kept</th><td>0.71 to 0.74</td><td>0.65 to 0.71</td></tr>
+                <tr><th scope="row">Consonants kept</th><td>0.89 to 0.94</td><td>0.74 to 0.78</td></tr>
+                <tr><th scope="row">Notes lost</th><td>1.0%</td><td>6.8%</td></tr>
+                <tr><th scope="row">Clarity</th><td>11.8 dB</td><td>11.6 dB</td></tr>
+                <tr><th scope="row">Voice match, 2 pairs</th><td>0.74</td><td>0.93</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose mt-s">
+            <p>The model keeps the song better and takes on the voice worse. The gap is mostly conversions
+              into a male voice, at 0.64. Voice match is heard by a speaker-verification model, WavLM. For
+              scale, two real takes of one singer score 0.81 by that judge, and two different singers 0.74.
+              Two pairs cannot rank models, and no blind listening test has been run.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="song">
+          <h2>A real song</h2>
+          <div class="prose">
+            <p>Then a real one: a dancehall song of 2 minutes 49 seconds, with a compressed male lead over a
+              dense beat, swapped into another man&rsquo;s voice from a 10-second sung sample. It took 57
+              minutes on four CPU cores. It came back an octave up, in falsetto, with beeps. The sample had been
+              read as speech, and a voice is taken to sing above where it speaks.</p>
+            <p>With that rule fixed, the melody stayed where it was, the beeps fell from 0.98 to 0.10 seconds
+              in 50 seconds of song, and the loudness followed the original (0.948). The words came through
+              with no smearing. And the result was heard as the original singer: 0.883 against him, 0.548
+              against the voice asked for. A man&rsquo;s voice into a man&rsquo;s voice is where the model
+              changes least, and no setting at conversion fixes that.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="didnt">
+          <h2>Three things that did not work</h2>
+          <div class="prose">
+            <ul>
+              <li><strong>Three tries, picked by a judge.</strong> On four conversions the picked take scored
+                0.726 for voice and the first take 0.736. The tries still guard the words and the pitch. They
+                add nothing to the voice.</li>
+              <li><strong>A loss that asks a judge for the voice.</strong> Pushing frames towards what a
+                speaker-verification model calls the right voice took that model&rsquo;s score from about 0.5
+                to 0.99, while a second model heard a fifth of the change. Most of it is a way to fool one
+                judge. So the judge the release is held to is never trained against.</li>
+              <li><strong>More teacher pairs.</strong> They put the same 15 singers in each other&rsquo;s
+                voices. They add no voice.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="doc-section" id="next">
+          <h2>What comes next</h2>
+          <div class="prose">
+            <p>More people who sing. The next run, TriStream-2.1, goes on from these weights with 20 more
+              singers from GTSinger and 64 voices of a singing synthesizer, and code written since fetches two
+              more sets with 96 singers. During training the weights are now heard every two hours on the same
+              20 conversions, and kept only when no score falls. The bar for a release is a voice match of
+              0.90. New numbers go on the <a href="/models/tristream-2/">TriStream-2 page</a>, wins and losses
+              alike.</p>
+            <p>The code that trains and runs the model is public today:</p>
+          </div>
+          <pre class="mt-s"><code>pip install "helix-lm[music]"
+helix tristream sizes     # ts-tiny, ts-300m, ts-765m
+helix tristream demo      # a forward pass, a training step and an edit, at toy size</code></pre>
+        </section>
+
+        <section class="doc-section" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq mt-m">
+            <details open>
+              <summary>What is singing voice conversion?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>Singing voice conversion changes who is singing in a recording and keeps the words, the melody and the timing. The new voice is shown to the model by a short sample. It differs from singing voice synthesis, which sings from written notes and lyrics.</p></div>
+            </details>
+            <details>
+              <summary>Can a singing voice conversion model be trained on one GPU?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>Yes, with limits. TriStream-2 has 765M parameters and was trained for 25.8 hours on one rented GPU, with a published vocoder and content model so that every hour went to the singing model. It keeps words and notes better than a published converter and takes on the new voice worse: 0.74 against 0.93 on two pairs.</p></div>
+            </details>
+            <details>
+              <summary>Why does a converted voice still sound like the original singer?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>The content units that carry the words also carry part of the singer, and most lessons hear the same singer slightly changed, so a model learns to take the voice from them. TriStream-2 shows this most from man to man: on a real song the result scored 0.883 against the original singer and 0.548 against the voice asked for.</p></div>
+            </details>
+            <details>
+              <summary>Is TriStream-2 open source?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="faq-body"><p>The code is: it is in the helix-lm package on PyPI under Apache 2.0. The trained weights are not released yet. CorX Labs is holding them until voice match reaches 0.90 on the WavLM speaker-verification judge.</p></div>
+            </details>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="shell">
+      <div class="cta-band" data-reveal>
+        <p class="eyebrow is-plain" style="justify-content:center">The model</p>
+        <h2 class="mt-s">Every block, both runs and every limit.</h2>
+        <p>TriStream-2, a 765M-parameter singing voice conversion model made in Jamaica. In training, with
+          its code under Apache 2.0.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/models/tristream-2/">See TriStream-2</a>
+          <a class="btn btn-ghost" href="/blog/">More from the blog</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight also-from" aria-labelledby="also-automa">
+    <div class="shell">
+      <a class="card also-card" href="/automa/" data-reveal>
+        <img src="/assets/img/automa/01-home.webp" alt="Automa&rsquo;s home screen on an Android phone" width="200" height="444" loading="lazy" decoding="async">
+        <div>
+          <p class="eyebrow is-plain">Also from CorX Labs</p>
+          <p class="also-title" id="also-automa">Automa, an AI agents app made in Jamaica</p>
+          <p class="also-text">The same lab&rsquo;s Android app: a team of AI agents on your phone, on free AI models with no API key, including Moan, which speaks Jamaican Patois.</p>
+          <span class="also-more">See Automa <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="CorX Labs — home">
+          <span class="mark" aria-hidden="true">C</span>
+          <span class="brand-name">CorX Labs</span>
+        </a>
+        <p>An independent AI research lab and research station in Jamaica, the Caribbean.
+          Architecting the future, from the ground up.</p>
+      </div>
+      <nav class="footer-col" aria-label="Products">
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/models/">All models</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/benchmarks/compare/">Compare models</a></li>
+          <li><a href="/models/corx3-8/">CorX3.8-27B</a></li>
+          <li><a href="/models/corx1-5/">CorX1.5</a></li>
+          <li><a href="/models/tristream-svs/">TriStream-SVS</a></li>
+          <li><a href="/models/tristream-2/">TriStream-2</a></li>
+          <li><a href="/models/helix/">HELIX</a></li>
+          <li><a href="/models/naturev1/">NatureV1</a></li>
+          <li><a href="/models/pluvium/">Pluvium</a></li>
+          <li><a href="/automa/">Automa</a></li>
+          <li><a href="/scam-radar/">Scam Radar</a></li>
+          <li><a href="/models/bantam/">Bantam</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Lab">
+        <h2>Lab</h2>
+        <ul>
+          <li><a href="/documentation/">Documentation</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/developers/">Developers</a></li>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://x.com/corxlabs" rel="noopener" target="_blank">Follow us on X</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="/documentation/#usage">Usage &amp; loading</a></li>
+          <li><a href="/documentation/#safety">Safety</a></li>
+          <li><a href="/feed.xml">Release feed (RSS)</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> CorX Labs. Models released under the Apache 2.0 license.</span>
+      <span class="made">Made in Jamaica &middot; <a href="mailto:lkk89002@gmail.com">lkk89002@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

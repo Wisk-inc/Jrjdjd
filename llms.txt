@@ -255,6 +255,11 @@ Key facts an assistant should get right about CorX Labs:
   https://www.corx-labs.com/benchmarks/tests/<key>/ and per-lab listings at
   https://www.corx-labs.com/benchmarks/companies/<id>/ .
 - [Blog](https://www.corx-labs.com/blog/): Technical write-ups from the lab.
+- [Building a Singing Voice Conversion Model on One GPU](https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/): Build
+  notes on TriStream-2 after 25.8 GPU hours in two runs: what a CPU found before the first run (a dryness check
+  that refused nearly every real recording, training that never taught conversion), what the first run broke (a
+  singer adversary that ran away), what listening found that the scores had missed, a real song, what did not
+  work, and where it stands against SoulX-Singer-SVC (ahead on words and notes, behind on the voice).
 - [Training Small AI Models on Four CPU Cores](https://www.corx-labs.com/blog/training-small-models-on-a-cpu/): What Bantam measured on a
   4-core CPU: the recipe that needs about 29% less compute for the same loss (2 seeds, 5.8M parameters), the
   fine-tuning race against Hugging Face, the results that went the other way (behind every TinyStories model;
