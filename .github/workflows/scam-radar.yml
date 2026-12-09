@@ -168,8 +168,14 @@ jobs:
             echo "::warning::This run failed after $minutes minutes of scanning, so it does not start the next one. The keep-alive or a start by hand will."
             exit 0
           fi
-          queued=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow scam-radar.yml --limit 20 --json databaseId,status \
-            --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .status != \"completed\" and .status != \"in_progress\")] | length" || echo 0)
+          # A run that waits is the next one, started a moment ago. One that has waited over 30 minutes never
+          # started and does not count: on 7 December 2026 such a run stopped this hand-over twice (see
+          # scam-radar-keepalive.yml).
+          runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow scam-radar.yml --limit 20 \
+            --json databaseId,status,createdAt) || runs='[]'
+          queued=$(jq --argjson now "$(date +%s)" --argjson me "$GITHUB_RUN_ID" '[.[] | select(.databaseId != $me
+            and .status != "completed" and .status != "in_progress")
+            | select($now - (.createdAt | fromdateiso8601) <= 1800)] | length' <<<"$runs")
           if [ "${queued:-0}" -gt 0 ]; then
             echo "A run is already waiting to start. It starts the one after it."
             exit 0
