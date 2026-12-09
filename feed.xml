@@ -6,13 +6,32 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 23:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:15:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>Building a Singing Voice Conversion Model on One GPU: What Broke and What Worked</title>
+      <link>https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/</link>
+      <guid isPermaLink="true">https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:15:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Build notes</category>
+      <description><![CDATA[
+        <p>TriStream-2 sings a song again in another voice. It has had two training runs on one rented GPU, 25.8
+        hours in all. Before the first, a CPU run on real recordings found a dryness check that refused nearly
+        every take, training that never taught conversion and an evaluation that scored the original singer.
+        The first run's singer adversary ran away after four hours. Listening then found what the scores had
+        missed: breathy low voices, a flat top band and a warble. The model now keeps words and notes better than
+        SoulX-Singer-SVC and takes on the new voice worse (0.74 against 0.93 on two pairs), so its weights are
+        not released.
+        <a href="https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/">Read the post</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>TriStream-2: a 765M singing voice conversion model, in training</title>

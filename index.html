@@ -169,7 +169,7 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
       "primaryImageOfPage": { "@id": "https://www.corx-labs.com/#logo" },
       "inLanguage": "en",
       "datePublished": "2026-08-01",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".answer-box", ".fact-list", "h1"]
@@ -183,7 +183,7 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
       "url": "https://www.corx-labs.com/#announcement",
       "mainEntityOfPage": { "@id": "https://www.corx-labs.com/#webpage" },
       "datePublished": "2026-08-01",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "inLanguage": "en",
       "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
       "publisher": { "@id": "https://www.corx-labs.com/#organization" },
@@ -192,6 +192,7 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
         { "@id": "https://www.corx-labs.com/models/corx3-8/#model" },
         { "@id": "https://www.corx-labs.com/models/corx1-5/#model" },
         { "@id": "https://www.corx-labs.com/models/tristream-svs/#model" },
+        { "@id": "https://www.corx-labs.com/models/tristream-2/#model" },
         { "@id": "https://www.corx-labs.com/models/helix/#architecture" },
         { "@id": "https://www.corx-labs.com/models/naturev1/#model" },
         { "@id": "https://www.corx-labs.com/models/pluvium/#model" },
@@ -203,7 +204,7 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
       "@type": "ItemList",
       "@id": "https://www.corx-labs.com/#products",
       "name": "Models, apps and tools built by CorX Labs",
-      "numberOfItems": 8,
+      "numberOfItems": 9,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -232,24 +233,30 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
         {
           "@type": "ListItem",
           "position": 5,
+          "url": "https://www.corx-labs.com/models/tristream-2/",
+          "name": "TriStream-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
           "url": "https://www.corx-labs.com/models/helix/",
           "name": "HELIX"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "url": "https://www.corx-labs.com/models/corx1-5/",
           "name": "CorX1.5"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "url": "https://www.corx-labs.com/automa/",
           "name": "Automa"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "url": "https://www.corx-labs.com/models/bantam/",
           "name": "Bantam"
         }
@@ -346,6 +353,14 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "TriStream-SVS is a 321.8-million-parameter singing voice synthesis model. It splits the human voice into three parallel encoder streams (pitch, timbre and breath texture) so that singer identity lives in a single inspectable stream. It is released at huggingface.co/Sigmandndnns/TriStream-SVS-300M."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is TriStream-2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TriStream-2 is the second generation of TriStream: a 765-million-parameter singing voice conversion model that sings a song again in another voice, shown by a few seconds of singing or speech. It has been trained for 25.8 hours and is not released yet. On singers it was never taught it keeps words and notes better than a published converter, and takes on the new voice worse."
           }
         },
         {
@@ -597,7 +612,8 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
           <p>Its successor, <a href="/models/tristream-2/">TriStream-2</a>, is a 765M-parameter singing
             voice conversion model on the ANANSI trunk. It has been trained for 25.8 hours and is not
             released: it keeps a song&rsquo;s words and notes better than a published converter and takes
-            on the new voice worse.</p>
+            on the new voice worse. <a href="/blog/building-a-singing-voice-conversion-model/">How it was
+            built</a>.</p>
 
           <h3>NatureV1, a hurricane model, trained and scored</h3>
 
@@ -754,6 +770,7 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
           <li><strong>CorX3.8-27B is Jamaica's first large open-weight LLM</strong>, a 27-billion-parameter assistant that speaks Jamaican Patois by default. It is a fine-tune of the open-weight Qwen3.8-27B base, not a from-scratch model.</li>
           <li><strong>CorX1.5 is a 158-million-parameter language model trained from random weights</strong> on a single GPU: architecture, tokenizer and training pipeline all written in house. It is not a fine-tune of any existing model.</li>
           <li><strong>TriStream-SVS is a 321.8-million-parameter singing voice synthesis model</strong> that splits the human voice into three encoder streams: pitch, timbre and breath texture.</li>
+          <li><strong>TriStream-2 is a 765-million-parameter singing voice conversion model</strong>, the second generation of TriStream. It is in training: it keeps a song&rsquo;s words and notes better than a published converter and takes on the new voice worse, so its weights are not released.</li>
           <li><strong>HELIX is a linear-scaling sequence architecture</strong> published as the <code>helix-lm</code> Python package. It has a tested reference implementation and no trained checkpoints.</li>
           <li><strong>NatureV1 is a Jamaican-made AI weather and hurricane model</strong> with 89 million parameters, built on attention over the real sphere and released as a research model. On held-out seasons its hurricane track beats physics-only steering at every lead, but its errors are 2.5&ndash;4.5&times; the National Hurricane Center&rsquo;s.</li>
           <li><strong>Pluvium is a Jamaican-made AI rain forecasting system</strong>: rain hour by hour for every town, daily to 14 days for any country, and hurricane tracks. Over a full year in seven places its Blend beat every ECMWF and NOAA system for rain on days 1 to 7; it does not lead at 50&nbsp;mm and under-forecast Hurricane Melissa. A research model.</li>
@@ -911,6 +928,37 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
             View on Hugging Face
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
+        </div>
+      </article>
+
+      <article class="card model-card mt-m" data-reveal>
+        <div class="model-head">
+          <div>
+            <div class="tag-row" style="margin-bottom:14px">
+              <span class="tag">In training</span>
+              <span class="tag">Singing voice conversion</span>
+              <span class="tag">Weights not released</span>
+            </div>
+            <h3>TriStream-2</h3>
+            <p class="lede" style="margin-top:12px">The second generation of TriStream: a 765M parameter model
+              that sings a song again in another voice, shown by a few seconds of singing or speech. It keeps
+              words and notes better than a published converter and takes on the new voice worse.</p>
+          </div>
+        </div>
+
+        <dl class="spec-list">
+          <div><dt>Parameters</dt><dd>765M</dd></div>
+          <div><dt>Fusion trunk</dt><dd>ANANSI</dd></div>
+          <div><dt>Generation</dt><dd>Rectified flow</dd></div>
+          <div><dt>Trained</dt><dd>25.8 GPU hours</dd></div>
+        </dl>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/models/tristream-2/">
+            View model details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="/blog/building-a-singing-voice-conversion-model/">Read how it was built</a>
         </div>
       </article>
 
@@ -1211,6 +1259,11 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
           <div class="faq-body"><p>TriStream-SVS is a 321.8-million-parameter singing voice synthesis model. It splits the human voice into three parallel encoder streams (pitch, timbre and breath texture) so that singer identity lives in a single inspectable stream. It is released at <a href="https://huggingface.co/Sigmandndnns/TriStream-SVS-300M" rel="noopener" target="_blank">huggingface.co/Sigmandndnns/TriStream-SVS-300M</a>.</p></div>
         </details>
+        <details>
+          <summary>What is TriStream-2?<span class="plus" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p><a href="/models/tristream-2/">TriStream-2</a> is the second generation of TriStream: a 765-million-parameter singing voice conversion model that sings a song again in another voice, shown by a few seconds of singing or speech. It has been trained for 25.8 hours and is not released yet. On singers it was never taught it keeps words and notes better than a published converter, and takes on the new voice worse.</p></div>
+        </details>
 
         <details>
           <summary>Is there a Jamaican AI weather or hurricane model?<span class="plus" aria-hidden="true">
@@ -1303,6 +1356,7 @@ html{background:#f4f2ec}@media(prefers-color-scheme:dark){html{background:#14100
           <li><a href="/models/corx3-8/">CorX3.8-27B</a></li>
           <li><a href="/models/corx1-5/">CorX1.5</a></li>
           <li><a href="/models/tristream-svs/">TriStream-SVS</a></li>
+          <li><a href="/models/tristream-2/">TriStream-2</a></li>
           <li><a href="/models/helix/">HELIX</a></li>
           <li><a href="/models/naturev1/">NatureV1</a></li>
           <li><a href="/models/pluvium/">Pluvium</a></li>

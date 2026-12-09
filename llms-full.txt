@@ -242,6 +242,7 @@ TriStream-2 is a 765M parameter singing voice conversion model built by CorX Lab
 second generation of TriStream. It takes a song and 10 to 30 seconds of another voice, sung or
 spoken, and sings the song again in that voice. Page: https://www.corx-labs.com/models/tristream-2/
 Code: the helix-lm package (https://pypi.org/project/helix-lm/), Apache 2.0.
+Build notes on both training runs: https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/
 STATUS: IN TRAINING, NOT RELEASED. The model today is TriStream-2.0-765M, trained for 25.8 hours on
 one rented GPU in two runs. Its checkpoints are in a private Hugging Face repository
 (CorxLabs/Tristream-V2-SVS). The bar for a release is a voice match of 0.90 by the WavLM
