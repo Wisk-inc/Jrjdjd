@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>TriStream-2 — A 765M Singing Voice Conversion Model | CorX Labs</title>
-<meta name="description" content="TriStream-2 is a 765M-parameter singing voice conversion model from CorX Labs in Jamaica: three streams on an ANANSI trunk. In training, not released.">
+<meta name="description" content="TriStream-2 is a 765M-parameter singing voice conversion model from CorX Labs in Jamaica: three streams on an ANANSI trunk. Released; training continues.">
 <link rel="canonical" href="https://www.corx-labs.com/models/tristream-2/">
 
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.corx-labs.com/models/tristream-2/">
 <meta property="og:title" content="TriStream-2 — A 765M Singing Voice Conversion Model">
-<meta property="og:description" content="A song, sung again in another voice. Three streams for pitch, vocal tract and breath on an ANANSI trunk, with a rectified-flow decoder. Trained for 25.8 hours; weights not released yet.">
+<meta property="og:description" content="A song, sung again in another voice. Three streams for pitch, vocal tract and breath on an ANANSI trunk, with a rectified-flow decoder. Weights on Hugging Face; training continues.">
 <meta property="og:image" content="https://www.corx-labs.com/assets/img/og-tristream-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@corxlabs">
 <meta name="twitter:title" content="TriStream-2 — A 765M Singing Voice Conversion Model">
-<meta name="twitter:description" content="A song, sung again in another voice. Three streams on an ANANSI trunk with a rectified-flow decoder. Trained for 25.8 hours; weights not released yet.">
+<meta name="twitter:description" content="A song, sung again in another voice. Three streams on an ANANSI trunk with a rectified-flow decoder. Weights on Hugging Face; training continues.">
 <meta name="twitter:image" content="https://www.corx-labs.com/assets/img/og-tristream-2.jpg">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -62,7 +62,7 @@
         "ts-765m"
       ],
       "url": "https://www.corx-labs.com/models/tristream-2/",
-      "description": "TriStream-2 is a 765M-parameter singing voice conversion model built by CorX Labs in Jamaica, the successor to TriStream-SVS. It sings a song again in another voice, shown by a short sung or spoken sample. A source stream (pitch), a filter stream (content and voice) and a noise stream (breath and consonants) meet in an ANANSI fusion trunk; a rectified-flow decoder draws 100-band mel frames with a source-filter sketch as a second input, and BigVGAN v2 renders 24 kHz sound. TriStream-2.0-765M has been trained for 25.8 hours in two runs. Its weights are not released: the code is in the helix-lm package under Apache 2.0.",
+      "description": "TriStream-2 is a 765M-parameter singing voice conversion model built by CorX Labs in Jamaica, the successor to TriStream-SVS. It sings a song again in another voice, shown by a short sung or spoken sample. A source stream (pitch), a filter stream (content and voice) and a noise stream (breath and consonants) meet in an ANANSI fusion trunk; a rectified-flow decoder draws 100-band mel frames with a source-filter sketch as a second input, and BigVGAN v2 renders 24 kHz sound. TriStream-2.0-765M was trained for 25.8 hours in two runs. Its weights are released on Hugging Face (CorxLabs/Tristream-V2-SVS) and training continues. The code is in the helix-lm package under Apache 2.0.",
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Singing voice conversion",
       "operatingSystem": "OS Independent",
@@ -70,7 +70,8 @@
       "programmingLanguage": "Python",
       "runtimePlatform": "PyTorch",
       "codeRepository": "https://pypi.org/project/helix-lm/",
-      "downloadUrl": "https://pypi.org/project/helix-lm/",
+      "downloadUrl": "https://huggingface.co/CorxLabs/Tristream-V2-SVS",
+      "sameAs": "https://huggingface.co/CorxLabs/Tristream-V2-SVS",
       "installUrl": "https://pypi.org/project/helix-lm/",
       "softwareRequirements": "Python >= 3.10, PyTorch",
       "isAccessibleForFree": true,
@@ -128,7 +129,7 @@
       "@id": "https://www.corx-labs.com/models/tristream-2/#webpage",
       "url": "https://www.corx-labs.com/models/tristream-2/",
       "name": "TriStream-2 — A 765M Singing Voice Conversion Model",
-      "description": "TriStream-2 is a 765M-parameter singing voice conversion model from CorX Labs in Jamaica: three streams on an ANANSI trunk. In training, not released.",
+      "description": "TriStream-2 is a 765M-parameter singing voice conversion model from CorX Labs in Jamaica: three streams on an ANANSI trunk. Released; training continues.",
       "isPartOf": {
         "@id": "https://www.corx-labs.com/#website"
       },
@@ -198,7 +199,7 @@
           "name": "Is TriStream-2 released? Can I download it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. TriStream-2.0-765M has been trained for 25.8 hours in two runs, and its checkpoints are in a private Hugging Face repository, CorxLabs/Tristream-V2-SVS. The lab will not release weights until voice match reaches 0.90 on the WavLM speaker-verification judge. The code that trains and runs it is public: helix-lm on PyPI, under Apache 2.0."
+            "text": "Yes. The weights are on Hugging Face at CorxLabs/Tristream-V2-SVS, and the code that trains and runs it is in helix-lm on PyPI, under Apache 2.0. Training continues, so the weights there change as it goes. The numbers on this page are for TriStream-2.0-765M, after 25.8 hours of training: voice match stands at 0.74 on two pairs, under the bar of 0.90 the lab set for itself."
           }
         },
         {
@@ -268,7 +269,7 @@
       <a href="/contact/">Contact</a>
     </nav>
     <div class="masthead-actions">
-      <a class="btn btn-primary btn-sm" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">PyPI</a>
+      <a class="btn btn-primary btn-sm" href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">Hugging Face</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -287,7 +288,7 @@
         <li><a href="/about/">About Us</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <a class="btn btn-primary" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">helix-lm on PyPI</a>
+      <a class="btn btn-primary" href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">View on Hugging Face</a>
     </div>
   </div>
 </header>
@@ -304,11 +305,11 @@
     </nav>
 
     <div class="tag-row" style="margin-top:22px">
-      <span class="tag">In training</span>
+      <span class="tag tag-live"><i class="dot" aria-hidden="true"></i> Released</span>
       <span class="tag">Singing voice conversion</span>
       <span class="tag">765M params</span>
       <span class="tag">Zero-shot voice</span>
-      <span class="tag">Weights not released</span>
+      <span class="tag">Training continues</span>
     </div>
 
     <h1>TriStream-2</h1>
@@ -317,14 +318,18 @@
       breath) and rebuilds everything around them.</p>
 
     <div class="btn-row mt-m">
-      <a class="btn btn-primary" href="#architecture">Jump to the architecture</a>
+      <a class="btn btn-primary" href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">
+        View on Hugging Face
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#architecture">Jump to the architecture</a>
       <a class="btn btn-ghost" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">
         helix-lm on PyPI
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
     </div>
     <p class="mt-s" style="font-size:.82rem;color:var(--faint)">
-      Also written TriStream-V2-SVS &middot; Model: <code>TriStream-2.0-765M</code> &middot; Code: helix-lm, Apache 2.0 &middot; Developer: Nathan &middot; Origin: Jamaica
+      Repository: <code>CorxLabs/Tristream-V2-SVS</code> &middot; Model: <code>TriStream-2.0-765M</code> &middot; Code: helix-lm, Apache 2.0 &middot; Developer: Nathan &middot; Origin: Jamaica
     </p>
   </div>
 
@@ -343,7 +348,8 @@
           rented GPU, in two runs. On singers it was never taught, it keeps the words, the consonants and the
           notes of a song better than SoulX-Singer-SVC, the published converter it was partly taught by. It takes
           on the new voice worse: 0.74 against 0.93 by the WavLM speaker-verification judge, on two pairs. The
-          lab&rsquo;s bar for a release is 0.90, so the weights are not public yet.</p>
+          weights are <strong>released</strong> on Hugging Face, and training continues. Voice match is still
+          under the bar of 0.90 the lab set for itself.</p>
       </div>
 
       <dl class="spec-list mt-m" data-reveal>
@@ -353,7 +359,7 @@
         <div><dt>Decoder</dt><dd>Rectified flow, 16 steps</dd></div>
         <div><dt>Frames</dt><dd>100-band mel, 93.75 a second</dd></div>
         <div><dt>Sound</dt><dd>24 kHz mono, BigVGAN v2</dd></div>
-        <div><dt>Status</dt><dd>In training, not released</dd></div>
+        <div><dt>Status</dt><dd>Released, training continues</dd></div>
       </dl>
     </div>
   </section>
@@ -949,8 +955,9 @@
               inputs and noise: a whole conversion differs by 0.00007, which is 90.9 dB under the sound. In the
               first run it made 16,098 pairs in 0.56 hours. Each was judged for pitch, words, voice and onsets,
               and 9,806 were kept. A singer is never paired with themselves, and never with a singer the model is
-              scored on. The renditions stay in the private repository: each is a real person&rsquo;s voice
-              singing what that person never sang.</p>
+              scored on. The renditions are for training only, and the program is written to keep
+              them out of a public repository: each is a real person&rsquo;s voice singing what that person never
+              sang.</p>
             <p><strong>Speech and singing.</strong> Speech is there for the machinery of a voice (breath,
               consonants, the tract), and 300 hours of it would swamp the singing in a sampler that draws by clip
               count. So the sampler fixes the share of each first. Speech starts at half of every batch and is
@@ -1037,8 +1044,8 @@ helix tristream sizes     # ts-tiny, ts-300m, ts-765m
 helix tristream demo      # a forward pass, a training step and an edit, at toy size
 helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code></pre>
           <div class="prose mt-s">
-            <p>The swap command needs trained weights in its folder. With none it says so and stops. The weights
-              are not public yet (<a href="#limits">section 16</a>).</p>
+            <p>The swap command needs trained weights in its folder, and with none it says so and stops. The
+              convert cell in the package fetches them from Hugging Face: about 3&nbsp;GB.</p>
           </div>
         </section>
 
@@ -1144,6 +1151,9 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
               (<a href="#results">section 14</a>), made the voice judge load everywhere, added the score lock, and
               wrote the fetch code for more singers. The package notes dated 7 December 2026 describe the next run
               as planned.</p></div></li>
+            <li><div><h3>Released, with training going on</h3><p>The weights were made public on Hugging Face
+              in December 2026, before the voice reached the bar the lab set for itself. Training continues, so
+              the checkpoint there changes as it goes.</p></div></li>
           </ol>
         </section>
 
@@ -1251,7 +1261,7 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
                 <tr><td>Memory in training</td><td>About 8 GB for the weights and the optimizer&rsquo;s state; the batch fills the rest</td></tr>
                 <tr><td>To convert</td><td>About 3 GB to fetch: the best weights and the codec file</td></tr>
                 <tr><td>Code</td><td>helix-lm (PyPI), Apache 2.0, Python 3.10 or newer, PyTorch</td></tr>
-                <tr><td>Weights</td><td>Not released</td></tr>
+                <tr><td>Weights</td><td>On Hugging Face: <code>CorxLabs/Tristream-V2-SVS</code>. Training continues</td></tr>
               </tbody>
             </table>
           </div>
@@ -1262,10 +1272,11 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
           <h2>16. Limits and release status</h2>
 
           <div class="answer-box">
-            <p><strong>TriStream-2 is not released.</strong> TriStream-2.0-765M exists as checkpoints in a private
-              Hugging Face repository, <code>CorxLabs/Tristream-V2-SVS</code>. The bar for a release is a voice
+            <p><strong>TriStream-2 is released, and still training.</strong> Its weights are public on Hugging
+              Face at <a href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">CorxLabs/Tristream-V2-SVS</a>, and its code is
+              in helix-lm. It was released before the voice reached the bar the lab set for itself: a voice
               match of 0.90 by the WavLM judge on the 20-pair comparison, without giving up the words, the
-              consonants or the notes. It stands at 0.74 on two pairs. The code is public in helix-lm.</p>
+              consonants or the notes. It stands at 0.74 on two pairs.</p>
           </div>
 
           <div class="grid grid-2 mt-m">
@@ -1282,6 +1293,7 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
             <div class="card">
               <h3 style="font-family:var(--sans);font-size:1rem;font-weight:600">What it is not, yet</h3>
               <ul class="check-list is-limits mt-s">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Not a frozen release.</strong> Training continues, so the checkpoint on Hugging Face changes. The numbers here are for TriStream-2.0</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Not at the voice bar.</strong> 0.74 against 0.93 for SoulX-Singer-SVC, and 0.64 into a male voice</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Weak from man to man.</strong> On a real song the result was nearer the original singer (0.883) than the voice asked for (0.548)</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> <strong>Breathy low voices.</strong> About 9 dB of clarity into a male voice, where real male singing has 15 to 17</li>
@@ -1349,8 +1361,8 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
               use it to impersonate anyone, to put out material in a real artist&rsquo;s voice without their
               agreement, or to deceive a listener about who is singing. Do not present a converted performance as
               a recording of the person whose voice was used.</p>
-            <p>The training data holds no commercial songs, and the teacher&rsquo;s renditions never leave the
-              private repository. The singer and accent heads lower the model&rsquo;s pull towards the voices it
+            <p>The training data holds no commercial songs, and the program is written to keep the
+              teacher&rsquo;s renditions out of a public repository. The singer and accent heads lower the model&rsquo;s pull towards the voices it
               was taught. They do nothing about misuse of the voice prompt at conversion time.</p>
             <p><strong>Planned, not built:</strong> every file TriStream converts is to carry an inaudible
               watermark that survives MP3 at 128 kb/s, a level change and a cut, with a detector that says which
@@ -1368,7 +1380,7 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
             </details>
             <details>
               <summary>Is TriStream-2 released? Can I download it?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>No. TriStream-2.0-765M has been trained for 25.8 hours in two runs, and its checkpoints are in a private Hugging Face repository, CorxLabs/Tristream-V2-SVS. The lab will not release weights until voice match reaches 0.90 on the WavLM speaker-verification judge. The code that trains and runs it is public: helix-lm on PyPI, under Apache 2.0.</p></div>
+              <div class="faq-body"><p>Yes. The weights are on Hugging Face at CorxLabs/Tristream-V2-SVS, and the code that trains and runs it is in helix-lm on PyPI, under Apache 2.0. Training continues, so the weights there change as it goes. The numbers on this page are for TriStream-2.0-765M, after 25.8 hours of training: voice match stands at 0.74 on two pairs, under the bar of 0.90 the lab set for itself.</p></div>
             </details>
             <details>
               <summary>How good is TriStream-2 today?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -1400,17 +1412,17 @@ helix music swap song.wav voice.wav --out out.wav --key octave --fx keep</code><
     <div class="shell">
       <div class="cta-band" data-reveal>
         <p class="eyebrow is-plain" style="justify-content:center">Follow the work</p>
-        <h2 class="mt-s">The next run trains TriStream-2.1.</h2>
-        <p>The code that trains and runs the model is in helix-lm. This page changes when a run reports new
+        <h2 class="mt-s">Released, and still training.</h2>
+        <p>The weights are on Hugging Face and the code is in helix-lm. This page changes when a run reports new
           numbers, wins and losses alike.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">
-            helix-lm on PyPI
+          <a class="btn btn-primary" href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">
+            View on Hugging Face
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <a class="btn btn-ghost" href="/models/tristream-svs/">TriStream-SVS, the first generation</a>
+          <a class="btn btn-ghost" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">helix-lm on PyPI</a>
           <a class="btn btn-ghost" href="/blog/building-a-singing-voice-conversion-model/">Read the build notes</a>
-          <a class="btn btn-ghost" href="/models/">Back to all models</a>
+          <a class="btn btn-ghost" href="/models/tristream-svs/">TriStream-SVS, the first generation</a>
         </div>
       </div>
     </div>

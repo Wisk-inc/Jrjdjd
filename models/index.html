@@ -51,7 +51,7 @@
       "@id": "https://www.corx-labs.com/models/#webpage",
       "url": "https://www.corx-labs.com/models/",
       "name": "Our Products — Open-Source AI Models Released by CorX Labs",
-      "description": "Every model, app and tool built by CorX Labs, the independent research lab in Jamaica: six models, the Automa app, Scam Radar and the Bantam training toolkit.",
+      "description": "Every model, app and tool built by CorX Labs, the independent research lab in Jamaica: seven models, the Automa app, Scam Radar and the Bantam training toolkit.",
       "isPartOf": { "@id": "https://www.corx-labs.com/#website" },
       "about": { "@id": "https://www.corx-labs.com/#organization" },
       "inLanguage": "en",
@@ -178,7 +178,7 @@
             "applicationCategory": "MultimediaApplication",
             "applicationSubCategory": "Singing voice conversion",
             "operatingSystem": "OS Independent",
-            "description": "A 765M parameter singing voice conversion model, the second generation of TriStream: three encoder streams on an ANANSI trunk with a rectified-flow decoder. Trained for 25.8 hours; its weights are not released. The code is in the helix-lm package.",
+            "description": "A 765M parameter singing voice conversion model, the second generation of TriStream: three encoder streams on an ANANSI trunk with a rectified-flow decoder. Released, with its weights on Hugging Face, while its training continues. The code is in the helix-lm package.",
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "author": { "@type": "Person", "@id": "https://www.corx-labs.com/#nathan", "name": "Nathan Lyttle", "url": "https://www.corx-labs.com/nathan/" },
             "publisher": { "@id": "https://www.corx-labs.com/#organization" },
@@ -556,16 +556,16 @@
         <div class="model-head">
           <div>
             <div class="tag-row" style="margin-bottom:14px">
-              <span class="tag">In training</span>
+              <span class="tag tag-live"><i class="dot" aria-hidden="true"></i> Released</span>
               <span class="tag">Singing voice conversion</span>
               <span class="tag">765M params</span>
-              <span class="tag">Weights not released</span>
+              <span class="tag">Training continues</span>
             </div>
             <h3>TriStream-2</h3>
             <p class="lede" style="margin-top:12px">The second generation of TriStream. It sings a song again
               in another voice, shown by a few seconds of singing or speech. On singers it was never taught it
-              keeps words and notes better than a published converter, and takes on the new voice worse, so it
-              is not released yet.</p>
+              keeps words and notes better than a published converter, and takes on the new voice worse. Its
+              weights are on Hugging Face, and its training continues.</p>
           </div>
         </div>
 
@@ -575,13 +575,17 @@
           <div><dt>Generation</dt><dd>Rectified flow, 16 steps</dd></div>
           <div><dt>Trained</dt><dd>25.8 GPU hours</dd></div>
           <div><dt>Sample rate</dt><dd>24 kHz</dd></div>
-          <div><dt>Status</dt><dd>In training</dd></div>
+          <div><dt>Status</dt><dd>Released, training continues</dd></div>
         </dl>
 
         <div class="btn-row">
           <a class="btn btn-primary" href="/models/tristream-2/">
             View model details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">
+            View on Hugging Face
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
           <a class="btn btn-ghost" href="https://pypi.org/project/helix-lm/" rel="noopener" target="_blank">
             helix-lm on PyPI

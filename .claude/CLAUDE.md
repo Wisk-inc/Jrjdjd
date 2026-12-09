@@ -78,8 +78,10 @@ check runs these steps when one appears.
   page, the products and home cards, the founder table, llms.txt and llms-full.txt when a new version is on PyPI.
 - `models/tristream-2/index.html` describes TriStream-2 (its docs are in Wisk-inc/transformers, branch
   `claude/linear-context-architecture-a35c6h`: `helix-lm/docs/TRISTREAM.md`, `TRISTREAM_HANDOVER.md` and
-  `src/helix_lm/music/tristream.py`). Its weights are not released, and `CorxLabs/Tristream-V2-SVS` is the private
-  training repository: name it, never link it. It is not one of the "six models" until weights are public. When a
+  `src/helix_lm/music/tristream.py`). It was released on 9 December 2026 while its training continues (Nathan said so; this
+  sandbox cannot open Hugging Face to check): the pages link `https://huggingface.co/CorxLabs/Tristream-V2-SVS`,
+  count it as the seventh model and the fifth with trained weights, and say the licence of its weights is on its
+  model card (the site does not name one). The numbers on the pages are TriStream-2.0's, after 25.8 hours. When a
   run reports new numbers or a model is released, update the page, the products and home cards, the home page's key
   fact and FAQ, the founder and developers tables, the HELIX page's helix-lm version, llms.txt and llms-full.txt.
   Its build notes are `blog/building-a-singing-voice-conversion-model/`. It has a line in every footer (hand-written

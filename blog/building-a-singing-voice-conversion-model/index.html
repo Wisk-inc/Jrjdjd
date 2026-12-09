@@ -184,7 +184,7 @@
           "name": "Is TriStream-2 open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The code is: it is in the helix-lm package on PyPI under Apache 2.0. The trained weights are not released yet. CorX Labs is holding them until voice match reaches 0.90 on the WavLM speaker-verification judge."
+            "text": "Yes. The code is in the helix-lm package on PyPI under Apache 2.0, and the trained weights are public on Hugging Face at CorxLabs/Tristream-V2-SVS. Training continues, so the weights there change as it goes."
           }
         }
       ]
@@ -292,8 +292,11 @@
               song again in that voice. It has been trained for 25.8 hours on one rented GPU, in two runs.</p>
             <p>On singers it was never taught, it keeps a song&rsquo;s words, consonants and notes better than
               SoulX-Singer-SVC, a published converter. It takes on the new voice worse: 0.74 against 0.93 on
-              two pairs. So its weights are not released yet. The full design is on the
+              two pairs. The full design is on the
               <a href="/models/tristream-2/">TriStream-2 page</a>.</p>
+            <p><strong>Update, 9 December 2026.</strong> The weights are now public on Hugging Face at
+              <a href="https://huggingface.co/CorxLabs/Tristream-V2-SVS" rel="noopener" target="_blank">CorxLabs/Tristream-V2-SVS</a>, and training
+              continues.</p>
           </div>
         </section>
 
@@ -469,8 +472,8 @@
             <p>More people who sing. The next run, TriStream-2.1, goes on from these weights with 20 more
               singers from GTSinger and 64 voices of a singing synthesizer, and code written since fetches two
               more sets with 96 singers. During training the weights are now heard every two hours on the same
-              20 conversions, and kept only when no score falls. The bar for a release is a voice match of
-              0.90. New numbers go on the <a href="/models/tristream-2/">TriStream-2 page</a>, wins and losses
+              20 conversions, and kept only when no score falls. The bar the lab set for the voice is a match
+              of 0.90. New numbers go on the <a href="/models/tristream-2/">TriStream-2 page</a>, wins and losses
               alike.</p>
             <p>The code that trains and runs the model is public today:</p>
           </div>
@@ -496,7 +499,7 @@ helix tristream demo      # a forward pass, a training step and an edit, at toy 
             </details>
             <details>
               <summary>Is TriStream-2 open source?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="faq-body"><p>The code is: it is in the helix-lm package on PyPI under Apache 2.0. The trained weights are not released yet. CorX Labs is holding them until voice match reaches 0.90 on the WavLM speaker-verification judge.</p></div>
+              <div class="faq-body"><p>Yes. The code is in the helix-lm package on PyPI under Apache 2.0, and the trained weights are public on Hugging Face at CorxLabs/Tristream-V2-SVS. Training continues, so the weights there change as it goes.</p></div>
             </details>
           </div>
         </section>
@@ -509,8 +512,8 @@ helix tristream demo      # a forward pass, a training step and an edit, at toy 
       <div class="cta-band" data-reveal>
         <p class="eyebrow is-plain" style="justify-content:center">The model</p>
         <h2 class="mt-s">Every block, both runs and every limit.</h2>
-        <p>TriStream-2, a 765M-parameter singing voice conversion model made in Jamaica. In training, with
-          its code under Apache 2.0.</p>
+        <p>TriStream-2, a 765M-parameter singing voice conversion model made in Jamaica. Released, and still
+          training.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/models/tristream-2/">See TriStream-2</a>
           <a class="btn btn-ghost" href="/blog/">More from the blog</a>

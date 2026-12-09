@@ -21,7 +21,7 @@ Contact: lkk89002@gmail.com
 Website: https://www.corx-labs.com/
 Models: CorX1.5 (language model, from scratch) (https://huggingface.co/Sigmandndnns/CorX1.5-160M
         TriStream-SVS (singing voice synthesis, released)) https://huggingface.co/Sigmandndnns/TriStream-SVS-300M
-        TriStream-2 (765M singing voice conversion model, in training, NOT released; code in helix-lm): https://www.corx-labs.com/models/tristream-2/ , https://pypi.org/project/helix-lm/
+        TriStream-2 (765M singing voice conversion model, RELEASED, training continues): https://www.corx-labs.com/models/tristream-2/ , https://huggingface.co/CorxLabs/Tristream-V2-SVS , https://pypi.org/project/helix-lm/
         CorX3.8-27B (27B Jamaican Patois LLM, fine-tuned from Qwen3.8-27B) (https://huggingface.co/Sigmandndnns/CorX3.8-27B
         HELIX (sequence architecture, no trained checkpoints)) https://www.corx-labs.com/models/helix/ , https://pypi.org/project/helix-lm/
         NatureV1 (89.45M weather and hurricane model, RELEASED as a research model, not an operational forecast) (https://www.corx-labs.com/models/naturev1/ , https://huggingface.co/Sigmandndnns/NatureV1-500
@@ -243,10 +243,10 @@ second generation of TriStream. It takes a song and 10 to 30 seconds of another 
 spoken, and sings the song again in that voice. Page: https://www.corx-labs.com/models/tristream-2/
 Code: the helix-lm package (https://pypi.org/project/helix-lm/), Apache 2.0.
 Build notes on both training runs: https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/
-STATUS: IN TRAINING, NOT RELEASED. The model today is TriStream-2.0-765M, trained for 25.8 hours on
-one rented GPU in two runs. Its checkpoints are in a private Hugging Face repository
-(CorxLabs/Tristream-V2-SVS). The bar for a release is a voice match of 0.90 by the WavLM
-speaker-verification judge; it stands at 0.74 on two pairs.
+STATUS: RELEASED, TRAINING CONTINUES. Weights: https://huggingface.co/CorxLabs/Tristream-V2-SVS
+The numbers here are for TriStream-2.0-765M, trained for 25.8 hours on one rented GPU in two runs.
+Training continues, so the weights on Hugging Face change as it goes. The bar the lab set for the
+voice is a match of 0.90 by the WavLM speaker-verification judge; it stands at 0.74 on two pairs.
 
 ## Building blocks
 
@@ -309,7 +309,8 @@ First run: 9 hours, 17,700 steps; the singer adversary ran away after step 7,645
 
 ## Limits
 
-- NOT released, and not at its voice bar. Conversions into a male voice are the weakest.
+- Not at its voice bar, and not a frozen release: the weights change while training continues.
+  Conversions into a male voice are the weakest.
 - Low voices come out breathy: about 9 dB of clarity where real male singing has 15 to 17.
 - The vowels waver at 2 to 13 Hz, 1.2 to 1.4 times as much as the original take.
 - Mono at 24 kHz. No singing from written lyrics; the sliders and the lyric encoder were never taught.
