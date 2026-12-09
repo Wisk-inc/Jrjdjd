@@ -231,7 +231,7 @@ CARDS = [
      "corx-labs.com/models/tristream-svs"),
     ("og-tristream-2.jpg", "Model card",
      "TriStream-2 \u2014 a song, sung again in another voice.",
-     "corx-labs.com/models/tristream-2 \u00b7 765M parameters \u00b7 In training, not released"),
+     "corx-labs.com/models/tristream-2 \u00b7 765M parameters \u00b7 Released, training continues"),
     ("og-helix.jpg", "Model card",
      "HELIX \u2014 linear scaling, exact recall.",
      "corx-labs.com/models/helix \u00b7 pip install helix-lm"),

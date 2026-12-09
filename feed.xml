@@ -6,13 +6,31 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 00:15:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 02:00:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>TriStream-2 is released, and still training</title>
+      <link>https://www.corx-labs.com/models/tristream-2/</link>
+      <guid isPermaLink="false">corx-labs.com/models/tristream-2/release/2.0</guid>
+      <pubDate>Wed, 09 Dec 2026 02:00:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Release</category>
+      <description><![CDATA[
+        <p>TriStream-2, the lab's 765M-parameter singing voice conversion model, is released. Its weights are on
+        Hugging Face at <a href="https://huggingface.co/CorxLabs/Tristream-V2-SVS">CorxLabs/Tristream-V2-SVS</a> and its code is in the helix-lm package under
+        Apache 2.0. Training continues, so the weights there change as it goes. After 25.8 GPU hours it keeps a
+        song's words, consonants and notes better than SoulX-Singer-SVC, a published converter, and takes on the
+        new voice worse: 0.74 against 0.93 on two pairs, under the bar of 0.90 the lab set for itself.
+        Conversions into a male voice are the weakest.
+        <a href="https://www.corx-labs.com/models/tristream-2/">Read the model card</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>Building a Singing Voice Conversion Model on One GPU: What Broke and What Worked</title>
@@ -27,8 +45,8 @@
         every take, training that never taught conversion and an evaluation that scored the original singer.
         The first run's singer adversary ran away after four hours. Listening then found what the scores had
         missed: breathy low voices, a flat top band and a warble. The model now keeps words and notes better than
-        SoulX-Singer-SVC and takes on the new voice worse (0.74 against 0.93 on two pairs), so its weights are
-        not released.
+        SoulX-Singer-SVC and takes on the new voice worse (0.74 against 0.93 on two pairs). Its weights are public on
+        Hugging Face, and training continues.
         <a href="https://www.corx-labs.com/blog/building-a-singing-voice-conversion-model/">Read the post</a>.</p>
       ]]></description>
     </item>
@@ -46,8 +64,8 @@
         breath) meet in an ANANSI fusion trunk, and a rectified-flow decoder draws mel frames for BigVGAN v2. It
         has been trained for 25.8 hours in two runs. On singers it was never taught it keeps words, consonants
         and notes better than SoulX-Singer-SVC, and takes on the new voice worse: 0.74 against 0.93 on two pairs.
-        The bar for a release is 0.90, so its weights are not public yet. The page has the full architecture,
-        both runs and every limit.
+        Update, 9 December: its weights are now public on Hugging Face, and training continues. The page
+        has the full architecture, both runs and every limit.
         <a href="https://www.corx-labs.com/models/tristream-2/">Read the model card</a>.</p>
       ]]></description>
     </item>
