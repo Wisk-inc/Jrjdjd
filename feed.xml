@@ -6,13 +6,33 @@
     <description>Model releases and technical write-ups from CorX Labs, an independent AI research lab in Jamaica.</description>
     <language>en</language>
     <copyright>CorX Labs</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 02:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 03:10:00 +0000</lastBuildDate>
     <atom:link href="https://www.corx-labs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.corx-labs.com/assets/img/logo.png</url>
       <title>CorX Labs — model releases</title>
       <link>https://www.corx-labs.com/</link>
     </image>
+
+    <item>
+      <title>Automa 1.9.22: IMY in App Studio reads properly</title>
+      <link>https://www.corx-labs.com/automa/#whats-new</link>
+      <guid isPermaLink="false">corx-labs.com/automa/release/1.9.22</guid>
+      <pubDate>Thu, 10 Dec 2026 03:10:00 +0000</pubDate>
+      <dc:creator>Nathan Lyttle</dc:creator>
+      <category>Release</category>
+      <description><![CDATA[
+        <p>Automa 1.9.22 is out. A run of an IMY app in App Studio no longer fills the console with the frames
+        of a waiting animation, or shows nothing for minutes on a phone. With IMY 1.1.3, which this release
+        carries, IMY prints one plain line after 5 seconds and every 30 after that, and a program's lines show
+        as it prints them. On a simulated phone, one run's console went from 532 lines to 10. IMY needs its
+        own update after the app's: tap Update in an IMY app's console, or the IMY tile on Terminals. Three
+        faults in the app are fixed, among them a request to Termux that was never answered. It installs over
+        1.9.19 or newer.
+        <a href="https://www.corx-labs.com/downloads/Automa-1.9.22.apk">Download the APK</a> (24.9 MB).
+        <a href="https://www.corx-labs.com/automa/#whats-new">Every release</a>.</p>
+      ]]></description>
+    </item>
 
     <item>
       <title>TriStream-2 is released, and still training</title>
