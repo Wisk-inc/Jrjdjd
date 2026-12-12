@@ -1168,7 +1168,9 @@
           are saved before every AI message, Stop is instant, and nothing is ever written outside the
           project folder. <strong>Build together:</strong> invite people with a join code or link, for an
           hour up to no limit. Guests see your code as you type, chat, send files and suggest changes you
-          review as a diff; they can&rsquo;t save files or reach the rest of Automa.</p>
+          review as a diff; they can&rsquo;t save files or reach the rest of Automa. Since 1.9.23 each guest can
+          share up to 100&nbsp;MB of files in a project, keep 10 changes open and send 30 chat messages a
+          minute, and on a shared server only the computer&rsquo;s operator can open App Studio.</p>
       </div>
             <div class="shot-row mt-m" data-reveal role="group" aria-label="App Studio AI">
         <figure class="shot"><img src="/assets/img/automa/34-studio-ai.webp" width="200" height="444" loading="lazy" decoding="async" alt="App Studio AI panel on a free model with thinking modes and suggested prompts"><figcaption><strong>The AI panel</strong>Describe what to build; it writes, runs and fixes it.</figcaption></figure>
@@ -1268,7 +1270,7 @@ SyntaxError [PromptingDetected] line 2
           models with no key: the tile has a menu for the model and one for the language your code becomes, and
           the model you pick is the one used. A model that is not being served says so instead of quietly using
           another. When a new Automa brings a newer IMY, the tile says Tap to update, and an IMY
-          app&rsquo;s console in App Studio shows an Update button.</p>
+          app&rsquo;s console in App Studio shows an Update button. Automa 1.9.23 brings IMY 1.1.4.</p>
         <p>The console in IMY 1.1.1, typed 55 columns wide, a phone&rsquo;s width:</p>
       </div>
       <pre class="mt-s"><code>$ imy console
@@ -1594,8 +1596,11 @@ imy init</code></pre>
           free AI service Automa uses, and agents&rsquo; web searches go to DuckDuckGo, or to Bing when
           DuckDuckGo refuses.</li>
         <li><strong>Locked to the app.</strong> On a phone, Automa answers only the Automa app, with a key
-          the installer makes; the app proves the server holds that key before ever sending it, and never
-          sends it to another program on the phone.</li>
+          the installer makes. The app checks that the server holds that key before it trusts it, and never
+          sends the key to another program on the phone. Since 1.9.23 the board&rsquo;s requests carry a token
+          made for the current run of the server instead of the key, so a token caught after a restart opens
+          nothing. The app refuses a program that answers on Automa&rsquo;s port without the lock, and asks
+          before it gives your Google sign-in to any server other than Automa on the phone.</li>
         <li><strong>Agents see only what they should.</strong> Agents and terminals never see the
           server&rsquo;s database password or sign-in secret, every organization&rsquo;s data is kept
           separate, and keys saved in App Studio are encrypted on your server.</li>
